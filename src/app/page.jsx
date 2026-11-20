@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import Navbar from "../components/Navbar";
 import {
-  HiBars3,
-  HiXMark,
   HiChevronDown,
   HiCheck,
   HiCheckCircle,
@@ -23,182 +22,23 @@ import {
   FaXTwitter,
   FaStar,
 } from "react-icons/fa6";
-import {
-  nav,
-  checks,
-  listings,
-  districts,
-  faqs,
-  charges,
-  reviews,
-} from "./data";
+import { checks, listings, districts, faqs, charges, reviews } from "./data";
+import Hero from "@/components/Hero";
 
 const Check = () => (
   <HiCheckCircle className="h-5 w-5 shrink-0 text-primary drop-shadow-xs" />
 );
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <>
-      {/* Navbar section */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md border-b transition-all duration-300 ${
-          scrolled
-            ? "bg-black/30 border-white/15 shadow-lg shadow-black/25"
-            : "bg-black/30 border-white/10 shadow-sm"
-        }`}
-      >
-        <div className="mx-auto flex h-18 sm:h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-          {/* Logo */}
-          <a href="#" className="group flex items-center gap-3">
-            <img
-              src="/logo.png"
-              alt="AI Jamin Logo"
-              className="h-11 sm:h-13 md:h-14 w-auto object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.35)] transition-transform group-hover:scale-105"
-            />
-          </a>
-
-          {/* Desktop Navigation Links (Clean transparent style) */}
-          <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-            {nav.map(([l, h]) => (
-              <a
-                key={h}
-                href={h}
-                className="text-sm font-semibold text-white/90 drop-shadow-sm transition-all hover:scale-105 hover:text-white"
-              >
-                {l}
-              </a>
-            ))}
-          </nav>
-
-          {/* Right Action: List Your Land (No login / sign-in) */}
-          <div className="flex items-center gap-3">
-            <a
-              href="#sell"
-              className="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-secondary shadow-lg shadow-primary/30 transition-all hover:scale-105 hover:bg-primary-dark active:scale-95"
-            >
-              Get App
-            </a>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md md:hidden"
-              aria-label="Toggle navigation"
-            >
-              {mobileMenuOpen ? (
-                <HiXMark className="h-6 w-6" />
-              ) : (
-                <HiBars3 className="h-6 w-6" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Nav */}
-        {mobileMenuOpen && (
-          <div className="mx-5 mt-2 rounded-2xl border border-white/15 bg-black/85 p-5 backdrop-blur-xl md:hidden">
-            <nav className="flex flex-col gap-4 text-center">
-              {nav.map(([l, h]) => (
-                <a
-                  key={h}
-                  href={h}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-semibold text-white/90 hover:text-white"
-                >
-                  {l}
-                </a>
-              ))}
-            </nav>
-          </div>
-        )}
-      </header>
-
+      {/* Dynamic Navbar: Image 1 style on Hero, Image 2 style after Hero */}
+      <Navbar />
+      <Hero />
       <main>
         {/* Hero Section */}
-        <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 pt-10 pb-16 text-center sm:px-8 md:pt-32 md:pb-24">
-          {/* Background Video Layer: High Visibility & Clarity */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="h-full w-full object-cover"
-            >
-              <source src="/hero_video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-
-            {/* Subtle, clear cinematic scrim so the video is vividly visible */}
-            <div className="absolute inset-0 bg-black/30" />
-            <div className="absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/75" />
-          </div>
-
-          {/* Hero Foreground Content */}
-          <div className="relative z-28  mx-auto flex w-full max-w-4xl flex-col items-center">
-            {/* Trust Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-              <HiSparkles className="h-3.5 w-3.5 text-primary" />
-              Gujarat&apos;s #1 Verified Land Platform
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-xl sm:text-6xl lg:text-7xl">
-              Land in Gujarat, <br className="hidden sm:inline" />
-              checked before you visit.
-            </h1>
-
-            {/* Subtitle */}
-            <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-white/95 drop-shadow-md sm:text-lg lg:text-xl">
-              Buy &amp; sell agricultural and non-agricultural land across
-              Surat, Navsari, Bharuch and Gujarat. Every verified parcel has its
-              7/12 records checked and its boundaries visited.
-            </p>
-
-            {/* Key Trust Checkmarks */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-white/95 drop-shadow">
-              <div className="flex items-center gap-2">
-                <Check />
-                <span>7/12 &amp; 8A Records Verified</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check />
-                <span>Physical Plot Site Visit</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check />
-                <span>Zero Title Disputes</span>
-              </div>
-            </div>
-
-            {/* Scroll Down Indicator */}
-            <div className="mt-10 flex justify-center">
-              <a
-                href="#charges"
-                className="group flex flex-col items-center gap-1.5 text-xs font-semibold text-white/80 transition hover:text-white"
-              >
-                <span className="text-[10px] tracking-widest uppercase">
-                  Explore Listings
-                </span>
-                <HiChevronDown className="h-4 w-4 animate-bounce text-white" />
-              </a>
-            </div>
-          </div>
-        </section>
 
         {/* Zero Charges Section */}
         <section
@@ -273,8 +113,8 @@ export default function Home() {
 
         {/* Features Section  */}
         <section
-          id="features"
-          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60"
+          id="verify"
+          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl">
             {/* Section Header */}
@@ -495,7 +335,7 @@ export default function Home() {
         {/* Official Gujarat Land Portals & Tools Section */}
         <section
           id="tools"
-          className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60"
+          className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl">
             {/* Header */}
@@ -636,8 +476,8 @@ export default function Home() {
 
         {/* "We Only Deal In" Section */}
         <section
-          id="categories"
-          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60"
+          id="listings"
+          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl">
             {/* Header */}
@@ -868,7 +708,7 @@ export default function Home() {
         {/* FAQ Section */}
         <section
           id="faq"
-          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60"
+          className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
@@ -937,7 +777,10 @@ export default function Home() {
         </section>
 
         {/*CTA Section */}
-        <section id="cta" className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <section
+          id="sell"
+          className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8 scroll-mt-10"
+        >
           <div className="mx-auto max-w-7xl">
             <div className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] border border-white/20 bg-linear-to-br from-[#246BC2] via-[#1D5CA9] to-[#0D2D56] px-6 py-10 shadow-2xl shadow-[#1D5CA9]/30 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
               {/* Background ambient lighting */}
