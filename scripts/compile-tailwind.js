@@ -15,9 +15,11 @@ async function compileTailwind() {
   --primary-tint: #EBF3FC;
   --secondary: #FDFDFD;
   --ink: #0C1A2E;
+  --font-sans: 'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 @theme {
+  --font-sans: 'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --color-primary: #1D5CA9;
   --color-primary-dark: #154784;
   --color-primary-line: #D6E4F4;
@@ -91,13 +93,14 @@ async function compileTailwind() {
   const fullCss = `/* ==========================================
  * AI Jamin - Design System & Tailwind CSS v4
  * Primary: #1D5CA9 | Secondary: #FDFDFD
- * Font: Neue Montreal
+ * Font: Neue Montreal (PP Neue Montreal)
  * ========================================== */
 @import "tailwindcss";
+@import url('https://fonts.cdnfonts.com/css/pp-neue-montreal');
 
 @font-face {
   font-family: 'Neue Montreal';
-  src: local('Neue Montreal'), local('PP Neue Montreal');
+  src: local('Neue Montreal'), local('PP Neue Montreal'), local('NeueMontreal-Regular');
   font-display: swap;
 }
 

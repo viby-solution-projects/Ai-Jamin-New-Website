@@ -14,7 +14,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans bg-[#070b12] text-white">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.cdnfonts.com/css/pp-neue-montreal"
+        />
+      </head>
+      <body className="min-h-full flex flex-col font-sans bg-[#FDFDFD] text-[#0C1A2E]">
         {children}
       </body>
     </html>
