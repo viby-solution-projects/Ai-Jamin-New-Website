@@ -26,6 +26,7 @@ import { checks, listings, districts, faqs, charges, reviews } from "./data";
 import Hero from "@/components/Hero";
 import Zeroharges from "@/components/Zeroharges";
 import Features from "@/components/Features";
+import Tools from "@/components/Tools";
 
 const Check = () => (
   <HiCheckCircle className="h-5 w-5 shrink-0 text-primary drop-shadow-xs" />
@@ -50,146 +51,7 @@ export default function Home() {
         <Features />
 
         {/* Official Gujarat Land Portals & Tools Section */}
-        <section
-          id="tools"
-          className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
-        >
-          <div className="mx-auto max-w-7xl">
-            {/* Header */}
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-                Official Portals &amp; Land Tools
-              </div>
-
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-                Gujarat Land Records &amp; Tools
-              </h2>
-
-              <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
-                <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
-                <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
-              </div>
-
-              <p className="mt-4 text-base text-gray-600 sm:text-lg">
-                Directly check AnyRoR 7/12 records, government Jantri
-                valuations, TP scheme maps, and calculate land measurements.
-              </p>
-            </div>
-
-            {/* 4 Official Portals & Services Cards */}
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {/* Tool 1: AnyRoR 7/12 */}
-              <div className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.05] via-white to-[#1D5CA9]/[0.08] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10">
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                    <HiOutlineDocumentText className="h-6 w-6" />
-                  </div>
-                  <span className="mt-4 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-                    Govt. of Gujarat
-                  </span>
-                  <h3 className="mt-2 text-lg font-bold text-gray-900 group-hover:text-primary">
-                    AnyRoR 7/12 &amp; 8A
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-600">
-                    Check rural and urban land records, Survey / Block numbers,
-                    owner khata details, and mutation status.
-                  </p>
-                </div>
-                <a
-                  href="https://anyror.gujarat.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:underline"
-                >
-                  <span>Open AnyRoR Portal</span>
-                  <HiArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </div>
-
-              {/* Tool 2: Jantri Rates */}
-              <div className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.05] via-white to-[#1D5CA9]/[0.08] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10">
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                    <HiOutlineCalculator className="h-6 w-6" />
-                  </div>
-                  <span className="mt-4 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-                    Garvi Gujarat
-                  </span>
-                  <h3 className="mt-2 text-lg font-bold text-gray-900 group-hover:text-primary">
-                    Jantri Rate Valuation
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-600">
-                    Official Annual Statement of Rates (ASR) to calculate land
-                    benchmark prices and 4.9% stamp duty.
-                  </p>
-                </div>
-                <a
-                  href="https://garvi.gujarat.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:underline"
-                >
-                  <span>Check Jantri Rates</span>
-                  <HiArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </div>
-
-              {/* Tool 3: TP & DP Maps */}
-              <div className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.05] via-white to-[#1D5CA9]/[0.08] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10">
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                    <HiOutlineMap className="h-6 w-6" />
-                  </div>
-                  <span className="mt-4 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-                    SUDA / SMC Maps
-                  </span>
-                  <h3 className="mt-2 text-lg font-bold text-gray-900 group-hover:text-primary">
-                    TP &amp; DP Scheme Maps
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-600">
-                    Town Planning schemes, Final Plot (FP) numbers, and
-                    Development Plan road alignments across Surat &amp; Gujarat.
-                  </p>
-                </div>
-                <a
-                  href="#districts"
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:underline"
-                >
-                  <span>Explore TP Directory</span>
-                  <HiArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </div>
-
-              {/* Tool 4: Bhu-Naksha */}
-              <div className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.05] via-white to-[#1D5CA9]/[0.08] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10">
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                    <HiOutlineMapPin className="h-6 w-6" />
-                  </div>
-                  <span className="mt-4 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-                    Cadastral Village Maps
-                  </span>
-                  <h3 className="mt-2 text-lg font-bold text-gray-900 group-hover:text-primary">
-                    Bhu-Naksha Maps
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-600">
-                    Digitized village revenue maps showing exact boundary
-                    coordinates and adjacent agricultural plots.
-                  </p>
-                </div>
-                <a
-                  href="https://anyror.gujarat.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:underline"
-                >
-                  <span>View Bhu-Naksha</span>
-                  <HiArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Tools />
 
         {/* "We Only Deal In" Section */}
         <section
