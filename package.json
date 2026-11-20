@@ -4,14 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/compile-tailwind.js",
     "build": "next build",
+    "prebuild": "node scripts/compile-tailwind.js",
+    "tailwind": "node scripts/compile-tailwind.js",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

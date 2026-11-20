@@ -1,0 +1,159 @@
+const fs = require("fs");
+const path = require("path");
+const s = require("@tailwindcss/node");
+const { Scanner } = require("@tailwindcss/oxide");
+
+async function compileTailwind() {
+  const rootDir = path.resolve(__dirname, "..");
+  const cssEntry = path.join(rootDir, "src/app/globals.css");
+
+  const customTokens = `
+:root {
+  --primary: #1D5CA9;
+  --primary-dark: #154784;
+  --primary-line: #D6E4F4;
+  --primary-tint: #EBF3FC;
+  --secondary: #FDFDFD;
+  --ink: #0C1A2E;
+}
+
+@theme {
+  --color-primary: #1D5CA9;
+  --color-primary-dark: #154784;
+  --color-primary-line: #D6E4F4;
+  --color-primary-tint: #EBF3FC;
+  --color-secondary: #FDFDFD;
+  --color-ink: #0C1A2E;
+}
+`;
+
+  const compiler = await s.compile('@import "tailwindcss";\n' + customTokens, {
+    base: rootDir,
+    from: cssEntry,
+    shouldRewriteUrls: true,
+    onDependency: () => {},
+  });
+
+  const scanner = new Scanner({
+    sources: [
+      {
+        base: path.join(rootDir, "src"),
+        pattern: "**/*.{js,jsx,ts,tsx}",
+        negated: false,
+      },
+    ],
+  });
+
+  const candidates = scanner.scan();
+
+  const additional = [
+    "text-primary",
+    "bg-primary",
+    "border-primary-line",
+    "divide-primary-line",
+    "bg-primary-tint",
+    "bg-secondary",
+    "text-secondary",
+    "text-ink",
+    "bg-ink",
+    "fill-primary",
+    "hover:bg-primary-dark",
+    "hover:bg-primary-tint/60",
+    "hover:bg-primary",
+    "hover:text-primary",
+    "hover:text-secondary",
+    "bg-secondary/95",
+    "bg-secondary/85",
+    "bg-secondary/80",
+    "bg-secondary/60",
+    "from-secondary/95",
+    "via-secondary/85",
+    "via-secondary/80",
+    "to-secondary/60",
+    "border-secondary/30",
+    "text-secondary/80",
+    "text-secondary/70",
+    "text-secondary/60",
+    "text-ink/80",
+    "text-ink/75",
+    "text-ink/70",
+    "text-ink/65",
+    "text-ink/60",
+    "text-ink/50",
+    "bg-primary-tint/50",
+    "bg-primary/10",
+    "hover:fill-primary/30",
+  ];
+
+  const allCandidates = Array.from(new Set([...candidates, ...additional]));
+  const compiledCss = compiler.build(allCandidates);
+
+  const fullCss = `/* ==========================================
+ * AI Jamin - Design System & Tailwind CSS v4
+ * Primary: #1D5CA9 | Secondary: #FDFDFD
+ * Font: Neue Montreal
+ * ========================================== */
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: local('Neue Montreal'), local('PP Neue Montreal');
+  font-display: swap;
+}
+
+${compiledCss}
+
+/* Custom theme helpers */
+.text-primary { color: #1D5CA9; }
+.bg-primary { background-color: #1D5CA9; }
+.fill-primary { fill: #1D5CA9; }
+.bg-primary-dark { background-color: #154784; }
+.hover\\:bg-primary-dark:hover { background-color: #154784; }
+.border-primary-line { border-color: #D6E4F4; }
+.divide-primary-line > :not([hidden]) ~ :not([hidden]) { border-color: #D6E4F4; }
+.bg-primary-tint { background-color: #EBF3FC; }
+.bg-primary-tint\\/50 { background-color: rgba(235, 243, 252, 0.5); }
+.hover\\:bg-primary-tint\\/60:hover { background-color: rgba(235, 243, 252, 0.6); }
+.bg-secondary { background-color: #FDFDFD; }
+.bg-secondary\\/95 { background-color: rgba(253, 253, 253, 0.95); }
+.bg-secondary\\/85 { background-color: rgba(253, 253, 253, 0.85); }
+.bg-secondary\\/80 { background-color: rgba(253, 253, 253, 0.80); }
+.bg-secondary\\/60 { background-color: rgba(253, 253, 253, 0.60); }
+.text-secondary { color: #FDFDFD; }
+.hover\\:text-secondary:hover { color: #FDFDFD; }
+.border-secondary\\/30 { border-color: rgba(253, 253, 253, 0.3); }
+.text-secondary\\/80 { color: rgba(253, 253, 253, 0.8); }
+.text-secondary\\/70 { color: rgba(253, 253, 253, 0.7); }
+.text-secondary\\/60 { color: rgba(253, 253, 253, 0.6); }
+.text-ink { color: #0C1A2E; }
+.text-ink\\/80 { color: rgba(12, 26, 46, 0.8); }
+.text-ink\\/75 { color: rgba(12, 26, 46, 0.75); }
+.text-ink\\/70 { color: rgba(12, 26, 46, 0.7); }
+.text-ink\\/65 { color: rgba(12, 26, 46, 0.65); }
+.text-ink\\/60 { color: rgba(12, 26, 46, 0.6); }
+.text-ink\\/50 { color: rgba(12, 26, 46, 0.5); }
+.bg-ink { background-color: #0C1A2E; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background-color: #FDFDFD;
+  color: #0C1A2E;
+  font-family: 'Neue Montreal', 'PP Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+`;
+
+  fs.writeFileSync(cssEntry, fullCss, "utf-8");
+  console.log(
+    `✓ Tailwind CSS compiled with #1D5CA9 / #FDFDFD (${candidates.length} candidates, ${(fullCss.length / 1024).toFixed(1)} KB)`,
+  );
+}
+
+compileTailwind().catch((err) => {
+  console.error("Tailwind compilation error:", err);
+  process.exit(1);
+});
