@@ -92,7 +92,6 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right Side: CTA Button + Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
           {/* Blue Pill CTA Button (identical styling to reference screenshots) */}
           <a

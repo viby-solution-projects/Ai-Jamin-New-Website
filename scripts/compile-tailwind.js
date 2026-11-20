@@ -106,6 +106,7 @@ ${compiledCss}
 /* Custom theme helpers */
 .text-primary { color: #1D5CA9; }
 .bg-primary { background-color: #1D5CA9; }
+.group:hover .group-hover\\:text-white { color: #ffffff !important; }
 .fill-primary { fill: #1D5CA9; }
 .bg-primary-dark { background-color: #154784; }
 .hover\\:bg-primary-dark:hover { background-color: #154784; }
