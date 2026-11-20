@@ -10,7 +10,7 @@ import {
 const tools = [
   {
     icon: HiOutlineDocumentText,
-    badge: "Govt. of Gujarat",
+
     title: "AnyRoR 7/12 & 8A",
     actionText: "Open AnyRoR Portal",
     href: "https://anyror.gujarat.gov.in/LandRecordRural.aspx",
@@ -18,7 +18,6 @@ const tools = [
   },
   {
     icon: HiOutlineCalculator,
-    badge: "Garvi Gujarat",
     title: "Jantri Rate Valuation",
     actionText: "Check Jantri Rates",
     href: "https://www.aijamin.in/jantri-rates",
@@ -26,16 +25,13 @@ const tools = [
   },
   {
     icon: HiOutlineMap,
-    badge: "SMC & SUDA",
     title: "TP Scheme Maps",
-
     actionText: "Explore TP Directory",
     href: "https://www.aijamin.in/tp-maps",
     target: "_blank",
   },
   {
     icon: HiOutlineMapPin,
-    badge: "Urban Planning",
     title: "DP Scheme Maps",
     actionText: "Explore DP Directory",
     href: "https://www.aijamin.in/dp-maps",
@@ -85,9 +81,6 @@ const Tools = () => {
                     <div className="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-2xl bg-[#1D5CA9]/10 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1D5CA9] shadow-xs">
                       <Icon className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
                     </div>
-                    <span className="inline-flex items-center rounded-full bg-[#1D5CA9]/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
-                      {tool.badge}
-                    </span>
                   </div>
 
                   {/* Title */}
