@@ -1,27 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
-import { HiPlus } from "react-icons/hi2";
-import { faqs } from "@/app/data";
-import Faq3DModel from "./Faq3DModel";
-
-// 4-point Sparkle Star matching the neo-brutalist theme
-const Sparkle = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="#FFFFFF"
-    stroke="#0C1A2E"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-  </svg>
-);
+import React from "react";
 
 const Faqs = () => {
-  const [openFaq, setOpenFaq] = useState(0);
-
   return (
     <section
       id="faq"
@@ -29,13 +8,9 @@ const Faqs = () => {
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Heading & 3D Interactive Model */}
-          <div className="lg:col-span-5 flex flex-col justify-start">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0C1A2E] bg-[#EBF3FC] px-3.5 py-1 text-xs font-bold text-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E] w-fit">
-              Got Questions?
-            </div>
-
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
+          {/* Left Column: Heading & Subtitle */}
+          <div className="lg:col-span-5">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
               FAQS
             </h2>
 
@@ -44,14 +19,6 @@ const Faqs = () => {
               <div className="h-1 w-20 rounded-full bg-[#1D5CA9]" />
               <div className="h-0.5 w-12 rounded-full bg-[#1D5CA9]/40" />
             </div>
-
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-600 max-w-sm">
-              Quick answers to common questions about buying, selling, and
-              verifying land across Gujarat.
-            </p>
-
-            {/* 3D Interactive Miniature Land Ecosystem */}
-            <Faq3DModel />
           </div>
 
           {/* Right Column: Accordion Questions with Review Card 3 Neo-Brutalist Shadow Styling */}
