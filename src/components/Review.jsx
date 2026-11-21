@@ -17,10 +17,20 @@ const Sparkle = ({ className }) => (
 );
 
 // Dot Matrix Background Accent (::: pattern from reference image)
-const DotMatrix = ({ className }) => (
-  <div className={`grid grid-cols-4 gap-1.5 opacity-30 ${className}`}>
-    {[...Array(16)].map((_, i) => (
-      <span key={i} className="h-1 w-1 rounded-full bg-[#0C1A2E]" />
+const DotMatrix = ({
+  className = "",
+  rows = 4,
+  cols = 4,
+  dotClass = "bg-[#0C1A2E]",
+}) => (
+  <div
+    className={`pointer-events-none select-none grid gap-1.5 ${className}`}
+    style={{
+      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+    }}
+  >
+    {[...Array(rows * cols)].map((_, i) => (
+      <span key={i} className={`h-1 w-1 rounded-full ${dotClass}`} />
     ))}
   </div>
 );
@@ -33,7 +43,22 @@ const Review = ({ reviews = defaultReviews } = {}) => {
       id="reviews"
       className="relative bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-7xl">
+        {/* Section-Wide Distributed Decorative Dots (Diverse Asymmetrical Placements) */}
+        {/* Top-Left Floating Accent near Header */}
+        <DotMatrix
+          rows={3}
+          cols={4}
+          className="absolute -top-4 left-2 sm:left-6 lg:left-12 opacity-25 hidden sm:grid"
+        />
+
+        {/* Top-Right Floating Accent near Header */}
+        <DotMatrix
+          rows={4}
+          cols={3}
+          className="absolute top-2 right-4 sm:right-8 lg:right-16 opacity-25 hidden sm:grid"
+        />
+
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
@@ -52,13 +77,43 @@ const Review = ({ reviews = defaultReviews } = {}) => {
           </p>
         </div>
 
-        {/* Tightly Clustered Overlapping Testimonial Cards (Matching Reference Image) */}
+        {/* Tightly Clustered Overlapping Testimonial Cards */}
         <div className="relative mx-auto mt-12 sm:mt-16 max-w-[860px] px-2 sm:px-4">
-          {/* Decorative Dot Matrix Patterns from Reference */}
-          <DotMatrix className="absolute -left-4 top-2 hidden sm:grid" />
-          <DotMatrix className="absolute -right-4 top-4 hidden sm:grid" />
-          <DotMatrix className="absolute -left-6 bottom-16 hidden sm:grid" />
-          <DotMatrix className="absolute -right-6 bottom-20 hidden sm:grid" />
+          {/* Varied & Asymmetrically Placed Decorative Dot Matrix Accents */}
+          {/* 1. Upper Left beside Dark Blue Card */}
+          <DotMatrix
+            rows={4}
+            cols={4}
+            className="absolute -left-10 sm:-left-16 top-4 opacity-30 hidden sm:grid"
+          />
+
+          {/* 2. Top Center Accent behind the card gap */}
+          <DotMatrix
+            rows={2}
+            cols={6}
+            className="absolute left-1/2 -translate-x-1/2 -top-7 opacity-20 hidden md:grid"
+          />
+
+          {/* 3. Mid-Right offset lower beside Sky Blue Card */}
+          <DotMatrix
+            rows={3}
+            cols={4}
+            className="absolute -right-8 sm:-right-14 top-36 opacity-30 hidden sm:grid"
+          />
+
+          {/* 4. Bottom-Left accent near White Hero Card */}
+          <DotMatrix
+            rows={3}
+            cols={5}
+            className="absolute -left-4 sm:-left-10 bottom-2 opacity-25 hidden sm:grid"
+          />
+
+          {/* 5. Bottom-Right accent grounding the lower section */}
+          <DotMatrix
+            rows={4}
+            cols={3}
+            className="absolute right-2 sm:-right-8 -bottom-10 opacity-25 hidden sm:grid"
+          />
 
           {/* Curved Decorative Background Stroke */}
           <svg
@@ -79,7 +134,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
             {/* Top Row: Two Tightly Positioned Cards */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
               {/* Card 1: Top-Left (#1D5CA9 Primary Blue) */}
-              <div className="w-full max-w-[3   60px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
+              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
                 {/* 4-point Sparkle */}
                 <Sparkle className="absolute -top-4 -right-2 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 

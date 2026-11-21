@@ -285,6 +285,9 @@
   .-top-4 {
     top: calc(var(--spacing) * -4);
   }
+  .-top-7 {
+    top: calc(var(--spacing) * -7);
+  }
   .-top-8 {
     top: calc(var(--spacing) * -8);
   }
@@ -312,17 +315,14 @@
   .top-4 {
     top: calc(var(--spacing) * 4);
   }
+  .top-36 {
+    top: calc(var(--spacing) * 36);
+  }
   .-right-2 {
     right: calc(var(--spacing) * -2);
   }
   .-right-3 {
     right: calc(var(--spacing) * -3);
-  }
-  .-right-4 {
-    right: calc(var(--spacing) * -4);
-  }
-  .-right-6 {
-    right: calc(var(--spacing) * -6);
   }
   .-right-8 {
     right: calc(var(--spacing) * -8);
@@ -339,11 +339,20 @@
   .right-0 {
     right: 0px;
   }
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
   .right-8 {
     right: calc(var(--spacing) * 8);
   }
   .-bottom-3 {
     bottom: calc(var(--spacing) * -3);
+  }
+  .-bottom-10 {
+    bottom: calc(var(--spacing) * -10);
   }
   .-bottom-20 {
     bottom: calc(var(--spacing) * -20);
@@ -354,17 +363,14 @@
   .bottom-1 {
     bottom: var(--spacing);
   }
-  .bottom-16 {
-    bottom: calc(var(--spacing) * 16);
-  }
-  .bottom-20 {
-    bottom: calc(var(--spacing) * 20);
+  .bottom-2 {
+    bottom: calc(var(--spacing) * 2);
   }
   .-left-4 {
     left: calc(var(--spacing) * -4);
   }
-  .-left-6 {
-    left: calc(var(--spacing) * -6);
+  .-left-10 {
+    left: calc(var(--spacing) * -10);
   }
   .-left-20 {
     left: calc(var(--spacing) * -20);
@@ -377,6 +383,9 @@
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
+  }
+  .left-2 {
+    left: calc(var(--spacing) * 2);
   }
   .-z-10 {
     z-index: calc(10 * -1);
@@ -707,9 +716,6 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -1437,9 +1443,6 @@
   .text-\[\#0C1A2E\] {
     color: #0C1A2E;
   }
-  .text-\[\#0C1A2E\]\/60 {
-    color: color-mix(in oklab, #0C1A2E 60%, transparent);
-  }
   .text-\[\#0C1A2E\]\/75 {
     color: color-mix(in oklab, #0C1A2E 75%, transparent);
   }
@@ -1569,6 +1572,12 @@
   }
   .opacity-0 {
     opacity: 0%;
+  }
+  .opacity-20 {
+    opacity: 20%;
+  }
+  .opacity-25 {
+    opacity: 25%;
   }
   .opacity-30 {
     opacity: 30%;
@@ -1989,6 +1998,24 @@
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
   @media (width >= 40rem) {
+    .sm\:-right-8 {
+      right: calc(var(--spacing) * -8);
+    }
+    .sm\:-right-14 {
+      right: calc(var(--spacing) * -14);
+    }
+    .sm\:right-8 {
+      right: calc(var(--spacing) * 8);
+    }
+    .sm\:-left-10 {
+      left: calc(var(--spacing) * -10);
+    }
+    .sm\:-left-16 {
+      left: calc(var(--spacing) * -16);
+    }
+    .sm\:left-6 {
+      left: calc(var(--spacing) * 6);
+    }
     .sm\:mt-10 {
       margin-top: calc(var(--spacing) * 10);
     }
@@ -2145,6 +2172,9 @@
     .md\:flex {
       display: flex;
     }
+    .md\:grid {
+      display: grid;
+    }
     .md\:hidden {
       display: none;
     }
@@ -2189,6 +2219,12 @@
     }
   }
   @media (width >= 64rem) {
+    .lg\:right-16 {
+      right: calc(var(--spacing) * 16);
+    }
+    .lg\:left-12 {
+      left: calc(var(--spacing) * 12);
+    }
     .lg\:order-1 {
       order: 1;
     }
