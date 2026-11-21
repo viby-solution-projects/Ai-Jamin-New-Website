@@ -645,11 +645,11 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
-  .max-w-\[340px\] {
-    max-width: 340px;
+  .max-w-\[360px\] {
+    max-width: 360px;
   }
-  .max-w-\[780px\] {
-    max-width: 780px;
+  .max-w-\[860px\] {
+    max-width: 860px;
   }
   .max-w-full {
     max-width: 100%;
@@ -2040,11 +2040,11 @@
     .sm\:w-\[720px\] {
       width: 720px;
     }
-    .sm\:max-w-\[350px\] {
-      max-width: 350px;
+    .sm\:max-w-\[385px\] {
+      max-width: 385px;
     }
-    .sm\:max-w-\[360px\] {
-      max-width: 360px;
+    .sm\:max-w-\[400px\] {
+      max-width: 400px;
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2209,6 +2209,12 @@
     }
     .lg\:max-h-65 {
       max-height: calc(var(--spacing) * 65);
+    }
+    .lg\:max-w-\[400px\] {
+      max-width: 400px;
+    }
+    .lg\:max-w-\[420px\] {
+      max-width: 420px;
     }
     .lg\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));

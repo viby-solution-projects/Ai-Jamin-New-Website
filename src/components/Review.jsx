@@ -53,7 +53,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
         </div>
 
         {/* Tightly Clustered Overlapping Testimonial Cards (Matching Reference Image) */}
-        <div className="relative mx-auto mt-12 sm:mt-16 max-w-[780px] px-2 sm:px-4">
+        <div className="relative mx-auto mt-12 sm:mt-16 max-w-[860px] px-2 sm:px-4">
           {/* Decorative Dot Matrix Patterns from Reference */}
           <DotMatrix className="absolute -left-4 top-2 hidden sm:grid" />
           <DotMatrix className="absolute -right-4 top-4 hidden sm:grid" />
@@ -79,7 +79,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
             {/* Top Row: Two Tightly Positioned Cards */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
               {/* Card 1: Top-Left (#1D5CA9 Primary Blue) */}
-              <div className="w-full max-w-[340px] sm:max-w-[350px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
+              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
                 {/* 4-point Sparkle */}
                 <Sparkle className="absolute -top-4 -right-2 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
@@ -114,7 +114,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
               </div>
 
               {/* Card 2: Top-Right (Soft Sky Blue / AI Jamin) */}
-              <div className="w-full max-w-[340px] sm:max-w-[350px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:rotate-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
+              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:rotate-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
                 {/* 4-point Sparkle */}
                 <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
 
@@ -150,7 +150,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
             </div>
 
             {/* Bottom Card: Center Overlapping (Crisp White Hero Card) */}
-            <div className="w-full max-w-[340px] sm:max-w-[360px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
+            <div className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
               {/* 4-point Sparkle */}
               <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
