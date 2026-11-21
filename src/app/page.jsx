@@ -27,6 +27,7 @@ import Hero from "@/components/Hero";
 import Zeroharges from "@/components/Zeroharges";
 import Features from "@/components/Features";
 import Tools from "@/components/Tools";
+import Review from "@/components/Review";
 
 const Check = () => (
   <HiCheckCircle className="h-5 w-5 shrink-0 text-primary drop-shadow-xs" />
@@ -216,73 +217,7 @@ export default function Home() {
         </section>
 
         {/* view Section */}
-        <section
-          id="reviews"
-          className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60"
-        >
-          <div className="mx-auto max-w-7xl">
-            {/* Header */}
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-                Testimonials
-              </div>
-
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-                Review
-              </h2>
-
-              {/* Wireframe-style accent underline */}
-              <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
-                <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
-                <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
-              </div>
-
-              <p className="mt-4 text-base text-gray-600 sm:text-lg">
-                Let happy users convince the rest. Build trust and confidence
-                through real experiences across Gujarat.
-              </p>
-            </div>
-
-            {/* Reviews Grid */}
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {reviews.map((rev) => (
-                <div
-                  key={rev.name}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.04] via-white to-[#1D5CA9]/[0.07] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10"
-                >
-                  <div>
-                    {/* 5 Stars Rating */}
-                    <div className="flex items-center gap-1 text-primary">
-                      {[...Array(5)].map((_, i) => (
-                        <FaStar key={i} className="h-4 w-4" />
-                      ))}
-                    </div>
-
-                    {/* Review text */}
-                    <p className="mt-4 text-sm leading-relaxed text-gray-700">
-                      &ldquo;{rev.text}&rdquo;
-                    </p>
-                  </div>
-
-                  {/* Reviewer Profile */}
-                  <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                      {rev.initials}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-sm font-bold text-gray-900">
-                        {rev.name}
-                      </h3>
-                      <p className="truncate text-xs text-gray-500">
-                        {rev.role} • {rev.place}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Review />
 
         {/* FAQ Section */}
         <section
