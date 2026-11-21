@@ -1,155 +1,150 @@
-import React from "react";
-import { HiCheck } from "react-icons/hi2";
+"use client";
+
+import React, { useState } from "react";
+
+const categories = [
+  {
+    id: "agricultural-1",
+    title: "Agricultural Land",
+    shortTitle: "Agricultural 1",
+    location: "Surat • Navsari • Kamrej",
+    image: "/Agricultural%201.jpg",
+    fallbackGradient: "from-emerald-950 via-slate-900 to-green-950",
+  },
+  {
+    id: "agricultural-2",
+    title: "Fertile Farmland",
+    shortTitle: "Agricultural 2",
+    location: "Kamrej • Gandevi • Valsad",
+    image: "/Agricultural%202.jpg",
+    fallbackGradient: "from-teal-950 via-slate-900 to-emerald-950",
+  },
+  {
+    id: "agricultural",
+    title: "Agricultural Farmland",
+    shortTitle: "Agricultural Land",
+    location: "Surat • Navsari • Tapi",
+    image:
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
+    fallbackGradient: "from-emerald-950 via-slate-900 to-green-950",
+  },
+  {
+    id: "non-agricultural-1",
+    title: "Non-Agricultural Land (NA)",
+    shortTitle: "Non-Agricultural 1",
+    location: "Surat • Navsari • Olpad",
+    image: "/Non-Agricultural%201.jpg",
+    fallbackGradient: "from-sky-950 via-slate-900 to-blue-950",
+  },
+  {
+    id: "non-agricultural-2",
+    title: "Commercial & Industrial NA",
+    shortTitle: "Non-Agricultural 2",
+    location: "NH 48 • Surat Ring Road • Dahej",
+    image: "/Non-Agricultural%202.jpg",
+    fallbackGradient: "from-blue-950 via-slate-900 to-slate-950",
+  },
+];
 
 const DealIn = () => {
+  // Central card (Index 2 - Agricultural Farmland) is open by default
+  const [activeIndex, setActiveIndex] = useState(2);
+
   return (
     <section
       id="listings"
-      className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
+      className="relative bg-slate-50/70 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 border-t border-slate-200/60 scroll-mt-16 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
+        {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
             We only deal in
           </h2>
 
+          {/* Wireframe-style accent underline */}
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
-            <div className="h-1 w-24 rounded-full bg-primary" />
-            <div className="h-0.5 w-14 rounded-full bg-primary/40" />
+            <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
+            <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
           </div>
 
-          <p className="mt-4 text-base text-gray-600 sm:text-lg">
+          <p className="mt-3 text-base font-medium text-gray-600 sm:text-lg">
             Strictly verified land categories across Gujarat. No unclear titles,
             no fake listings.
           </p>
         </div>
 
-        {/* Comparison Cards (Matching wireframe) */}
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 max-w-5xl mx-auto items-stretch">
-          {/* Card 1: Agricultural Land */}
-          <div className="relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-linear-to-b from-[#1D5CA9]/[0.05] via-white to-[#1D5CA9]/[0.08] p-7 sm:p-9 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-[#1D5CA9]/10">
-            <div>
-              {/* Category Title & Subtitle */}
-              <h3 className="text-2xl font-black text-gray-900">
-                Agricultural Land
-              </h3>
-              <p className="mt-1 text-sm font-semibold text-primary">
-                Farmland &amp; agriculture
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-gray-500">
-                For farming, organic cultivation, canal-touch fields, and
-                long-term agricultural landholding in Gujarat.
-              </p>
+        {/* 5-Card Cursor Hover Gallery - Reduced Height, Only Title, No Numbers, No 0% Brokerage, No Links */}
+        <div className="mt-10 relative mx-auto max-w-6xl">
+          <div className="flex items-center justify-center gap-2 sm:gap-3.5 lg:gap-4 h-[370px] sm:h-[410px] lg:h-[440px] w-full">
+            {categories.map((cat, index) => {
+              const isActive = index === activeIndex;
 
-              {/* Checklist */}
-              <div className="mt-6 border-t border-slate-100 pt-5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-900">
-                  What&apos;s verified &amp; included:
-                </h4>
-                <ul className="mt-4 space-y-3 text-xs sm:text-sm text-gray-600">
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>Verified 7/12 &amp; 8A village revenue records</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      Farmer (Khedut) eligibility &amp; title confirmation
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>Physical boundary survey &amp; pillar marking</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>Canal &amp; borewell water access confirmed</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>Direct negotiation with authentic landowner</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+              return (
+                <div
+                  key={cat.id}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
+                  className={`relative h-full overflow-hidden cursor-default select-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                    isActive
+                      ? "flex-[4] sm:flex-[3.5] lg:flex-[3] rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-[#1D5CA9]/25 ring-2 ring-[#1D5CA9]/40 z-20"
+                      : "flex-[0.7] sm:flex-[0.9] lg:flex-1 rounded-2xl sm:rounded-[2rem] opacity-85 hover:opacity-100 hover:flex-[0.9] sm:hover:flex-[1.1] z-10"
+                  }`}
+                >
+                  {/* Background Image with Natural Color */}
+                  <div
+                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ${
+                      isActive
+                        ? "scale-105 filter-none brightness-105 saturate-110"
+                        : "scale-100 filter-none brightness-90 saturate-90 hover:brightness-100 hover:saturate-100"
+                    }`}
+                    style={{ backgroundImage: `url(${cat.image})` }}
+                  />
 
-          {/* Card 2: Non-Agricultural Land (Featured Card matching middle card in wireframe) */}
-          <div className="relative flex flex-col justify-between rounded-3xl border-2 border-primary/40 bg-linear-to-b from-[#1D5CA9]/[0.08] via-white to-[#1D5CA9]/[0.05] p-7 sm:p-9 shadow-lg shadow-[#1D5CA9]/15 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:shadow-2xl hover:shadow-[#1D5CA9]/20">
-            {/* Popular Badge */}
-            <div className="absolute -top-3.5 right-8 rounded-full bg-primary px-3.5 py-0.5 text-xs font-bold text-white shadow-sm">
-              Investment Focus
-            </div>
+                  {/* Gradient fallback behind image */}
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br ${cat.fallbackGradient} -z-10`}
+                  />
 
-            <div>
-              {/* Category Title & Subtitle */}
-              <h3 className="text-2xl font-black text-gray-900">
-                Non-Agricultural Land
-              </h3>
-              <p className="mt-1 text-sm font-semibold text-primary">
-                NA plots &amp; investment
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-gray-500">
-                Residential plots, commercial highway frontage, and industrial
-                land with sanctioned NA permissions.
-              </p>
+                  {/* Light gradient overlay for contrast while preserving colors */}
+                  <div
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive
+                        ? "bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                        : "bg-black/35 hover:bg-black/20"
+                    }`}
+                  />
 
-              {/* Checklist */}
-              <div className="mt-6 border-t border-slate-100 pt-5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-900">
-                  What&apos;s verified &amp; included:
-                </h4>
-                <ul className="mt-4 space-y-3 text-xs sm:text-sm text-gray-600">
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>Sanctioned NA Order ready for construction</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      100% Title clearance &amp; zero encumbrance certificate
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      30ft to 60ft wide road approach physically confirmed
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>SUDA / SMC / Urban authority zoning clear</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <HiCheck className="h-3.5 w-3.5" />
-                    </span>
-                    <span>
-                      Full Sub-Registrar registration &amp; legal assistance
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+                  {/* ACTIVE CARD CONTENT (Clean Floating Title at Bottom, No Links, No Numbers, No 0% Brokerage) */}
+                  {isActive && (
+                    <div className="relative z-20 flex h-full flex-col justify-end p-5 sm:p-6 animate-hero-fade">
+                      <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-white/20 bg-black/60 p-4 sm:p-5 lg:p-6 shadow-2xl backdrop-blur-xl text-white">
+                        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
+                          Land Category
+                        </span>
+                        <h3 className="mt-1 text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                          {cat.title}
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm text-white/80 font-medium">
+                          {cat.location}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* INACTIVE CARD CONTENT (Clean Centered Vertical Title Only, No Numbers) */}
+                  {!isActive && (
+                    <div className="relative z-20 flex h-full flex-col justify-center items-center p-3 sm:p-4 text-white">
+                      <div className="[writing-mode:vertical-rl] rotate-180">
+                        <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-white/90 drop-shadow-sm whitespace-nowrap">
+                          {cat.shortTitle}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
