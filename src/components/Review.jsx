@@ -79,7 +79,7 @@ const Review = ({ reviews = defaultReviews } = {}) => {
             {/* Top Row: Two Tightly Positioned Cards */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
               {/* Card 1: Top-Left (#1D5CA9 Primary Blue) */}
-              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
+              <div className="w-full max-w-[3   60px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
                 {/* 4-point Sparkle */}
                 <Sparkle className="absolute -top-4 -right-2 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
@@ -183,13 +183,6 @@ const Review = ({ reviews = defaultReviews } = {}) => {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Bottom Website URL (Matching Reference Image) */}
-          <div className="mt-12 text-center">
-            <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#0C1A2E]/60 uppercase">
-              www.aijamin.in
-            </span>
           </div>
         </div>
       </div>
