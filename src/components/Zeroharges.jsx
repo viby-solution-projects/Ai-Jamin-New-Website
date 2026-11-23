@@ -83,13 +83,8 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
       <div className="relative mx-auto max-w-7xl">
         {/* Main Banner Showcase Card optimized to fit completely inside viewport */}
         <div className="relative rounded-[2rem] sm:rounded-[2.5rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#F4F8FD] via-[#E8F1FC] to-[#DDEBFA] px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-6 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] overflow-hidden">
-          {/* Internal clipped container for decorative aura circles & dot matrix patterns */}
+          {/* Internal clipped container for subtle corner dot matrix patterns */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
-            <div className="absolute -right-24 top-1/2 -translate-y-1/2 h-[450px] w-[450px] sm:h-[550px] sm:w-[550px] rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
-            <div className="absolute -right-10 top-1/2 -translate-y-1/2 h-[320px] w-[320px] sm:h-[400px] sm:w-[400px] rounded-full bg-white/45 border border-white/60" />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 h-[200px] w-[200px] sm:h-[260px] sm:w-[260px] rounded-full bg-white/65" />
-            <div className="absolute -left-20 -top-20 h-60 w-60 rounded-full bg-white/40 blur-2xl" />
-
             {/* Corner Dot Matrices */}
             <DotMatrix
               rows={3}
@@ -161,14 +156,25 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
                 })}
               </div>
 
-              {/* 3D Graphic: Right (5 Cols) - Large, clean floating image */}
-              <div className="order-1 lg:order-2 flex justify-center items-center lg:col-span-5 relative py-1">
-                <div className="pointer-events-none absolute h-40 w-40 sm:h-52 sm:w-52 rounded-full bg-[#1D5CA9]/15 blur-2xl" />
-                <img
-                  src="/zerobg.png"
-                  alt="0% charges guarantee"
-                  className="relative max-h-48 sm:max-h-56 lg:max-h-64 xl:max-h-68 w-auto object-contain drop-shadow-[0_20px_35px_rgba(12,26,46,0.25)] transition-all duration-500 hover:scale-105 select-none"
-                />
+              {/* Massive 0% Typographic Visual: Right (5 Cols) */}
+              <div className="order-1 lg:order-2 flex justify-center items-center lg:col-span-5 relative py-2 sm:py-4 select-none">
+                <div className="relative inline-flex items-baseline justify-center group cursor-default">
+                  {/* Floating Sparkle star in theme */}
+                  <Sparkle className="absolute -top-3 -left-4 sm:-top-5 sm:-left-6 h-7 w-7 sm:h-9 sm:w-9 drop-shadow-xs z-10 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+
+                  {/* Huge "0" */}
+                  <span className="font-black text-[#1D5CA9] text-7xl sm:text-8xl md:text-9xl lg:text-[10.5rem] xl:text-[12rem] leading-none tracking-tighter drop-shadow-[5px_5px_0px_#0C1A2E] sm:drop-shadow-[7px_7px_0px_#0C1A2E] lg:drop-shadow-[9px_9px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
+                    0
+                  </span>
+
+                  {/* Smaller "%" next to it */}
+                  <span className="font-black text-[#1D5CA9] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-none -ml-1 sm:-ml-2 drop-shadow-[4px_4px_0px_#0C1A2E] sm:drop-shadow-[5px_5px_0px_#0C1A2E] lg:drop-shadow-[7px_7px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
+                    %
+                  </span>
+
+                  {/* Floating Sparkle star bottom right */}
+                  <Sparkle className="absolute -bottom-2 -right-4 sm:-bottom-3 sm:-right-6 h-6 w-6 sm:h-8 sm:w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                </div>
               </div>
             </div>
           </div>
