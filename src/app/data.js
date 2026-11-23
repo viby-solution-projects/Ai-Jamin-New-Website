@@ -5,6 +5,7 @@ export const nav = [
   ["Deal In", "#deal-in"],
   ["Reviews", "#reviews"],
   ["FAQs", "#faq"],
+  ["Contact Us", "/contact"],
 ];
 
 export const checks = [
