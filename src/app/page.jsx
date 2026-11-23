@@ -30,6 +30,7 @@ import Tools from "@/components/Tools";
 import DealIn from "@/components/DealIn";
 import Review from "@/components/Review";
 import Faqs from "@/components/Faqs";
+import Cta from "@/components/Cta";
 
 const Check = () => (
   <HiCheckCircle className="h-5 w-5 shrink-0 text-primary drop-shadow-xs" />
@@ -80,112 +81,7 @@ export default function Home() {
         <Faqs />
 
         {/*CTA Section */}
-        <section
-          id="sell"
-          className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8 scroll-mt-10"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] border border-white/20 bg-linear-to-br from-[#246BC2] via-[#1D5CA9] to-[#0D2D56] px-6 py-10 shadow-2xl shadow-[#1D5CA9]/30 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
-              {/* Background ambient lighting */}
-              <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 -right-20 h-96 w-96 rounded-full bg-cyan-400/25 blur-3xl" />
-
-              <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-                {/* Left: CTA Content */}
-                <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                    Gujarat&apos;s Trusted Land Marketplace
-                  </div>
-
-                  <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                    Ready to Buy or Sell Verified Land?
-                  </h2>
-
-                  {/* Wireframe-style underline */}
-                  <div className="mt-3 h-1 w-20 rounded-full bg-white/80" />
-
-                  <p className="mt-4 text-base text-white/90 leading-relaxed sm:text-lg max-w-xl">
-                    A final push for users who scrolled the entire page. Zero
-                    hidden charges, 100% verified 7/12 records, and direct deals
-                    with genuine landowners.
-                  </p>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <a
-                      href="#listings"
-                      className="rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/30 transition-all hover:scale-105 hover:bg-gray-900 active:scale-95"
-                    >
-                      Get Started Now
-                    </a>
-                    <a
-                      href="#sell"
-                      className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95"
-                    >
-                      List Your Land Free
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right: Wireframe-style Arch/Cutout Mockup */}
-                <div className="lg:col-span-5 flex justify-center">
-                  <div className="relative w-full max-w-sm rounded-3xl border border-white/30 bg-white/15 p-6 shadow-2xl backdrop-blur-xl">
-                    {/* Top Pill */}
-                    <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                      <div className="flex items-center gap-2">
-                        <div className="h-3 w-3 rounded-full bg-white animate-pulse" />
-                        <span className="text-xs font-bold text-white">
-                          Live Platform Stats
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold text-white">
-                        Gujarat
-                      </span>
-                    </div>
-
-                    {/* Highlights */}
-                    <div className="mt-4 flex flex-col gap-3">
-                      <div className="flex items-center justify-between rounded-xl bg-white/10 p-3">
-                        <span className="text-xs text-white/80">
-                          Brokerage Saved:
-                        </span>
-                        <span className="text-sm font-black text-white">
-                          ₹2.4+ Crore
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white/10 p-3">
-                        <span className="text-xs text-white/80">
-                          AnyRoR Records Checked:
-                        </span>
-                        <span className="text-sm font-black text-white">
-                          100% Verified
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white/10 p-3">
-                        <span className="text-xs text-white/80">
-                          Direct Landowner Deals:
-                        </span>
-                        <span className="text-sm font-black text-white">
-                          Zero Middlemen
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Bottom verification stamp */}
-                    <div className="mt-5 rounded-2xl bg-black/30 p-3.5 text-center border border-white/10">
-                      <p className="text-xs font-bold text-white">
-                        Start your direct land search today
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-white/70">
-                        Surat • Navsari • Bharuch • Tapi
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Cta />
       </main>
 
       {/* Footer section */}
