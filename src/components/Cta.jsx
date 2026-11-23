@@ -41,7 +41,7 @@ const Cta = () => {
             <div className="absolute right-4 top-1/2 -translate-y-1/2 h-[240px] w-[240px] sm:h-[300px] sm:w-[300px] rounded-full bg-white/65" />
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Column: Heading, Minimal Content, App Badges */}
             <div className="lg:col-span-7 flex flex-col justify-center pb-12 sm:pb-16 lg:pb-14">
               <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
@@ -93,8 +93,8 @@ const Cta = () => {
             </div>
 
             {/* Right Column: Floating iPhone Mockup sitting flush at card bottom */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end items-end">
-              <div className="relative w-[285px] sm:w-[310px] lg:-mt-24 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-3.5 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none transition-transform duration-300 hover:scale-[1.01]">
+            <div className="lg:col-span-5 flex justify-center lg:justify-center items-end">
+              <div className="relative w-[285px] sm:w-[310px] lg:-mt-24 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-3.5 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none">
                 {/* Phone Top Notch / Dynamic Island & Status Bar */}
                 <div className="relative mx-auto mb-3 flex items-center justify-between px-2 pt-1">
                   <span className="text-[11px] font-bold text-[#0C1A2E]">
@@ -145,11 +145,11 @@ const Cta = () => {
                     Popular Land Parcels
                   </span>
 
-                  <div className="relative h-34 w-full overflow-hidden rounded-2xl border border-gray-200 shadow-sm group">
+                  <div className="relative h-34 w-full overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
                     <img
                       src="/Agricultural%201.jpg"
                       alt="Featured Land"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-linear-to-t from-[#0C1A2E]/90 via-[#0C1A2E]/40 to-transparent" />
