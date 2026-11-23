@@ -33,7 +33,7 @@ const Cta = () => {
     >
       <div className="relative mx-auto max-w-7xl">
         {/* Main Banner Card (Overflow visible so phone can pop out at top) */}
-        <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#DBEAFE] to-[#CFE3FB] px-6 pt-12 pb-0 sm:px-12 sm:pt-16 sm:pb-0 lg:px-16 lg:pt-14 lg:pb-0 shadow-[8px_8px_0px_#0C1A2E]">
+        <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#DBEAFE] to-[#CFE3FB] px-6 pt-10 pb-0 sm:px-12 sm:pt-12 sm:pb-0 lg:px-16 lg:pt-12 lg:pb-0 shadow-[8px_8px_0px_#0C1A2E]">
           {/* Internal clipped container for the concentric background aura circles */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.5rem] sm:rounded-[3rem]">
             <div className="absolute -right-24 top-1/2 -translate-y-1/2 h-[520px] w-[520px] sm:h-[620px] sm:w-[620px] rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
@@ -43,7 +43,7 @@ const Cta = () => {
 
           <div className="relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Column: Heading, Minimal Content, App Badges */}
-            <div className="lg:col-span-7 flex flex-col justify-center pb-12 sm:pb-16 lg:pb-14">
+            <div className="lg:col-span-7 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
               <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
                 AI Jamin,{" "}
                 <span className="font-serif italic font-normal text-[#1D5CA9]">
@@ -94,7 +94,7 @@ const Cta = () => {
 
             {/* Right Column: Floating iPhone Mockup sitting flush at card bottom */}
             <div className="lg:col-span-5 flex justify-center lg:justify-center items-end">
-              <div className="relative w-[285px] sm:w-[310px] lg:-mt-24 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-3.5 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none">
+              <div className="relative w-[285px] sm:w-[310px] sm:-mt-12 lg:-mt-26 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-4 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none">
                 {/* Phone Top Notch / Dynamic Island & Status Bar */}
                 <div className="relative mx-auto mb-3 flex items-center justify-between px-2 pt-1">
                   <span className="text-[11px] font-bold text-[#0C1A2E]">

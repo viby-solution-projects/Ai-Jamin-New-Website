@@ -1510,9 +1510,6 @@
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
   }
-  .pt-12 {
-    padding-top: calc(var(--spacing) * 12);
-  }
   .pt-16 {
     padding-top: calc(var(--spacing) * 16);
   }
@@ -1530,6 +1527,9 @@
   }
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
+  }
+  .pb-10 {
+    padding-bottom: calc(var(--spacing) * 10);
   }
   .pb-12 {
     padding-bottom: calc(var(--spacing) * 12);
@@ -2273,6 +2273,9 @@
     .sm\:left-6 {
       left: calc(var(--spacing) * 6);
     }
+    .sm\:-mt-12 {
+      margin-top: calc(var(--spacing) * -12);
+    }
     .sm\:mt-10 {
       margin-top: calc(var(--spacing) * 10);
     }
@@ -2441,8 +2444,8 @@
     .sm\:py-24 {
       padding-block: calc(var(--spacing) * 24);
     }
-    .sm\:pt-16 {
-      padding-top: calc(var(--spacing) * 16);
+    .sm\:pt-12 {
+      padding-top: calc(var(--spacing) * 12);
     }
     .sm\:pt-24 {
       padding-top: calc(var(--spacing) * 24);
@@ -2453,8 +2456,8 @@
     .sm\:pb-6 {
       padding-bottom: calc(var(--spacing) * 6);
     }
-    .sm\:pb-16 {
-      padding-bottom: calc(var(--spacing) * 16);
+    .sm\:pb-12 {
+      padding-bottom: calc(var(--spacing) * 12);
     }
     .sm\:pb-20 {
       padding-bottom: calc(var(--spacing) * 20);
@@ -2585,8 +2588,8 @@
     .lg\:-mt-20 {
       margin-top: calc(var(--spacing) * -20);
     }
-    .lg\:-mt-24 {
-      margin-top: calc(var(--spacing) * -24);
+    .lg\:-mt-26 {
+      margin-top: calc(var(--spacing) * -26);
     }
     .lg\:mt-12 {
       margin-top: calc(var(--spacing) * 12);
@@ -2657,8 +2660,8 @@
     .lg\:py-24 {
       padding-block: calc(var(--spacing) * 24);
     }
-    .lg\:pt-14 {
-      padding-top: calc(var(--spacing) * 14);
+    .lg\:pt-12 {
+      padding-top: calc(var(--spacing) * 12);
     }
     .lg\:pb-0 {
       padding-bottom: 0px;
