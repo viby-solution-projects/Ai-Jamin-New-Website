@@ -1069,6 +1069,12 @@
       border-color: color-mix(in oklab, var(--color-white) 25%, transparent);
     }
   }
+  .border-white\/30 {
+    border-color: color-mix(in srgb, #fff 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+    }
+  }
   .border-white\/60 {
     border-color: color-mix(in srgb, #fff 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1909,12 +1915,20 @@
     --tw-shadow: 0 1px var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-\[0_4px_16px_rgba\(0\,0\,0\,0\.5\)\] {
+    --tw-shadow: 0 4px 16px var(--tw-shadow-color, rgba(0,0,0,0.5));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_10px_25px_-5px_rgba\(0\,0\,0\,0\.12\)\,0_4px_10px_-2px_rgba\(0\,0\,0\,0\.06\)\] {
     --tw-shadow: 0 10px 25px -5px var(--tw-shadow-color, rgba(0,0,0,0.12)), 0 4px 10px -2px var(--tw-shadow-color, rgba(0,0,0,0.06));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_20px_40px_-15px_rgba\(12\,26\,46\,0\.3\)\] {
     --tw-shadow: 0 20px 40px -15px var(--tw-shadow-color, rgba(12,26,46,0.3));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[2\.5px_2\.5px_0px_\#0C1A2E\] {
+    --tw-shadow: 2.5px 2.5px 0px var(--tw-shadow-color, #0C1A2E);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[2px_2px_0px_\#0C1A2E\] {
@@ -2231,6 +2245,14 @@
         border-color: color-mix(in oklab, var(--color-white) 40%, transparent);
       }
     }
+    .hover\:border-white\/50:hover {
+      border-color: color-mix(in srgb, #fff 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-white\/50:hover {
+        border-color: color-mix(in oklab, var(--color-white) 50%, transparent);
+      }
+    }
     .hover\:bg-\[\#1D5CA9\]:hover {
       background-color: #1D5CA9;
     }
@@ -2308,6 +2330,18 @@
       --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+    .hover\:shadow-\[0_6px_20px_rgba\(29\,92\,169\,0\.6\)\]:hover {
+      --tw-shadow: 0 6px 20px var(--tw-shadow-color, rgba(29,92,169,0.6));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    .hover\:shadow-\[0_6px_22px_rgba\(29\,92\,169\,0\.7\)\]:hover {
+      --tw-shadow: 0 6px 22px var(--tw-shadow-color, rgba(29,92,169,0.7));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    .hover\:shadow-\[3\.5px_3\.5px_0px_\#0C1A2E\]:hover {
+      --tw-shadow: 3.5px 3.5px 0px var(--tw-shadow-color, #0C1A2E);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
     .hover\:shadow-\[7px_7px_0px_\#1D5CA9\]:hover {
       --tw-shadow: 7px 7px 0px var(--tw-shadow-color, #1D5CA9);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2341,11 +2375,19 @@
       filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
     }
   }
+  .active\:translate-y-0:active {
+    --tw-translate-y: 0px;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .active\:scale-95:active {
     --tw-scale-x: 95%;
     --tw-scale-y: 95%;
     --tw-scale-z: 95%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .active\:shadow-\[1px_1px_0px_\#0C1A2E\]:active {
+    --tw-shadow: 1px 1px 0px var(--tw-shadow-color, #0C1A2E);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   @media (width >= 40rem) {
     .sm\:-right-8 {

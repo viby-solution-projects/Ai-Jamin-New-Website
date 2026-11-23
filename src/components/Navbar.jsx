@@ -157,7 +157,11 @@ export default function Navbar() {
                 setMobileMenuOpen(false);
                 openGetApp();
               }}
-              className="mt-2 w-full rounded-xl bg-[#1D5CA9] py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#154784] active:scale-95 cursor-pointer"
+              className={`mt-2 w-full rounded-xl py-2.5 text-sm font-bold text-white transition-all duration-300 active:scale-95 cursor-pointer ${
+                isPastHero
+                  ? "bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E]"
+                  : "bg-[#1D5CA9] hover:bg-[#154784] border border-white/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)] hover:shadow-[0_6px_20px_rgba(29,92,169,0.6)]"
+              }`}
             >
               Get App
             </button>
