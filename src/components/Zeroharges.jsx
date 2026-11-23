@@ -168,11 +168,11 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
 
               {/* 3D Graphic: Right (5 Cols) - NO BORDER, clean floating image */}
               <div className="order-1 lg:order-2 flex justify-center items-center lg:col-span-5 relative py-2">
-                <div className="pointer-events-none absolute h-36 w-36 sm:h-44 sm:w-44 rounded-full bg-[#1D5CA9]/15 blur-2xl" />
+                <div className="pointer-events-none absolute h-48 w-48 sm:h-60 sm:w-60 lg:h-72 lg:w-72 rounded-full bg-[#1D5CA9]/15 blur-3xl" />
                 <img
                   src="/zerobg.png"
                   alt="0% charges guarantee"
-                  className="relative max-h-40 sm:max-h-48 lg:max-h-56 w-auto object-contain drop-shadow-[0_15px_30px_rgba(12,26,46,0.25)] transition-all duration-500 hover:scale-105 select-none"
+                  className="relative max-h-52 sm:max-h-64 lg:max-h-72 xl:max-h-80 w-auto object-contain drop-shadow-[0_20px_35px_rgba(12,26,46,0.3)] transition-all duration-500 hover:scale-105 select-none"
                 />
               </div>
             </div>
