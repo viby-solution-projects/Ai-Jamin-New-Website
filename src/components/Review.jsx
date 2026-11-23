@@ -41,8 +41,10 @@ const Review = ({ reviews = defaultReviews } = {}) => {
   return (
     <section
       id="reviews"
-      className="relative bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 overflow-hidden"
+      className="relative bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 overflow-hidden scroll-mt-20"
     >
+      {/* Anchor alias */}
+      <span id="review" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="relative mx-auto max-w-7xl">
         {/* Section-Wide Distributed Decorative Dots (Diverse Asymmetrical Placements) */}
         {/* Top-Left Floating Accent near Header */}

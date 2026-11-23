@@ -305,6 +305,9 @@
   .-top-16 {
     top: calc(var(--spacing) * -16);
   }
+  .-top-20 {
+    top: calc(var(--spacing) * -20);
+  }
   .-top-24 {
     top: calc(var(--spacing) * -24);
   }
@@ -824,14 +827,14 @@
   .resize {
     resize: both;
   }
-  .scroll-mt-6 {
-    scroll-margin-top: calc(var(--spacing) * 6);
-  }
   .scroll-mt-10 {
     scroll-margin-top: calc(var(--spacing) * 10);
   }
   .scroll-mt-16 {
     scroll-margin-top: calc(var(--spacing) * 16);
+  }
+  .scroll-mt-20 {
+    scroll-margin-top: calc(var(--spacing) * 20);
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -884,9 +887,6 @@
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
-  .gap-7 {
-    gap: calc(var(--spacing) * 7);
-  }
   .gap-8 {
     gap: calc(var(--spacing) * 8);
   }
@@ -914,6 +914,9 @@
   }
   .overflow-visible {
     overflow: visible;
+  }
+  .scroll-smooth {
+    scroll-behavior: smooth;
   }
   .rounded-2xl {
     border-radius: var(--radius-2xl);
@@ -999,9 +1002,6 @@
   }
   .border-\[\#1D5CA9\]\/15 {
     border-color: color-mix(in oklab, #1D5CA9 15%, transparent);
-  }
-  .border-\[\#1D5CA9\]\/25 {
-    border-color: color-mix(in oklab, #1D5CA9 25%, transparent);
   }
   .border-\[\#1D5CA9\]\/30 {
     border-color: color-mix(in oklab, #1D5CA9 30%, transparent);
@@ -1682,9 +1682,6 @@
   }
   .text-\[11px\] {
     font-size: 11px;
-  }
-  .text-\[15px\] {
-    font-size: 15px;
   }
   .leading-\[1\.08\] {
     --tw-leading: 1.08;
@@ -2732,6 +2729,9 @@
     .lg\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
+    .lg\:gap-6 {
+      gap: calc(var(--spacing) * 6);
+    }
     .lg\:gap-8 {
       gap: calc(var(--spacing) * 8);
     }
@@ -2790,6 +2790,9 @@
       font-size: var(--text-lg);
       line-height: var(--tw-leading, var(--text-lg--line-height));
     }
+    .lg\:text-\[15px\] {
+      font-size: 15px;
+    }
     .lg\:leading-\[1\.18\] {
       --tw-leading: 1.18;
       line-height: 1.18;
@@ -2798,6 +2801,12 @@
   @media (width >= 80rem) {
     .xl\:max-h-70 {
       max-height: calc(var(--spacing) * 70);
+    }
+    .xl\:gap-8 {
+      gap: calc(var(--spacing) * 8);
+    }
+    .xl\:gap-10 {
+      gap: calc(var(--spacing) * 10);
     }
     .xl\:text-4xl {
       font-size: var(--text-4xl);

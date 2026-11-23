@@ -52,9 +52,14 @@ const DealIn = () => {
 
   return (
     <section
-      id="listings"
-      className="relative bg-slate-50/70 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 border-t border-slate-200/60 scroll-mt-16 overflow-hidden"
+      id="deal-in"
+      className="relative bg-slate-50/70 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 border-t border-slate-200/60 scroll-mt-20 overflow-hidden"
     >
+      {/* Anchor alias for listings */}
+      <span
+        id="listings"
+        className="absolute -top-20 block h-0 w-0 invisible"
+      />
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">

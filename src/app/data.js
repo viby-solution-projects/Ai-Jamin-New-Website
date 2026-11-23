@@ -1,9 +1,10 @@
 export const nav = [
-  ["Buy land", "#listings"],
-  ["Sell land", "#sell"],
+  ["0% Charges", "#charges"],
+  ["Features", "#features"],
   ["Land Tools", "#tools"],
-  ["How we verify", "#verify"],
-  ["FAQ", "#faq"],
+  ["Deal In", "#deal-in"],
+  ["Reviews", "#reviews"],
+  ["FAQs", "#faq"],
 ];
 
 export const checks = [

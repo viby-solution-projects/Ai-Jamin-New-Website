@@ -43,7 +43,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
         {/* Left Side: Brand Logo + Desktop Nav Links */}
-        <div className="flex items-center gap-7 lg:gap-10">
+        <div className="flex items-center gap-6 lg:gap-8 xl:gap-10">
           <a href="#" className="group flex items-center shrink-0">
             <div className="relative flex items-center h-5.5 sm:h-6.5">
               {/* White Logo (Image 1 - Hero Section) */}
@@ -76,13 +76,13 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main"
-            className="hidden items-center gap-6 lg:gap-8 md:flex"
+            className="hidden items-center gap-4 lg:gap-6 xl:gap-8 md:flex"
           >
             {nav.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
-                className={`text-[15px] font-medium transition-colors duration-200 ${
+                className={`text-sm lg:text-[15px] font-medium transition-colors duration-200 whitespace-nowrap ${
                   isPastHero
                     ? "text-gray-700 hover:text-[#1D5CA9]"
                     : "text-white/90 hover:text-white"
@@ -99,7 +99,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openGetApp()}
-            className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] px-5 sm:px-6 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer"
+            className={`rounded-full px-5 sm:px-6 py-2 text-sm font-bold text-white transition-all duration-300 active:scale-95 cursor-pointer ${
+              isPastHero
+                ? "bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0px_#0C1A2E]"
+                : "bg-[#1D5CA9] hover:bg-[#154784] border border-white/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)] hover:shadow-[0_6px_22px_rgba(29,92,169,0.7)] hover:border-white/50 hover:-translate-y-0.5 active:translate-y-0"
+            }`}
           >
             Get App
           </button>

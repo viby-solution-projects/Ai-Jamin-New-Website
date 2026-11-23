@@ -24,8 +24,10 @@ const Faqs = () => {
   return (
     <section
       id="faq"
-      className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
+      className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-20"
     >
+      {/* Anchor alias */}
+      <span id="faqs" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="mx-auto max-w-4xl">
         {/* Top Header: Frequently Asked Questions */}
         <div className="mx-auto max-w-3xl text-center">

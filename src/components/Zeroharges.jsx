@@ -6,8 +6,13 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
   return (
     <section
       id="charges"
-      className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 scroll-mt-6"
+      className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 scroll-mt-20"
     >
+      {/* Anchor aliases */}
+      <span
+        id="zero-charges"
+        className="absolute -top-20 block h-0 w-0 invisible"
+      />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center overflow-hidden rounded-3xl border border-white/20 bg-linear-to-br from-[#246BC2] via-[#1D5CA9] to-[#0D2D56] px-6 py-10 shadow-2xl shadow-[#1D5CA9]/30 sm:rounded-[2.5rem] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
         {/* Decorative ambient background glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
