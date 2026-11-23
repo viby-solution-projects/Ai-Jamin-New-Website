@@ -2294,11 +2294,11 @@
     .sm\:h-7 {
       height: calc(var(--spacing) * 7);
     }
+    .sm\:h-9 {
+      height: calc(var(--spacing) * 9);
+    }
     .sm\:h-13 {
       height: calc(var(--spacing) * 13);
-    }
-    .sm\:h-14 {
-      height: calc(var(--spacing) * 14);
     }
     .sm\:h-17 {
       height: calc(var(--spacing) * 17);
@@ -2529,8 +2529,8 @@
     .md\:hidden {
       display: none;
     }
-    .md\:h-16 {
-      height: calc(var(--spacing) * 16);
+    .md\:h-10 {
+      height: calc(var(--spacing) * 10);
     }
     .md\:-translate-x-2 {
       --tw-translate-x: calc(var(--spacing) * -2);

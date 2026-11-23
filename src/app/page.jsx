@@ -95,9 +95,12 @@ export default function Home() {
                 {/* Logo */}
                 <a href="#" className="group inline-flex items-center gap-3">
                   <img
-                    src="/logo.png"
+                    src="/logo-nav-blue.png"
+                    onError={(e) => {
+                      e.currentTarget.src = "/Logo-blue.png";
+                    }}
                     alt="AI Jamin Logo"
-                    className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+                    className="h-8 sm:h-9 md:h-8 w-auto object-contain transition-transform group-hover:scale-105"
                   />
                 </a>
 
