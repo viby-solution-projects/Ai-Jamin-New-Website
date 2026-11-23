@@ -9,6 +9,7 @@ import {
   HiShieldCheck,
 } from "react-icons/hi2";
 import { HiHome } from "react-icons/hi";
+import { IoCellular, IoWifi, IoBatteryFull } from "react-icons/io5";
 
 // Apple Logo Vector Icon
 const AppleIcon = ({ className = "h-5 w-5" }) => (
@@ -94,18 +95,18 @@ const Cta = () => {
             {/* Right Column: Floating iPhone Mockup (Breaks out of the card at the top on desktop, just like reference) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="relative w-[285px] sm:w-[310px] lg:-mt-24 lg:-mb-10 rounded-[44px] border-[7px] border-[#0C1A2E] bg-white p-3.5 shadow-[0_30px_60px_-15px_rgba(12,26,46,0.38)] select-none transition-transform duration-300 hover:scale-[1.02]">
-                {/* Phone Top Notch / Dynamic Island */}
+                {/* Phone Top Notch / Dynamic Island & Status Bar */}
                 <div className="relative mx-auto mb-3 flex items-center justify-between px-2 pt-1">
                   <span className="text-[11px] font-bold text-[#0C1A2E]">
                     9:41
                   </span>
-                  <div className="h-4.5 w-22 rounded-full bg-black shadow-xs flex items-center justify-end pr-2">
+                  <div className="absolute left-1/2 -translate-x-1/2 h-4.5 w-20 rounded-full bg-black shadow-xs flex items-center justify-end pr-2">
                     <div className="h-2 w-2 rounded-full bg-[#1A2639]/80" />
                   </div>
-                  <div className="flex items-center gap-1">
-                    <div className="h-2.5 w-2.5 rounded-full border border-[#0C1A2E] flex items-center justify-center">
-                      <div className="h-1.5 w-1.5 rounded-full bg-[#0C1A2E]" />
-                    </div>
+                  <div className="flex items-center gap-1.5 text-[#0C1A2E]">
+                    <IoCellular className="h-3 w-3" title="Signal" />
+                    <IoWifi className="h-3 w-3" title="Wi-Fi" />
+                    <IoBatteryFull className="h-3.5 w-3.5" title="Battery" />
                   </div>
                 </div>
 
@@ -168,7 +169,7 @@ const Cta = () => {
                             <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[8px] font-semibold backdrop-blur-xs">
                               10 Bigha
                             </span>
-                            <span className="rounded-md bg-amber-300 px-1.5 py-0.5 text-[8px] font-extrabold text-black">
+                            <span className="rounded-md bg-[#1D5CA9] px-1.5 py-0.5 text-[8px] font-extrabold text-white">
                               ₹45 Lakh
                             </span>
                           </div>
@@ -208,7 +209,7 @@ const Cta = () => {
 
                 {/* Floating Bottom Nav Bar matching the dark dock in screenshot */}
                 <div className="mt-4 rounded-2xl bg-[#0C1A2E] p-1.5 flex items-center justify-around shadow-lg">
-                  <div className="flex items-center gap-1 rounded-xl bg-amber-300 px-2.5 py-1 text-[#0C1A2E]">
+                  <div className="flex items-center gap-1 rounded-xl bg-[#1D5CA9] px-2.5 py-1 text-white shadow-xs">
                     <HiHome className="h-3.5 w-3.5" />
                     <span className="text-[9px] font-bold">Home</span>
                   </div>
