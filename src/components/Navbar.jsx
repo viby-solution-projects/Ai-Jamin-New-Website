@@ -3,10 +3,12 @@
 import React, { useState, useEffect } from "react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { nav } from "../app/data";
+import { useGetApp } from "../context/GetAppContext";
 
 export default function Navbar() {
   const [isPastHero, setIsPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { openGetApp } = useGetApp();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -93,13 +95,14 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Blue Pill CTA Button (identical styling to reference screenshots) */}
-          <a
-            href="#sell"
-            className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] px-5 sm:px-6 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-95"
+          {/* Blue Pill CTA Button (opens Get App modal) */}
+          <button
+            type="button"
+            onClick={() => openGetApp()}
+            className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] px-5 sm:px-6 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer"
           >
             Get App
-          </a>
+          </button>
 
           {/* Mobile Hamburger Button */}
           <button
@@ -144,6 +147,16 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openGetApp();
+              }}
+              className="mt-2 w-full rounded-xl bg-[#1D5CA9] py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#154784] active:scale-95 cursor-pointer"
+            >
+              Get App
+            </button>
           </nav>
         </div>
       )}

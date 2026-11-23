@@ -31,6 +31,8 @@ import DealIn from "@/components/DealIn";
 import Review from "@/components/Review";
 import Faqs from "@/components/Faqs";
 import Cta from "@/components/Cta";
+import { GetAppProvider } from "@/context/GetAppContext";
+import GetAppModal from "@/components/GetAppModal";
 
 const Check = () => (
   <HiCheckCircle className="h-5 w-5 shrink-0 text-primary drop-shadow-xs" />
@@ -54,7 +56,7 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState(null);
 
   return (
-    <>
+    <GetAppProvider>
       {/* Dynamic Navbar: Image 1 style on Hero, Image 2 style after Hero */}
       <Navbar />
 
@@ -276,6 +278,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </>
+
+      {/* Get App Modal Card with Dynamic QR Code and Store Badges */}
+      <GetAppModal />
+    </GetAppProvider>
   );
 }

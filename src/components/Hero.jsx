@@ -1,7 +1,11 @@
+"use client";
+
 import React from "react";
-import { FaGooglePlay, FaApple } from "react-icons/fa6";
+import AppDownloadButtons from "./AppDownloadButtons";
+import { useGetApp } from "../context/GetAppContext";
 
 const Hero = () => {
+  const { openGetApp } = useGetApp();
   return (
     <section
       id="hero"
@@ -37,40 +41,12 @@ const Hero = () => {
         </h1>
 
         {/* Store Download Buttons with Solid White Logos */}
-        <div className="animate-hero-fade-delay-2 mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
-          {/* Google Play (Crisp White Logo) */}
-          <a
-            href="#"
-            className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-white/20 bg-black/60 px-5 sm:px-6 py-2.5 sm:py-3 text-white shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-white/40 hover:bg-black/80 hover:shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_25px_rgba(255,255,255,0.2)] active:scale-95"
-            aria-label="Get it on Google Play"
-          >
-            <FaGooglePlay className="h-7 w-7 shrink-0 text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.35)] transition-transform duration-300 group-hover:scale-110" />
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] font-medium uppercase tracking-wider text-white/80">
-                GET IT ON
-              </span>
-              <span className="text-sm sm:text-base font-bold tracking-tight text-white">
-                Google Play
-              </span>
-            </div>
-          </a>
-
-          {/* App Store (Crisp White Apple Logo) */}
-          <a
-            href="#"
-            className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-white/20 bg-black/60 px-5 sm:px-6 py-2.5 sm:py-3 text-white shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-white/40 hover:bg-black/80 hover:shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_25px_rgba(255,255,255,0.2)] active:scale-95"
-            aria-label="Download on the App Store"
-          >
-            <FaApple className="h-7 w-7 shrink-0 text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.35)] transition-transform duration-300 group-hover:scale-110" />
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] font-medium leading-tight text-white/80">
-                Download on the
-              </span>
-              <span className="text-sm sm:text-base font-bold tracking-tight text-white">
-                App Store
-              </span>
-            </div>
-          </a>
+        <div className="animate-hero-fade-delay-2 mt-8 sm:mt-10 flex flex-wrap items-center justify-center">
+          <AppDownloadButtons
+            variant="glass"
+            className="justify-center"
+            onStoreClick={(platform) => openGetApp(platform)}
+          />
         </div>
       </div>
     </section>
