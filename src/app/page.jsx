@@ -70,6 +70,9 @@ export default function Home() {
         {/* Features Section  */}
         <Features />
 
+        {/*CTA Section */}
+        <Cta />
+
         {/* Official Gujarat Land Portals & Tools Section */}
         <Tools />
 
@@ -81,9 +84,6 @@ export default function Home() {
 
         {/* FAQ Section */}
         <Faqs />
-
-        {/*CTA Section */}
-        <Cta />
       </main>
 
       {/* Footer section */}

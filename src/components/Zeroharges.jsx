@@ -116,9 +116,9 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
             </div>
 
             {/* Main Content Grid */}
-            <div className="relative mt-4 sm:mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
-              {/* 4 Focused Metric Cards: Left (7 Cols) */}
-              <div className="order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 lg:col-span-7">
+            <div className="relative mt-4 sm:mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+              {/* 4 Focused Metric Cards: Left (6 Cols) */}
+              <div className="order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 lg:col-span-6">
                 {chargeDetails.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -156,24 +156,24 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
                 })}
               </div>
 
-              {/* Massive 0% Typographic Visual: Right (5 Cols) */}
-              <div className="order-1 lg:order-2 flex justify-center items-center lg:col-span-5 relative py-2 sm:py-4 select-none">
+              {/* Massive 0% Typographic Visual: Right (6 Cols) */}
+              <div className="order-1 lg:order-2 flex justify-center items-center lg:col-span-6 relative py-2 sm:py-4 select-none">
                 <div className="relative inline-flex items-baseline justify-center group cursor-default">
                   {/* Floating Sparkle star in theme */}
-                  <Sparkle className="absolute -top-3 -left-4 sm:-top-5 sm:-left-6 h-7 w-7 sm:h-9 sm:w-9 drop-shadow-xs z-10 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+                  <Sparkle className="absolute -top-6 -left-6 sm:-top-8 sm:-left-9 h-10 w-10 sm:h-14 sm:w-14 drop-shadow-xs z-10 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
 
-                  {/* Huge "0" */}
-                  <span className="font-black text-[#1D5CA9] text-7xl sm:text-8xl md:text-9xl lg:text-[10.5rem] xl:text-[12rem] leading-none tracking-tighter drop-shadow-[5px_5px_0px_#0C1A2E] sm:drop-shadow-[7px_7px_0px_#0C1A2E] lg:drop-shadow-[9px_9px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
+                  {/* Colossal "0" */}
+                  <span className="font-black text-[#1D5CA9] text-[11rem] sm:text-[14rem] md:text-[16.5rem] lg:text-[19rem] xl:text-[22rem] 2xl:text-[25rem] leading-[0.78] tracking-tighter drop-shadow-[8px_8px_0px_#0C1A2E] sm:drop-shadow-[11px_11px_0px_#0C1A2E] lg:drop-shadow-[16px_16px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
                     0
                   </span>
 
-                  {/* Smaller "%" next to it */}
-                  <span className="font-black text-[#1D5CA9] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-none -ml-1 sm:-ml-2 drop-shadow-[4px_4px_0px_#0C1A2E] sm:drop-shadow-[5px_5px_0px_#0C1A2E] lg:drop-shadow-[7px_7px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
+                  {/* Smaller "%" beside it */}
+                  <span className="font-black text-[#1D5CA9] text-7xl sm:text-8xl md:text-9xl lg:text-[12rem] xl:text-[14rem] 2xl:text-[16rem] leading-[0.78] -ml-3 sm:-ml-5 md:-ml-7 lg:-ml-9 drop-shadow-[6px_6px_0px_#0C1A2E] sm:drop-shadow-[8px_8px_0px_#0C1A2E] lg:drop-shadow-[12px_12px_0px_#0C1A2E] transition-transform duration-300 group-hover:scale-105">
                     %
                   </span>
 
                   {/* Floating Sparkle star bottom right */}
-                  <Sparkle className="absolute -bottom-2 -right-4 sm:-bottom-3 sm:-right-6 h-6 w-6 sm:h-8 sm:w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                  <Sparkle className="absolute -bottom-4 -right-6 sm:-bottom-6 sm:-right-9 h-9 w-9 sm:h-12 sm:w-12 drop-shadow-xs z-10 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
                 </div>
               </div>
             </div>
