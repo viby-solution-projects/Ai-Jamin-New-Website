@@ -92,41 +92,19 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out ${
-          isPastHero
-            ? "bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
-            : "bg-black/15 backdrop-blur-xs border-b border-white/10"
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Left Side: Brand Logo + Desktop Nav Links */}
           <div className="flex items-center gap-5 lg:gap-7 xl:gap-9">
             <a href="/" className="group flex items-center shrink-0">
               <div className="relative flex items-center h-5.5 sm:h-6.5">
-                {/* White Logo (Hero Section on Homepage) */}
-                <img
-                  src="/logo-nav-white.png"
-                  onError={(e) => {
-                    e.currentTarget.src = "/Logo-white.png";
-                  }}
-                  alt="AI Jamin Logo"
-                  className={`h-5.5 sm:h-6.5 w-auto object-contain transition-opacity duration-300 ease-in-out ${
-                    isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
-                  }`}
-                />
-                {/* Blue Logo (Scrolled / Subpages) */}
                 <img
                   src="/logo-nav-blue.png"
                   onError={(e) => {
                     e.currentTarget.src = "/Logo-blue.png";
                   }}
                   alt="AI Jamin Logo"
-                  className={`absolute inset-0 h-5.5 sm:h-6.5 w-auto object-contain transition-opacity duration-300 ease-in-out ${
-                    isPastHero
-                      ? "opacity-100 pointer-events-auto"
-                      : "opacity-0 pointer-events-none"
-                  }`}
+                  className="h-5.5 sm:h-6.5 w-auto object-contain"
                 />
               </div>
             </a>
@@ -146,9 +124,7 @@ export default function Navbar() {
                     className={`text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
                       isActive
                         ? "text-[#1D5CA9] font-bold"
-                        : isPastHero
-                          ? "text-gray-700 hover:text-[#1D5CA9] font-medium"
-                          : "text-white/90 hover:text-white font-medium"
+                        : "text-gray-700 hover:text-[#1D5CA9] font-medium"
                     }`}
                   >
                     {label}
@@ -159,15 +135,11 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Desktop Blue Pill CTA Button */}
+            {/* Desktop Pill CTA Button with #1D5CA9 & Signature Theme Shadow */}
             <button
               type="button"
               onClick={() => openGetApp()}
-              className={`rounded-full px-5 sm:px-6 py-2 text-sm font-bold text-white transition-all duration-300 active:scale-95 cursor-pointer ${
-                isPastHero
-                  ? "bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0px_#0C1A2E]"
-                  : "bg-[#1D5CA9] hover:bg-[#154784] border border-white/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)] hover:shadow-[0_6px_22px_rgba(29,92,169,0.7)] hover:border-white/50 hover:-translate-y-0.5 active:translate-y-0"
-              }`}
+              className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] px-5 sm:px-6 py-2 text-sm font-bold text-white transition-all duration-300 active:scale-95 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0px_#0C1A2E]"
             >
               Get App
             </button>
@@ -175,11 +147,7 @@ export default function Navbar() {
             {/* Mobile Animated Hamburger Trigger Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className={`flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all duration-200 md:hidden active:scale-95 ${
-                isPastHero
-                  ? "border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E]"
-                  : "border-white/40 bg-black/40 text-white backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
-              }`}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] transition-all duration-200 md:hidden active:scale-95"
               aria-label="Open full screen navigation"
             >
               <HiBars3 className="h-6 w-6 stroke-[2.2]" />

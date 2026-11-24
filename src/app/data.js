@@ -1,7 +1,5 @@
 export const nav = [
-  ["0% Charges", "#charges"],
   ["Features", "#features"],
-  ["Land Tools", "#tools"],
   ["Deal In", "#deal-in"],
   ["Reviews", "#reviews"],
   ["FAQs", "#faq"],

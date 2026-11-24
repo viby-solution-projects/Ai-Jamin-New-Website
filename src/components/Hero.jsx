@@ -6,49 +6,56 @@ import { useGetApp } from "../context/GetAppContext";
 
 const Hero = () => {
   const { openGetApp } = useGetApp();
+
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 pt-10 pb-16 text-center sm:px-8 md:pt-32 md:pb-24"
+      className="relative bg-white h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-0"
     >
-      {/* Background Video Layer: High Visibility & Clarity */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-cover"
-        >
-          <source src="/hero_video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+      {/* Background Landscape Layer with Extended White Gradient Fade */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+        <img
+          src="/hero.jpg"
+          alt="Gujarat Farmland & Rolling Hills"
+          className="w-full h-full object-cover object-bottom"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, transparent 20%, rgba(0,0,0,0.25) 38%, rgba(0,0,0,0.7) 55%, black 75%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, transparent 20%, rgba(0,0,0,0.25) 38%, rgba(0,0,0,0.7) 55%, black 75%)",
+          }}
+        />
 
-        {/* Cinematic Scrim Overlays */}
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/75" />
+        {/* Ambient Top White Scrim extending further down for seamless blend */}
+        <div className="absolute inset-x-0 top-0 h-[62%] sm:h-[68%] bg-gradient-to-b from-white from-25% via-white/85 via-55% to-transparent pointer-events-none" />
       </div>
 
-      {/* Ambient Pulsing Glow Animation */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] sm:h-[420px] w-[580px] sm:w-[720px] max-w-full rounded-full bg-gradient-to-tr from-[#1D5CA9]/35 via-cyan-400/20 to-transparent blur-3xl animate-glow-pulse" />
-
-      {/* Hero Foreground Content with Smooth Animations */}
-      <div className="relative z-28 mx-auto flex w-full max-w-4xl flex-col items-center">
-        {/* Main Headline with Entrance Animation - Solid Pure White Text */}
-        <h1 className="animate-hero-fade-delay-1 mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-2xl sm:text-6xl lg:text-7xl">
-          Land in Gujarat, <br className="hidden sm:inline" />
-          <span className="text-white">checked before you visit.</span>
+      {/* Hero Foreground Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center text-center px-4 sm:px-6 pt-4 sm:pt-8">
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.12]">
+          Land in Gujarat, <br />
+          <span className="text-[#1D5CA9]">checked before you visit.</span>
         </h1>
 
-        {/* Store Download Buttons with Solid White Logos */}
-        <div className="animate-hero-fade-delay-2 mt-8 sm:mt-10 flex flex-wrap items-center justify-center">
+        {/* Subtitle Paragraph */}
+        <p className="mt-4 text-sm sm:text-base lg:text-lg text-gray-600 font-normal leading-relaxed max-w-xl">
+          Direct zero-brokerage land marketplace. Search verified agricultural &
+          NA plots with official AnyRoR 7/12 records and clear revenue titles.
+        </p>
+
+        {/* Store Download Buttons */}
+        <div className="mt-6 sm:mt-7 flex items-center justify-center">
           <AppDownloadButtons
-            variant="glass"
-            className="justify-center"
+            variant="dark"
+            className="justify-center scale-95 sm:scale-100"
             onStoreClick={(platform) => openGetApp(platform)}
           />
         </div>
       </div>
+
+      {/* Spacer to keep foreground balanced */}
+      <div className="flex-1 pointer-events-none" />
     </section>
   );
 };
