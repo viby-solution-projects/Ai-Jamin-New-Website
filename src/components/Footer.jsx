@@ -8,9 +8,9 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-gray-900">
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8">
-        {/* Main Footer Content */}
+    <footer className="border-t border-slate-200/80 bg-white text-gray-900 overflow-hidden w-full pb-0 mb-0">
+      {/* Upper Footer Links Container */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-0 mb-0">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Brand Column (Logo, Tagline) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
@@ -38,7 +38,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right Links Columns: Essential Links, Social Media, Legal */}
+          {/* Right Links Columns: Essential Links, Social Media, Quick Info */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {/* Column 1: Essential Links */}
             <div>
@@ -59,7 +59,7 @@ export default function Footer() {
                     href="/#charges"
                     className="text-gray-600 transition-colors hover:text-primary"
                   >
-                    Pricing (0 Charges)
+                    Pricing (0% Charges)
                   </a>
                 </li>
                 <li>
@@ -67,7 +67,7 @@ export default function Footer() {
                     href="/#tools"
                     className="text-gray-600 transition-colors hover:text-primary"
                   >
-                    AnyRoR Land Tools
+                    Land Tools
                   </a>
                 </li>
                 <li>
@@ -144,66 +144,89 @@ export default function Footer() {
                     className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
                   >
                     <FaWhatsapp className="h-4 w-4 text-primary" />
-                    <span>WhatsApp Community</span>
+                    <span>WhatsApp</span>
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Legal */}
+            {/* Column 3: Gujarat Desks */}
             <div>
               <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                Legal
+                Coverage
               </h3>
-              <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <a
-                    href="#terms"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Terms &amp; Condition
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#privacy"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#cookies"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Cookie Policy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#disclaimer"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Revenue Disclaimer
-                  </a>
+              <ul className="mt-4 space-y-3 text-sm text-gray-600">
+                <li className="font-medium text-gray-900">Surat District</li>
+                <li>Navsari District</li>
+                <li>Bharuch Corridor</li>
+                <li>Kamrej &amp; Olpad Hubs</li>
+                <li className="pt-1 text-xs text-primary font-semibold">
+                  0% Brokerage Assured
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Location */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-8 text-xs text-gray-500 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} AI Jamin Technologies. All rights
-            reserved.
-          </p>
-          <p className="flex items-center gap-2">
-            <span>Made with trust in Gujarat</span>
-            <span>•</span>
-            <span>Surat | Navsari | Bharuch</span>
-          </p>
+        {/* Bottom Bar: Terms & Privacy on Left, Copyright on Right */}
+        <div className="mt-14 pt-8 border-t border-slate-200/80 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-medium">
+          <div className="flex items-center gap-6">
+            <a
+              href="#terms"
+              className="text-gray-600 hover:text-gray-900 transition-colors"
+            >
+              Terms
+            </a>
+            <a
+              href="#privacy"
+              className="text-gray-600 hover:text-gray-900 transition-colors"
+            >
+              Privacy
+            </a>
+          </div>
+          <div>© {new Date().getFullYear()} AI Jamin. All rights reserved.</div>
+        </div>
+
+        {/* Massive Wordmark: Zero bottom margin/padding + Richer Gradient */}
+        <div className="w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-4 leading-none pb-0 mb-0">
+          <svg
+            viewBox="0 0 1200 308"
+            className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="footerWordmarkGrad"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="#1D5CA9" stopOpacity="1" />
+                <stop offset="25%" stopColor="#1D5CA9" stopOpacity="0.88" />
+                <stop offset="55%" stopColor="#1D5CA9" stopOpacity="0.55" />
+                <stop offset="82%" stopColor="#1D5CA9" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#1D5CA9" stopOpacity="0.04" />
+              </linearGradient>
+            </defs>
+            <text
+              x="0"
+              y="300"
+              fill="url(#footerWordmarkGrad)"
+              style={{
+                fontFamily:
+                  "'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontWeight: 900,
+                fontSize: "350px",
+                letterSpacing: "-0.04em",
+              }}
+              textLength="1200"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              AI Jamin
+            </text>
+          </svg>
         </div>
       </div>
     </footer>
