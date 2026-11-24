@@ -86,10 +86,30 @@ export const faqs = [
 ];
 
 export const charges = [
-  { value: "0%", label: "Brokerage" },
-  { value: "₹0", label: "Listing Fee" },
-  { value: "₹0", label: "Joining Fee" },
-  { value: "0%", label: "Commission" },
+  {
+    value: "0%",
+    label: "Brokerage",
+    tag: "Save 1-2% Cuts",
+    description: "Direct buyer-seller deals with zero middleman fee.",
+  },
+  {
+    value: "₹0",
+    label: "Listing Fee",
+    tag: "Free Unlimited",
+    description: "List your property without paying any upfront charges.",
+  },
+  {
+    value: "₹0",
+    label: "Joining Fee",
+    tag: "Instant Access",
+    description: "Create your verified account at absolutely zero cost.",
+  },
+  {
+    value: "0%",
+    label: "Commission",
+    tag: "Keep 100%",
+    description: "Retain 100% of your property transaction value.",
+  },
 ];
 
 export const reviews = [

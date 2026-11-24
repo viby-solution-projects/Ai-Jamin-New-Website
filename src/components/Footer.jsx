@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 import {
   FaWhatsapp,
   FaInstagram,
@@ -6,28 +8,43 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 
+const ESSENTIAL_LINKS = [
+  { label: "About Us", href: "/about" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing (0% Charges)", href: "/#charges" },
+  { label: "Land Tools", href: "/#tools" },
+  { label: "We Deal In", href: "/#deal-in" },
+  { label: "FAQs", href: "/#faq" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
+  { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
+  { label: "Twitter (X)", href: "https://twitter.com", icon: FaXTwitter },
+  { label: "WhatsApp", href: "https://whatsapp.com", icon: FaWhatsapp },
+];
+
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-[#FDFDFD] text-gray-900 overflow-hidden w-full pb-0 mb-0">
-      {/* Upper Footer Links Container */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-0 mb-0">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Brand Column (Logo, Tagline) */}
+          {/* Brand info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              {/* Logo */}
-              <a href="/" className="group inline-flex items-center gap-3">
-                <img
+              <Link href="/" className="group inline-flex items-center gap-3">
+                <Image
                   src="/logo-nav-blue.png"
-                  onError={(e) => {
-                    e.currentTarget.src = "/Logo-blue.png";
-                  }}
                   alt="AI Jamin Logo"
+                  width={140}
+                  height={32}
                   className="h-8 sm:h-9 md:h-8 w-auto object-contain transition-transform group-hover:scale-105"
                 />
-              </a>
+              </Link>
 
-              {/* Tagline / Subtitle */}
               <p className="mt-2 text-xs font-bold text-primary tracking-wide uppercase">
                 Gujarat&apos;s Land Marketplace
               </p>
@@ -38,127 +55,47 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right Links Columns: Essential Links, Social Media, Quick Info */}
+          {/* Navigation and info links */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-            {/* Column 1: Essential Links */}
             <div>
               <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
                 Essential Links
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <a
-                    href="/about"
-                    className="text-gray-600 transition-colors hover:text-primary font-medium"
-                  >
-                    About Us
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#features"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#charges"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Pricing (0% Charges)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#tools"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    Land Tools
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#deal-in"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    We Deal In
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#faq"
-                    className="text-gray-600 transition-colors hover:text-primary"
-                  >
-                    FAQs
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/contact"
-                    className="text-gray-600 transition-colors hover:text-primary font-medium"
-                  >
-                    Contact Us
-                  </a>
-                </li>
+                {ESSENTIAL_LINKS.map(({ label, href }) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className="text-gray-600 transition-colors hover:text-primary font-medium"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 2: Social Media */}
             <div>
               <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
                 Social Media
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
-                  >
-                    <FaInstagram className="h-4 w-4 text-primary" />
-                    <span>Instagram</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
-                  >
-                    <FaFacebookF className="h-4 w-4 text-primary" />
-                    <span>Facebook</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://twitter.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
-                  >
-                    <FaXTwitter className="h-4 w-4 text-primary" />
-                    <span>Twitter (X)</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://whatsapp.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
-                  >
-                    <FaWhatsapp className="h-4 w-4 text-primary" />
-                    <span>WhatsApp</span>
-                  </a>
-                </li>
+                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-primary"
+                    >
+                      <Icon className="h-4 w-4 text-primary" />
+                      <span>{label}</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 3: Gujarat Desks */}
             <div>
               <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
                 Coverage
@@ -176,7 +113,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Terms & Privacy on Left, Copyright on Right (No border divider, clean modern layout matching Influish) */}
+        {/* Legal & copyright */}
         <div className="mt-12 sm:mt-16 pt-4 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-medium">
           <div className="flex items-center gap-6">
             <a
@@ -192,16 +129,17 @@ export default function Footer() {
               Privacy
             </a>
           </div>
-          <div>© {new Date().getFullYear()} AI Jamin. All rights reserved.</div>
+          <div>© {currentYear} AI Jamin. All rights reserved.</div>
         </div>
 
-        {/* Massive Wordmark: Clean, rich gradient matching Influish design */}
+        {/* Wordmark branding SVG */}
         <div className="w-full overflow-hidden select-none pointer-events-none mt-3 sm:mt-5 leading-none pb-0 -mb-2 sm:-mb-3">
           <svg
             viewBox="0 0 1200 308"
             className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
             <defs>
               <linearGradient

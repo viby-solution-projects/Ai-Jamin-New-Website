@@ -3,22 +3,9 @@
 import React, { useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { faqs } from "@/app/data";
+import { Sparkle } from "./Decorative";
 
-// 4-point Sparkle Star matching the neo-brutalist theme
-const Sparkle = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="#FFFFFF"
-    stroke="#0C1A2E"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-  </svg>
-);
-
-const Faqs = () => {
+export default function Faqs() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
@@ -26,16 +13,13 @@ const Faqs = () => {
       id="faq"
       className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 scroll-mt-20"
     >
-      {/* Anchor alias */}
       <span id="faqs" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="mx-auto max-w-4xl">
-        {/* Top Header: Frequently Asked Questions */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
             Frequently Asked Questions
           </h2>
 
-          {/* Centered wireframe accent underline */}
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
@@ -47,7 +31,6 @@ const Faqs = () => {
           </p>
         </div>
 
-        {/* Accordion Questions */}
         <div className="mt-12 flex flex-col gap-4">
           {faqs.map(([question, answer], index) => {
             const isOpen = openFaq === index;
@@ -60,10 +43,10 @@ const Faqs = () => {
                     : "shadow-[5px_5px_0px_#0C1A2E] sm:shadow-[6px_6px_0px_#0C1A2E] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1D5CA9]"
                 }`}
               >
-                {/* 4-point Sparkle Accent matching Review Card 3 */}
                 <Sparkle className="absolute -bottom-2.5 -right-2.5 h-6 w-6 sm:h-7 sm:w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
                 <button
+                  type="button"
                   onClick={() => setOpenFaq(isOpen ? null : index)}
                   className="flex w-full items-center justify-between p-5 text-left transition-colors sm:p-6 cursor-pointer"
                   aria-expanded={isOpen}
@@ -94,6 +77,4 @@ const Faqs = () => {
       </div>
     </section>
   );
-};
-
-export default Faqs;
+}

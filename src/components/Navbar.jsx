@@ -1,92 +1,43 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { HiBars3, HiXMark, HiArrowRight } from "react-icons/hi2";
 import { nav } from "../app/data";
 import { useGetApp } from "../context/GetAppContext";
-
-// 4-point Sparkle Star with dark outline matching AI Jamin design system
-const Sparkle = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="#FFFFFF"
-    stroke="#0C1A2E"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-  </svg>
-);
-
-// Dot Matrix Background Accent (signature ::: pattern)
-const DotMatrix = ({
-  className = "",
-  rows = 4,
-  cols = 4,
-  dotClass = "bg-[#0C1A2E]",
-}) => (
-  <div
-    className={`pointer-events-none select-none grid gap-1.5 ${className}`}
-    style={{
-      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-    }}
-  >
-    {[...Array(rows * cols)].map((_, i) => (
-      <span key={i} className={`h-1 w-1 rounded-full ${dotClass}`} />
-    ))}
-  </div>
-);
+import { Sparkle, DotMatrix } from "./Decorative";
 
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [isPastHero, setIsPastHero] = useState(!isHome);
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { openGetApp } = useGetApp();
 
-  // Lock body scroll when mobile full-screen menu is open
+  // Prevent background scroll when mobile menu is active
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
-  // Scrollspy & Hero detection for homepage
+  // Track active section on home page scroll
   useEffect(() => {
-    if (!isHome) {
-      setIsPastHero(true);
-      setActiveSection("");
-      return;
-    }
+    if (!isHome) return;
 
     const sectionIds = nav
       .filter(([_, href]) => href.startsWith("#"))
       .map(([_, href]) => href.slice(1));
 
     const handleScroll = () => {
-      const heroEl = document.getElementById("hero");
-      if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        setIsPastHero(rect.bottom <= 68);
-      } else {
-        setIsPastHero(true);
-      }
-
-      // Offset for sticky navbar
       const scrollPosition = window.scrollY + 140;
-
-      // Highlight last section if scrolled to page bottom
       const isBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 100;
+
       if (isBottom) {
         setActiveSection(sectionIds[sectionIds.length - 1]);
         return;
@@ -105,7 +56,6 @@ export default function Navbar() {
         }
       }
 
-      // Fallback: pick the closest section scrolled past
       if (!currentSection && window.scrollY > 250) {
         for (let i = sectionIds.length - 1; i >= 0; i--) {
           const el = document.getElementById(sectionIds[i]);
@@ -119,7 +69,6 @@ export default function Navbar() {
       setActiveSection(currentSection);
     };
 
-    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll);
     return () => {
@@ -152,23 +101,21 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-[#FDFDFD]/95 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
-          {/* Left Side: Brand Logo */}
           <div className="flex items-center shrink-0">
-            <a href="/" className="group flex items-center shrink-0">
+            <Link href="/" className="group flex items-center shrink-0">
               <div className="relative flex items-center h-5.5 sm:h-6.5">
-                <img
+                <Image
                   src="/logo-nav-blue.png"
-                  onError={(e) => {
-                    e.currentTarget.src = "/Logo-blue.png";
-                  }}
                   alt="AI Jamin Logo"
+                  width={140}
+                  height={26}
+                  priority
                   className="h-5.5 sm:h-6.5 w-auto object-contain"
                 />
               </div>
-            </a>
+            </Link>
           </div>
 
-          {/* Centered Desktop Navigation Links */}
           <nav
             aria-label="Main"
             className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-5 lg:gap-7 xl:gap-8"
@@ -177,7 +124,7 @@ export default function Navbar() {
               const targetHref = resolveHref(href);
               const isActive = getIsActive(href);
               return (
-                <a
+                <Link
                   key={href}
                   href={targetHref}
                   onClick={() => handleNavClick(href)}
@@ -191,13 +138,12 @@ export default function Navbar() {
                   {isActive && (
                     <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#1D5CA9] transition-all" />
                   )}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            {/* Desktop Pill CTA Button with #1D5CA9 & Signature Theme Shadow */}
             <button
               type="button"
               onClick={() => openGetApp()}
@@ -206,7 +152,6 @@ export default function Navbar() {
               Get App
             </button>
 
-            {/* Mobile Animated Hamburger Trigger Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
               className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] transition-all duration-200 md:hidden active:scale-95"
@@ -226,7 +171,6 @@ export default function Navbar() {
             : "opacity-0 pointer-events-none -translate-y-5"
         }`}
       >
-        {/* Background Decorative Matrix and Sparkles */}
         <DotMatrix
           rows={5}
           cols={5}
@@ -239,24 +183,21 @@ export default function Navbar() {
         />
         <Sparkle className="absolute top-28 left-8 h-6 w-6 pointer-events-none opacity-40" />
 
-        {/* Top Header inside Full Screen Menu */}
         <div className="flex h-16 sm:h-17 shrink-0 items-center justify-between border-b-2 border-[#0C1A2E]/10 px-5 sm:px-8 bg-white/80 backdrop-blur-md">
-          <a
+          <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center"
           >
-            <img
+            <Image
               src="/logo-nav-blue.png"
-              onError={(e) => {
-                e.currentTarget.src = "/Logo-blue.png";
-              }}
               alt="AI Jamin Logo"
+              width={140}
+              height={26}
               className="h-6 w-auto object-contain"
             />
-          </a>
+          </Link>
 
-          {/* Close Button */}
           <button
             onClick={() => setMobileMenuOpen(false)}
             className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] transition-all duration-200 hover:bg-[#1D5CA9] hover:text-white active:scale-95"
@@ -266,7 +207,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Scrollable Center Nav Links with Staggered Entrance */}
         <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 flex flex-col justify-center">
           <div className="mb-3">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1D5CA9]">
@@ -279,7 +219,7 @@ export default function Navbar() {
               const targetHref = resolveHref(href);
               const isActive = getIsActive(href);
               return (
-                <a
+                <Link
                   key={href}
                   href={targetHref}
                   onClick={() => {
@@ -320,15 +260,13 @@ export default function Navbar() {
                       <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom Full-Screen Action Bar */}
         <div className="shrink-0 border-t-2 border-[#0C1A2E]/10 bg-white/95 backdrop-blur-md px-6 pt-4 pb-6 sm:px-8">
-          {/* Big Neobrutalist Get App Button */}
           <button
             type="button"
             onClick={() => {

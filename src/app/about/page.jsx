@@ -1,124 +1,86 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GetAppProvider, useGetApp } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
+import { Sparkle, DotMatrix } from "@/components/Decorative";
 import {
-  HiShieldCheck,
-  HiCheckBadge,
   HiOutlineDocumentCheck,
   HiOutlineMapPin,
   HiOutlineScale,
   HiOutlineSparkles,
   HiArrowRight,
-  HiOutlineBuildingOffice2,
-  HiOutlineUserGroup,
 } from "react-icons/hi2";
-import { FaWhatsapp } from "react-icons/fa6";
 
-// 4-point Sparkle Star with dark outline matching AI Jamin design system
-const Sparkle = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="#FFFFFF"
-    stroke="#0C1A2E"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-  </svg>
-);
+const STATS_DATA = [
+  {
+    value: "0%",
+    label: "Brokerage Charged",
+    sub: "No commissions for buyers or sellers.",
+  },
+  {
+    value: "100%",
+    label: "Title Scrutiny",
+    sub: "AnyRoR 7/12 & e-Dhara cross-checked.",
+  },
+  {
+    value: "500+",
+    label: "Verified Parcels",
+    sub: "Agricultural farmlands & NA plots.",
+  },
+  {
+    value: "4+",
+    label: "Districts Covered",
+    sub: "Surat, Navsari, Bharuch & Tapi.",
+  },
+];
 
-// Dot Matrix Background Accent
-const DotMatrix = ({
-  className = "",
-  rows = 4,
-  cols = 4,
-  dotClass = "bg-[#0C1A2E]",
-}) => (
-  <div
-    className={`pointer-events-none select-none grid gap-1.5 ${className}`}
-    style={{
-      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-    }}
-  >
-    {[...Array(rows * cols)].map((_, i) => (
-      <span key={i} className={`h-1 w-1 rounded-full ${dotClass}`} />
-    ))}
-  </div>
-);
+const PILLARS_DATA = [
+  {
+    icon: HiOutlineScale,
+    title: "Zero Brokerage Guarantee",
+    desc: "Traditional brokers charge 2% to 5% commission on land deals. AI Jamin is built on a strict 0% brokerage policy, saving lakhs of rupees directly for farmers and buyers.",
+  },
+  {
+    icon: HiOutlineDocumentCheck,
+    title: "100% Revenue Scrutiny",
+    desc: "Every listing is cross-verified against official Gujarat Government land portals including AnyRoR, 7/12 extracts, 8A khata records, and Garvi registered deed data.",
+  },
+  {
+    icon: HiOutlineMapPin,
+    title: "On-Ground Demarcation",
+    desc: "We don't rely solely on online claims. Our local field representatives physically visit parcels to verify road access, boundary markings, and TP/DP scheme alignments.",
+  },
+  {
+    icon: HiOutlineSparkles,
+    title: "AI-Powered Matching",
+    desc: "Intelligent land discovery connects verified sellers directly with genuine buyers based on soil type, zone classifications, water access, and investment goals.",
+  },
+];
+
+const COMMITMENTS_DATA = [
+  {
+    badge: "For Farmers & Landowners",
+    title: "Sell directly at true market value without broker cuts.",
+    desc: "No middlemen undervaluing your ancestral agricultural land. Reach verified buyers directly across Gujarat and keep 100% of your sale proceeds.",
+  },
+  {
+    badge: "For Buyers & Investors",
+    title: "Purchase with complete legal safety and clear land titles.",
+    desc: "Get full clarity on tenure status (Old Tenure / New Tenure), encumbrance certificates, NA permissions, and exact road access before making any commitment.",
+  },
+];
 
 function AboutContent() {
   const { openGetApp } = useGetApp();
 
-  const stats = [
-    {
-      value: "0%",
-      label: "Brokerage Charged",
-      sub: "No commissions for buyers or sellers.",
-    },
-    {
-      value: "100%",
-      label: "Title Scrutiny",
-      sub: "AnyRoR 7/12 & e-Dhara cross-checked.",
-    },
-    {
-      value: "500+",
-      label: "Verified Parcels",
-      sub: "Agricultural farmlands & NA plots.",
-    },
-    {
-      value: "4+",
-      label: "Districts Covered",
-      sub: "Surat, Navsari, Bharuch & Tapi.",
-    },
-  ];
-
-  const pillars = [
-    {
-      icon: HiOutlineScale,
-      title: "Zero Brokerage Guarantee",
-      desc: "Traditional brokers charge 2% to 5% commission on land deals. AI Jamin is built on a strict 0% brokerage policy, saving lakhs of rupees directly for farmers and buyers.",
-    },
-    {
-      icon: HiOutlineDocumentCheck,
-      title: "100% Revenue Scrutiny",
-      desc: "Every listing is cross-verified against official Gujarat Government land portals including AnyRoR, 7/12 extracts, 8A khata records, and Garvi registered deed data.",
-    },
-    {
-      icon: HiOutlineMapPin,
-      title: "On-Ground Demarcation",
-      desc: "We don't rely solely on online claims. Our local field representatives physically visit parcels to verify road access, boundary markings, and TP/DP scheme alignments.",
-    },
-    {
-      icon: HiOutlineSparkles,
-      title: "AI-Powered Matching",
-      desc: "Intelligent land discovery connects verified sellers directly with genuine buyers based on soil type, zone classifications, water access, and investment goals.",
-    },
-  ];
-
-  const commitments = [
-    {
-      badge: "For Farmers & Landowners",
-      title: "Sell directly at true market value without broker cuts.",
-      desc: "No middlemen undervaluing your ancestral agricultural land. Reach verified buyers directly across Gujarat and keep 100% of your sale proceeds.",
-    },
-    {
-      badge: "For Buyers & Investors",
-      title: "Purchase with complete legal safety and clear land titles.",
-      desc: "Get full clarity on tenure status (Old Tenure / New Tenure), encumbrance certificates, NA permissions, and exact road access before making any commitment.",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-[#FDFDFD] pt-24 sm:pt-32 pb-20 select-none">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        {/* ========================================================= */}
-        {/* Hero Header: Classic Title matching AI Jamin Design       */}
-        {/* ========================================================= */}
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto relative">
           <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0C1A2E] bg-white px-3.5 py-1 text-xs font-bold text-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E] mb-6">
             <Sparkle className="h-3.5 w-3.5" />
@@ -130,7 +92,6 @@ function AboutContent() {
             <span className="text-[#1D5CA9]">AI-Verified</span> Land Deals
           </h1>
 
-          {/* Wireframe-style accent underline */}
           <div className="mx-auto mt-4 flex flex-col items-center gap-1">
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
@@ -144,11 +105,9 @@ function AboutContent() {
           </p>
         </div>
 
-        {/* ========================================================= */}
-        {/* Impact Numbers Grid: Neobrutalist Cards                   */}
-        {/* ========================================================= */}
+        {/* Stats Grid */}
         <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {stats.map((s, idx) => (
+          {STATS_DATA.map((s, idx) => (
             <div
               key={idx}
               className="group relative rounded-2xl border-2 border-[#0C1A2E] bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#0C1A2E] transition-all hover:-translate-y-1 hover:shadow-[4.5px_4.5px_0px_#0C1A2E]"
@@ -166,9 +125,7 @@ function AboutContent() {
           ))}
         </div>
 
-        {/* ========================================================= */}
-        {/* Our Purpose & Story Section                               */}
-        {/* ========================================================= */}
+        {/* Mission Story Section */}
         <div className="mt-16 sm:mt-20 rounded-3xl border-2 border-[#0C1A2E] bg-white p-7 sm:p-10 lg:p-12 shadow-[4px_4px_0px_#0C1A2E] relative overflow-hidden">
           <DotMatrix
             rows={5}
@@ -188,7 +145,8 @@ function AboutContent() {
               In Gujarat, buying or selling land has historically been filled
               with uncertainty: middlemen charging 2% to 5% commissions, forged
               or outdated 7/12 papers, non-disclosed legal disputes, and
-              confusion surrounding TP (Town Planning) and DP scheme reservations.
+              confusion surrounding TP (Town Planning) and DP scheme
+              reservations.
             </p>
 
             <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
@@ -202,9 +160,7 @@ function AboutContent() {
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* Core Pillars Grid: 4 Feature Blocks                       */}
-        {/* ========================================================= */}
+        {/* Core Pillars */}
         <div className="mt-16 sm:mt-20">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
@@ -216,7 +172,7 @@ function AboutContent() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {pillars.map((p, idx) => {
+            {PILLARS_DATA.map((p, idx) => {
               const Icon = p.icon;
               return (
                 <div
@@ -238,11 +194,9 @@ function AboutContent() {
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* Two Commitments: Farmers vs Buyers                        */}
-        {/* ========================================================= */}
+        {/* Commitments */}
         <div className="mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {commitments.map((c, idx) => (
+          {COMMITMENTS_DATA.map((c, idx) => (
             <div
               key={idx}
               className="rounded-2xl border-2 border-[#0C1A2E] bg-gradient-to-br from-white to-[#F9FBFE] p-7 sm:p-8 shadow-[3px_3px_0px_#0C1A2E]"
@@ -260,9 +214,7 @@ function AboutContent() {
           ))}
         </div>
 
-        {/* ========================================================= */}
-        {/* Bottom Action CTA                                         */}
-        {/* ========================================================= */}
+        {/* Action CTA */}
         <div className="mt-16 sm:mt-20 rounded-3xl border-2 border-[#0C1A2E] bg-[#1D5CA9] p-8 sm:p-12 text-white shadow-[4px_4px_0px_#0C1A2E] flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl text-center md:text-left">
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -285,12 +237,12 @@ function AboutContent() {
               <HiArrowRight className="h-4 w-4" />
             </button>
 
-            <a
+            <Link
               href="/contact"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#0C1A2E] bg-[#0C1A2E] px-6 py-3 text-sm font-extrabold text-white shadow-[3px_3px_0px_#0C1A2E] hover:bg-black active:scale-95 transition-all"
             >
               <span>Contact Desk</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

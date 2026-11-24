@@ -7,7 +7,6 @@ import { GetAppProvider } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
 import {
   HiArrowTopRightOnSquare,
-  HiCheck,
   HiOutlineDocumentDuplicate,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -26,9 +25,6 @@ function ContactContent() {
   return (
     <main className="min-h-screen bg-[#FDFDFD] pt-28 sm:pt-36 pb-20 select-none">
       <div className="mx-auto w-full max-w-4xl px-6 sm:px-8">
-        {/* ========================================================= */}
-        {/* Centered Classic Header matching Jeffrey's Toys Reference */}
-        {/* ========================================================= */}
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.25em] text-gray-950">
             Contact Us
@@ -47,12 +43,10 @@ function ContactContent() {
           </p>
         </div>
 
-        {/* ========================================================= */}
-        {/* Information Grid (Classic Typography, Clean & Minimal)    */}
-        {/* ========================================================= */}
+        {/* Contact Info Grid */}
         <div className="mt-14 sm:mt-16 pt-10 border-t border-gray-200">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12">
-            {/* Column 1: COME VISIT US */}
+            {/* Office Location */}
             <div className="space-y-3">
               <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
                 Come Visit Us
@@ -78,7 +72,7 @@ function ContactContent() {
               </div>
             </div>
 
-            {/* Column 2: OFFICE HOURS */}
+            {/* Office Hours */}
             <div className="space-y-3">
               <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
                 Office Hours
@@ -106,13 +100,12 @@ function ContactContent() {
               </div>
             </div>
 
-            {/* Column 3: PHONE & EMAIL */}
+            {/* Phone & Email */}
             <div className="space-y-3 sm:col-span-2 lg:col-span-1">
               <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
                 Direct Contact
               </h2>
 
-              {/* Phone Numbers */}
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
                   Phone
@@ -144,7 +137,6 @@ function ContactContent() {
                 </div>
               </div>
 
-              {/* Email */}
               <div className="pt-2 space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
                   Email
@@ -178,12 +170,9 @@ function ContactContent() {
             </div>
           </div>
 
-          {/* ========================================================= */}
-          {/* Action Row matching Classic Minimal Style                 */}
-          {/* ========================================================= */}
           <div className="mt-14 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs text-gray-500 font-medium">
-              Registered Desk • Surat & South Gujarat Corridor
+              Registered Desk • Surat &amp; South Gujarat Corridor
             </div>
 
             <div className="flex items-center gap-3">

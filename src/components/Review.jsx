@@ -1,41 +1,9 @@
 import React from "react";
 import { FaStar } from "react-icons/fa6";
 import { reviews as defaultReviews } from "../app/data";
+import { Sparkle, DotMatrix } from "./Decorative";
 
-// 4-point Sparkle Star with dark outline matching the reference design
-const Sparkle = ({ className }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="#FFFFFF"
-    stroke="#0C1A2E"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-  </svg>
-);
-
-// Dot Matrix Background Accent (::: pattern from reference image)
-const DotMatrix = ({
-  className = "",
-  rows = 4,
-  cols = 4,
-  dotClass = "bg-[#0C1A2E]",
-}) => (
-  <div
-    className={`pointer-events-none select-none grid gap-1.5 ${className}`}
-    style={{
-      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-    }}
-  >
-    {[...Array(rows * cols)].map((_, i) => (
-      <span key={i} className={`h-1 w-1 rounded-full ${dotClass}`} />
-    ))}
-  </div>
-);
-
-const Review = ({ reviews = defaultReviews } = {}) => {
+export default function Review({ reviews = defaultReviews } = {}) {
   const [rev1, rev2, rev3] = reviews;
 
   return (
@@ -43,31 +11,24 @@ const Review = ({ reviews = defaultReviews } = {}) => {
       id="reviews"
       className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 overflow-hidden scroll-mt-20"
     >
-      {/* Anchor alias */}
       <span id="review" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="relative mx-auto max-w-7xl">
-        {/* Section-Wide Distributed Decorative Dots (Diverse Asymmetrical Placements) */}
-        {/* Top-Left Floating Accent near Header */}
         <DotMatrix
           rows={3}
           cols={4}
           className="absolute -top-4 left-2 sm:left-6 lg:left-12 opacity-25 hidden sm:grid"
         />
-
-        {/* Top-Right Floating Accent near Header */}
         <DotMatrix
           rows={4}
           cols={3}
           className="absolute top-2 right-4 sm:right-8 lg:right-16 opacity-25 hidden sm:grid"
         />
 
-        {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
             What They Say?
           </h2>
 
-          {/* Wireframe-style signature double underline */}
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
@@ -79,49 +40,38 @@ const Review = ({ reviews = defaultReviews } = {}) => {
           </p>
         </div>
 
-        {/* Tightly Clustered Overlapping Testimonial Cards */}
         <div className="relative mx-auto mt-12 sm:mt-16 max-w-[860px] px-2 sm:px-4">
-          {/* Varied & Asymmetrically Placed Decorative Dot Matrix Accents */}
-          {/* 1. Upper Left beside Dark Blue Card */}
           <DotMatrix
             rows={4}
             cols={4}
             className="absolute -left-10 sm:-left-16 top-4 opacity-30 hidden sm:grid"
           />
-
-          {/* 2. Top Center Accent behind the card gap */}
           <DotMatrix
             rows={2}
             cols={6}
             className="absolute left-1/2 -translate-x-1/2 -top-7 opacity-20 hidden md:grid"
           />
-
-          {/* 3. Mid-Right offset lower beside Sky Blue Card */}
           <DotMatrix
             rows={3}
             cols={4}
             className="absolute -right-8 sm:-right-14 top-36 opacity-30 hidden sm:grid"
           />
-
-          {/* 4. Bottom-Left accent near White Hero Card */}
           <DotMatrix
             rows={3}
             cols={5}
             className="absolute -left-4 sm:-left-10 bottom-2 opacity-25 hidden sm:grid"
           />
-
-          {/* 5. Bottom-Right accent grounding the lower section */}
           <DotMatrix
             rows={4}
             cols={3}
             className="absolute right-2 sm:-right-8 -bottom-10 opacity-25 hidden sm:grid"
           />
 
-          {/* Curved Decorative Background Stroke */}
           <svg
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-full opacity-30 -z-10"
             viewBox="0 0 600 600"
             fill="none"
+            aria-hidden="true"
           >
             <path
               d="M100,50 C300,100 450,300 250,550"
@@ -131,30 +81,25 @@ const Review = ({ reviews = defaultReviews } = {}) => {
             />
           </svg>
 
-          {/* Cluster Wrapper */}
           <div className="flex flex-col items-center">
-            {/* Top Row: Two Tightly Positioned Cards */}
+            {/* Top Row: Cards 1 and 2 */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
-              {/* Card 1: Top-Left (#1D5CA9 Primary Blue) */}
+              {/* Card 1: Primary Blue */}
               <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
-                {/* 4-point Sparkle */}
                 <Sparkle className="absolute -top-4 -right-2 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
                 <div>
-                  {/* 5 Golden Rating Stars */}
                   <div className="flex items-center gap-1 text-amber-300">
-                    {[...Array(5)].map((_, i) => (
+                    {Array.from({ length: 5 }).map((_, i) => (
                       <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
                     ))}
                   </div>
 
-                  {/* Review Quote Text */}
                   <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-white/95">
                     &ldquo;{rev1?.text}&rdquo;
                   </p>
                 </div>
 
-                {/* Author Info */}
                 <div className="mt-5 flex items-center gap-3 border-t-2 border-white/20 pt-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white text-xs font-bold text-[#1D5CA9] shadow-2xs">
                     {rev1?.initials}
@@ -170,26 +115,22 @@ const Review = ({ reviews = defaultReviews } = {}) => {
                 </div>
               </div>
 
-              {/* Card 2: Top-Right (Soft Sky Blue / AI Jamin) */}
+              {/* Card 2: Soft Sky Blue */}
               <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:rotate-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
-                {/* 4-point Sparkle */}
                 <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
 
                 <div>
-                  {/* 5 Golden Rating Stars */}
                   <div className="flex items-center gap-1 text-amber-400">
-                    {[...Array(5)].map((_, i) => (
+                    {Array.from({ length: 5 }).map((_, i) => (
                       <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
                     ))}
                   </div>
 
-                  {/* Review Quote Text */}
                   <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-[#0C1A2E]">
                     &ldquo;{rev2?.text}&rdquo;
                   </p>
                 </div>
 
-                {/* Author Info */}
                 <div className="mt-5 flex items-center gap-3 border-t-2 border-[#0C1A2E]/10 pt-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-white text-xs font-bold text-[#0C1A2E] shadow-2xs">
                     {rev2?.initials}
@@ -206,26 +147,22 @@ const Review = ({ reviews = defaultReviews } = {}) => {
               </div>
             </div>
 
-            {/* Bottom Card: Center Overlapping (Crisp White Hero Card) */}
+            {/* Bottom Card: Overlapping White Card */}
             <div className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
-              {/* 4-point Sparkle */}
               <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
               <div>
-                {/* 5 Golden Rating Stars */}
                 <div className="flex items-center gap-1 text-amber-400">
-                  {[...Array(5)].map((_, i) => (
+                  {Array.from({ length: 5 }).map((_, i) => (
                     <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
                   ))}
                 </div>
 
-                {/* Review Quote Text */}
                 <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-[#0C1A2E]">
                   &ldquo;{rev3?.text}&rdquo;
                 </p>
               </div>
 
-              {/* Author Info */}
               <div className="mt-5 flex items-center gap-3 border-t-2 border-[#0C1A2E]/10 pt-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-[#1D5CA9] text-xs font-bold text-white shadow-2xs">
                   {rev3?.initials}
@@ -245,6 +182,4 @@ const Review = ({ reviews = defaultReviews } = {}) => {
       </div>
     </section>
   );
-};
-
-export default Review;
+}

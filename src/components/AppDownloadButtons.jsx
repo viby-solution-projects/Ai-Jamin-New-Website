@@ -5,22 +5,23 @@ import { FaApple, FaGooglePlay } from "react-icons/fa6";
 
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.aijamin.app";
-export const APP_STORE_URL =
-  "https://apps.apple.com/app/ai-jamin/id123456789";
+export const APP_STORE_URL = "https://apps.apple.com/app/ai-jamin/id123456789";
+
+const VARIANT_CLASSES = {
+  glass:
+    "group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/20 bg-black/60 px-5 sm:px-6 py-2.5 sm:py-3 text-white shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white/40 hover:bg-black/80 active:scale-95",
+  compact:
+    "group flex items-center gap-2.5 rounded-xl border border-[#0C1A2E] bg-[#0C1A2E] px-3.5 py-2 text-white shadow-md transition-all duration-200 hover:bg-[#1D5CA9] hover:border-[#1D5CA9] hover:scale-[1.02] active:scale-95",
+  dark: "group flex items-center gap-3 rounded-xl border border-[#0C1A2E] bg-[#0C1A2E] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:bg-[#1D5CA9] hover:border-[#1D5CA9] hover:scale-105 active:scale-95",
+};
 
 export default function AppDownloadButtons({
   className = "",
-  variant = "dark", // "dark" | "glass" | "compact"
+  variant = "dark",
   onStoreClick,
 }) {
-  const isGlass = variant === "glass";
   const isCompact = variant === "compact";
-
-  const baseBtnClass = isGlass
-    ? "group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/20 bg-black/60 px-5 sm:px-6 py-2.5 sm:py-3 text-white shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white/40 hover:bg-black/80 active:scale-95"
-    : isCompact
-    ? "group flex items-center gap-2.5 rounded-xl border border-[#0C1A2E] bg-[#0C1A2E] px-3.5 py-2 text-white shadow-md transition-all duration-200 hover:bg-[#1D5CA9] hover:border-[#1D5CA9] hover:scale-[1.02] active:scale-95"
-    : "group flex items-center gap-3 rounded-xl border border-[#0C1A2E] bg-[#0C1A2E] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:bg-[#1D5CA9] hover:border-[#1D5CA9] hover:scale-105 active:scale-95";
+  const btnClass = VARIANT_CLASSES[variant] || VARIANT_CLASSES.dark;
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
@@ -32,7 +33,7 @@ export default function AppDownloadButtons({
         onClick={(e) => {
           if (onStoreClick) onStoreClick("android", e);
         }}
-        className={baseBtnClass}
+        className={btnClass}
         aria-label="Get it on Google Play"
       >
         <FaGooglePlay
@@ -54,7 +55,7 @@ export default function AppDownloadButtons({
         </div>
       </a>
 
-      {/* App Store */}
+      {/* Apple App Store */}
       <a
         href={APP_STORE_URL}
         target="_blank"
@@ -62,7 +63,7 @@ export default function AppDownloadButtons({
         onClick={(e) => {
           if (onStoreClick) onStoreClick("ios", e);
         }}
-        className={baseBtnClass}
+        className={btnClass}
         aria-label="Download on the App Store"
       >
         <FaApple
