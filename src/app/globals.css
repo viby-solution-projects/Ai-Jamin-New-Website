@@ -1552,9 +1552,6 @@
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
   }
-  .py-16 {
-    padding-block: calc(var(--spacing) * 16);
-  }
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -1575,9 +1572,6 @@
   }
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
-  }
-  .pt-16 {
-    padding-top: calc(var(--spacing) * 16);
   }
   .pt-20 {
     padding-top: calc(var(--spacing) * 20);
@@ -1605,6 +1599,9 @@
   }
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
+  }
+  .pb-12 {
+    padding-bottom: calc(var(--spacing) * 12);
   }
   .pb-20 {
     padding-bottom: calc(var(--spacing) * 20);
@@ -2598,9 +2595,6 @@
     .sm\:py-6 {
       padding-block: calc(var(--spacing) * 6);
     }
-    .sm\:py-20 {
-      padding-block: calc(var(--spacing) * 20);
-    }
     .sm\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
     }
@@ -2621,6 +2615,9 @@
     }
     .sm\:pb-12 {
       padding-bottom: calc(var(--spacing) * 12);
+    }
+    .sm\:pb-16 {
+      padding-bottom: calc(var(--spacing) * 16);
     }
     .sm\:text-2xl {
       font-size: var(--text-2xl);
@@ -2845,17 +2842,20 @@
     .lg\:py-6 {
       padding-block: calc(var(--spacing) * 6);
     }
-    .lg\:py-24 {
-      padding-block: calc(var(--spacing) * 24);
-    }
     .lg\:pt-12 {
       padding-top: calc(var(--spacing) * 12);
+    }
+    .lg\:pt-14 {
+      padding-top: calc(var(--spacing) * 14);
     }
     .lg\:pb-0 {
       padding-bottom: 0px;
     }
     .lg\:pb-14 {
       padding-bottom: calc(var(--spacing) * 14);
+    }
+    .lg\:pb-20 {
+      padding-bottom: calc(var(--spacing) * 20);
     }
     .lg\:text-3xl {
       font-size: var(--text-3xl);

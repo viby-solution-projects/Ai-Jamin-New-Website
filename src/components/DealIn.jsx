@@ -53,7 +53,7 @@ const DealIn = () => {
   return (
     <section
       id="deal-in"
-      className="relative bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 border-t border-slate-200/60 scroll-mt-20 overflow-hidden"
+      className="relative bg-white px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 border-t border-slate-200/60 scroll-mt-20 overflow-hidden"
     >
       {/* Anchor alias for listings */}
       <span

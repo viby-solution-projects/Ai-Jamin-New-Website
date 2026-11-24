@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200/80 bg-white text-gray-900 overflow-hidden w-full pb-0 mb-0">
       {/* Upper Footer Links Container */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-0 mb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-0 mb-0">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Brand Column (Logo, Tagline) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
