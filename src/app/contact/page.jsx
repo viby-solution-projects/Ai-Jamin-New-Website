@@ -17,11 +17,11 @@ function ContactContent() {
   return (
     <main className="min-h-screen bg-[#FDFDFD] pt-16 sm:pt-17 select-none overflow-x-hidden flex flex-col justify-between">
       {/* ========================================================= */}
-      {/* SECTION: FULLSCREEN MAP HERO - CONTACT US & ANCHORED CARD */}
+      {/* SECTION: FULLSCREEN MAP HERO - map.png + ANCHORED CARD   */}
       {/* ========================================================= */}
       <section className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-6 sm:pt-8 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
         {/* ========================================================= */}
-        {/* FULLSCREEN MAP BACKGROUND LAYER (map.png)                 */}
+        {/* FULLSCREEN MAP BACKGROUND LAYER (public/map.png)          */}
         {/* ========================================================= */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
           <Image
@@ -33,11 +33,11 @@ function ContactContent() {
             className="w-full h-full object-cover object-[69%_45%]"
           />
 
-          {/* Top White Gradient: Pure white at the top fading smoothly into map */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FDFDFD] via-[#FDFDFD]/80 via-22% to-transparent" />
+          {/* Gentle Top White Gradient for clear header contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FDFDFD] via-[#FDFDFD]/40 via-15% to-transparent" />
 
-          {/* Bottom Soft Fade into Page / Contact Cards */}
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#FDFDFD] via-[#FDFDFD]/85 to-transparent" />
+          {/* Gentle Bottom Fade for contact cards */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FDFDFD]/90 via-[#FDFDFD]/50 to-transparent" />
         </div>
 
         {/* ========================================================= */}
@@ -47,64 +47,63 @@ function ContactContent() {
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0C1A2E] tracking-tight leading-tight">
             Contact Us
           </h1>
-          <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-500 font-normal leading-relaxed max-w-xl mx-auto">
+          <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-600 font-medium leading-relaxed max-w-xl mx-auto drop-shadow-2xs">
             Have any questions or need direct land verification in Gujarat?
             Reach out to our team.
           </p>
         </div>
 
         {/* ========================================================= */}
-        {/* CARD POSITIONED DIRECTLY ON TOP OF LOCATION PIN (69%, 44.5%) */}
+        {/* CARD DIRECTLY ANCHORED ON SECTION COORDINATES (69%, 44.5%) */}
+        {/* Matches exact red pin of Central Business Hub in map.png */}
         {/* ========================================================= */}
-        <div className="relative z-20 w-full max-w-6xl mx-auto h-[280px] sm:h-[340px] md:h-[380px] pointer-events-none">
-          <div
-            className="absolute transition-transform duration-300 pointer-events-auto hover:scale-[1.03]"
-            style={{
-              left: "69%",
-              top: "44.5%",
-              transform: "translate(-50%, -100%)",
-            }}
-          >
-            {/* Location Card */}
-            <div className="relative w-[210px] sm:w-[245px] rounded-2xl border border-gray-200/90 bg-white p-2 sm:p-2.5 shadow-[0_20px_45px_-12px_rgba(29,92,169,0.35)] backdrop-blur-xl mb-2">
-              {/* Card Thumbnail Image */}
-              <div className="relative h-26 sm:h-30 w-full rounded-xl overflow-hidden shadow-2xs bg-gray-100">
-                <Image
-                  src="/cbh.webp"
-                  alt="Central Business Hub"
-                  fill
-                  sizes="245px"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-                {/* Location Badge on Top Right */}
-                <div className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#1D5CA9] shadow-xs border border-gray-100">
-                  <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9]" />
-                  <span>Navsari</span>
-                </div>
-              </div>
-
-              {/* Card Meta Content */}
-              <div className="mt-2 px-0.5 text-left">
-                <h3 className="text-xs sm:text-sm font-extrabold text-[#0C1A2E] leading-snug">
-                  Central Business Hub
-                </h3>
-                <div className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500 font-medium">
-                  <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9] shrink-0" />
-                  <span>Navsari, Gujarat</span>
-                </div>
-              </div>
-
-              {/* Downward Speech Bubble Pointer */}
-              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
-                <div className="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[8px] border-t-white drop-shadow-xs" />
+        <div
+          className="absolute z-20 pointer-events-auto transition-transform duration-300 hover:scale-[1.03]"
+          style={{
+            left: "69%",
+            top: "44.5%",
+            transform: "translate(-50%, -100%)",
+          }}
+        >
+          {/* Location Card */}
+          <div className="relative w-[210px] sm:w-[245px] rounded-2xl border border-gray-200/90 bg-white p-2 sm:p-2.5 shadow-[0_20px_45px_-12px_rgba(29,92,169,0.35)] backdrop-blur-xl mb-2">
+            {/* Card Thumbnail Image (cbh.webp) */}
+            <div className="relative h-26 sm:h-30 w-full rounded-xl overflow-hidden shadow-2xs bg-gray-100">
+              <Image
+                src="/cbh.webp"
+                alt="Central Business Hub"
+                fill
+                sizes="245px"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+              />
+              {/* Location Badge on Top Right */}
+              <div className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#1D5CA9] shadow-xs border border-gray-100">
+                <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9]" />
+                <span>Navsari</span>
               </div>
             </div>
 
-            {/* Pulsing Beacon Anchor Ring on the Map's Red Pin */}
-            <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
-              <span className="h-5 w-5 rounded-full bg-[#1D5CA9]/40 animate-ping absolute" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#1D5CA9] border-2 border-white shadow-xs relative" />
+            {/* Card Meta Content */}
+            <div className="mt-2 px-0.5 text-left">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#0C1A2E] leading-snug">
+                Central Business Hub
+              </h3>
+              <div className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500 font-medium">
+                <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9] shrink-0" />
+                <span>Navsari, Gujarat</span>
+              </div>
             </div>
+
+            {/* Downward Speech Bubble Pointer pointing to red pin */}
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+              <div className="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[8px] border-t-white drop-shadow-xs" />
+            </div>
+          </div>
+
+          {/* Pulsing Location Beacon Anchor Ring on Red Pin */}
+          <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
+            <span className="h-5 w-5 rounded-full bg-[#1D5CA9]/40 animate-ping absolute" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1D5CA9] border-2 border-white shadow-xs relative" />
           </div>
         </div>
 
