@@ -1,201 +1,193 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GetAppProvider } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
 import {
-  HiArrowTopRightOnSquare,
-  HiOutlineDocumentDuplicate,
+  HiOutlineMapPin,
+  HiOutlinePhone,
+  HiOutlineEnvelope,
+  HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
-import { FaWhatsapp } from "react-icons/fa6";
 
 function ContactContent() {
-  const [copiedKey, setCopiedKey] = useState(null);
-
-  const handleCopy = (text, key) => {
-    if (navigator?.clipboard) {
-      navigator.clipboard.writeText(text);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey(null), 2000);
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-[#FDFDFD] pt-28 sm:pt-36 pb-20 select-none">
-      <div className="mx-auto w-full max-w-4xl px-6 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.25em] text-gray-950">
+    <main className="min-h-screen bg-[#FDFDFD] pt-16 sm:pt-17 select-none overflow-x-hidden flex flex-col justify-between">
+      {/* ========================================================= */}
+      {/* SECTION: FULLSCREEN MAP HERO - CONTACT US & ANCHORED CARD */}
+      {/* ========================================================= */}
+      <section className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-6 sm:pt-8 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* ========================================================= */}
+        {/* FULLSCREEN MAP BACKGROUND LAYER (map.png)                 */}
+        {/* ========================================================= */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+          <Image
+            src="/map.png"
+            alt="Central Business Hub Navsari Map"
+            fill
+            priority
+            sizes="100vw"
+            className="w-full h-full object-cover object-[69%_45%]"
+          />
+
+          {/* Top White Gradient: Pure white at the top fading smoothly into map */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FDFDFD] via-[#FDFDFD]/80 via-22% to-transparent" />
+
+          {/* Bottom Soft Fade into Page / Contact Cards */}
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#FDFDFD] via-[#FDFDFD]/85 to-transparent" />
+        </div>
+
+        {/* ========================================================= */}
+        {/* TOP HEADER CONTENT                                        */}
+        {/* ========================================================= */}
+        <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0C1A2E] tracking-tight leading-tight">
             Contact Us
           </h1>
-
-          <p className="mt-6 text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
-            AI Jamin is Gujarat&apos;s direct zero-brokerage land marketplace.
-            We assist landowners, investors, and farmers with verified revenue
-            records, AnyRoR 7/12 title checks, TP scheme demarcations, and
-            ground site visits across South Gujarat.
-          </p>
-
-          <p className="mt-4 text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
-            For all land inquiries and verification requests, please either call
-            our desk, message on WhatsApp, or visit our Surat office.
+          <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-500 font-normal leading-relaxed max-w-xl mx-auto">
+            Have any questions or need direct land verification in Gujarat?
+            Reach out to our team.
           </p>
         </div>
 
-        {/* Contact Info Grid */}
-        <div className="mt-14 sm:mt-16 pt-10 border-t border-gray-200">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12">
-            {/* Office Location */}
-            <div className="space-y-3">
-              <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
-                Come Visit Us
-              </h2>
-              <div className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium space-y-1">
-                <div className="font-semibold text-gray-900">
-                  AI Jamin Technologies
+        {/* ========================================================= */}
+        {/* CARD POSITIONED DIRECTLY ON TOP OF LOCATION PIN (69%, 44.5%) */}
+        {/* ========================================================= */}
+        <div className="relative z-20 w-full max-w-6xl mx-auto h-[280px] sm:h-[340px] md:h-[380px] pointer-events-none">
+          <div
+            className="absolute transition-transform duration-300 pointer-events-auto hover:scale-[1.03]"
+            style={{
+              left: "69%",
+              top: "44.5%",
+              transform: "translate(-50%, -100%)",
+            }}
+          >
+            {/* Location Card */}
+            <div className="relative w-[210px] sm:w-[245px] rounded-2xl border border-gray-200/90 bg-white p-2 sm:p-2.5 shadow-[0_20px_45px_-12px_rgba(29,92,169,0.35)] backdrop-blur-xl mb-2">
+              {/* Card Thumbnail Image */}
+              <div className="relative h-26 sm:h-30 w-full rounded-xl overflow-hidden shadow-2xs bg-gray-100">
+                <Image
+                  src="/cbh.webp"
+                  alt="Central Business Hub"
+                  fill
+                  sizes="245px"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
+                {/* Location Badge on Top Right */}
+                <div className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#1D5CA9] shadow-xs border border-gray-100">
+                  <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9]" />
+                  <span>Navsari</span>
                 </div>
-                <div>Ring Road Commercial Corridor</div>
-                <div>Near Surat Central Hub</div>
-                <div>Surat, Gujarat – 395002</div>
               </div>
-              <div className="pt-2">
-                <a
-                  href="https://maps.google.com/?q=Surat+Ring+Road+Gujarat"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D5CA9] hover:underline"
-                >
-                  <span>Open in Google Maps</span>
-                  <HiArrowTopRightOnSquare className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
 
-            {/* Office Hours */}
-            <div className="space-y-3">
-              <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
-                Office Hours
-              </h2>
-              <div className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium space-y-1.5">
-                <div>
-                  <span className="font-semibold text-gray-900">
-                    Monday – Friday:
-                  </span>{" "}
-                  9:00 AM – 7:00 PM
-                </div>
-                <div>
-                  <span className="font-semibold text-gray-900">Saturday:</span>{" "}
-                  10:00 AM – 6:00 PM
-                </div>
-                <div>
-                  <span className="font-semibold text-gray-900">Sunday:</span>{" "}
-                  <span className="text-emerald-700 font-semibold">
-                    WhatsApp On-Call
-                  </span>
+              {/* Card Meta Content */}
+              <div className="mt-2 px-0.5 text-left">
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#0C1A2E] leading-snug">
+                  Central Business Hub
+                </h3>
+                <div className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500 font-medium">
+                  <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9] shrink-0" />
+                  <span>Navsari, Gujarat</span>
                 </div>
               </div>
-              <div className="pt-2 text-[11px] text-gray-400 font-medium">
-                Indian Standard Time (IST)
+
+              {/* Downward Speech Bubble Pointer */}
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                <div className="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[8px] border-t-white drop-shadow-xs" />
               </div>
             </div>
 
-            {/* Phone & Email */}
-            <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-              <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-950">
-                Direct Contact
-              </h2>
-
-              <div className="space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                  Phone
-                </div>
-                <div className="flex items-center justify-between">
-                  <a
-                    href="tel:+919825012345"
-                    className="text-sm sm:text-base font-bold text-gray-900 hover:text-[#1D5CA9] transition-colors"
-                  >
-                    +91 98250 12345
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("+91 98250 12345", "phone")}
-                    className="text-xs text-gray-400 hover:text-gray-900 cursor-pointer flex items-center gap-1 transition-colors"
-                    title="Copy phone"
-                  >
-                    {copiedKey === "phone" ? (
-                      <span className="text-emerald-600 font-bold text-[11px]">
-                        Copied
-                      </span>
-                    ) : (
-                      <HiOutlineDocumentDuplicate className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-                <div className="text-xs text-gray-500">
-                  Alt: +91 (0261) 280-9900
-                </div>
-              </div>
-
-              <div className="pt-2 space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                  Email
-                </div>
-                <div className="flex items-center justify-between">
-                  <a
-                    href="mailto:support@aijamin.in"
-                    className="text-xs sm:text-sm font-semibold text-gray-900 hover:text-[#1D5CA9] transition-colors"
-                  >
-                    support@aijamin.in
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("support@aijamin.in", "email")}
-                    className="text-xs text-gray-400 hover:text-gray-900 cursor-pointer flex items-center gap-1 transition-colors"
-                    title="Copy email"
-                  >
-                    {copiedKey === "email" ? (
-                      <span className="text-emerald-600 font-bold text-[11px]">
-                        Copied
-                      </span>
-                    ) : (
-                      <HiOutlineDocumentDuplicate className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-                <div className="text-xs text-gray-500">
-                  Deals: deals@aijamin.in
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-14 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="text-xs text-gray-500 font-medium">
-              Registered Desk • Surat &amp; South Gujarat Corridor
-            </div>
-
-            <div className="flex items-center gap-3">
-              <a
-                href="https://wa.me/919825012345?text=Hello%20AI%20Jamin%2C%20I%20have%20an%20inquiry%20regarding%20land%20in%20Gujarat."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-gray-950 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-gray-800 active:scale-95 transition-all"
-              >
-                <FaWhatsapp className="h-3.5 w-3.5" />
-                <span>WhatsApp Desk</span>
-              </a>
-
-              <a
-                href="tel:+919825012345"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-xs font-bold text-gray-900 hover:bg-gray-50 active:scale-95 transition-all"
-              >
-                <span>Call Helpline</span>
-              </a>
+            {/* Pulsing Beacon Anchor Ring on the Map's Red Pin */}
+            <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
+              <span className="h-5 w-5 rounded-full bg-[#1D5CA9]/40 animate-ping absolute" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1D5CA9] border-2 border-white shadow-xs relative" />
             </div>
           </div>
         </div>
-      </div>
+
+        {/* ========================================================= */}
+        {/* CONTACT DETAILS CARDS                                    */}
+        {/* ========================================================= */}
+        <div className="relative z-20 mx-auto w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
+          {/* 1. Phone */}
+          <a
+            href="tel:+919825012345"
+            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white/95 p-3.5 shadow-2xs hover:shadow-md hover:border-[#1D5CA9]/40 transition-all backdrop-blur-md group"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
+              <HiOutlinePhone className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Call Support
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
+                +91 98250 12345
+              </span>
+            </div>
+          </a>
+
+          {/* 2. WhatsApp */}
+          <a
+            href="https://wa.me/919825012345?text=Hello%20AI%20Jamin!%20I%20want%20to%20connect%20with%20your%20desk."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white/95 p-3.5 shadow-2xs hover:shadow-md hover:border-[#1D5CA9]/40 transition-all backdrop-blur-md group"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
+              <HiOutlineChatBubbleLeftRight className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                WhatsApp Desk
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
+                +91 98250 12345
+              </span>
+            </div>
+          </a>
+
+          {/* 3. Email */}
+          <a
+            href="mailto:support@aijamin.com"
+            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white/95 p-3.5 shadow-2xs hover:shadow-md hover:border-[#1D5CA9]/40 transition-all backdrop-blur-md group"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
+              <HiOutlineEnvelope className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Official Email
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
+                support@aijamin.com
+              </span>
+            </div>
+          </a>
+
+          {/* 4. Office */}
+          <div className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white/95 p-3.5 shadow-2xs backdrop-blur-md">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9]">
+              <HiOutlineMapPin className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Office Location
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] truncate block">
+                Navsari &amp; Surat, Gujarat
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer and App Modal */}
+      <Footer />
+      <GetAppModal />
     </main>
   );
 }
@@ -205,8 +197,6 @@ export default function ContactPage() {
     <GetAppProvider>
       <Navbar />
       <ContactContent />
-      <Footer />
-      <GetAppModal />
     </GetAppProvider>
   );
 }
