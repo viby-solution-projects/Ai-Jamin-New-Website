@@ -18,7 +18,7 @@ const Cta = () => {
   return (
     <section
       id="sell"
-      className="relative bg-white px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-20 lg:px-8 scroll-mt-10 overflow-visible"
+      className="relative bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 border-t border-slate-200/60 scroll-mt-20 overflow-visible"
     >
       <div className="relative mx-auto max-w-7xl">
         {/* Main Banner Card (Overflow visible so phone can pop out at top) */}

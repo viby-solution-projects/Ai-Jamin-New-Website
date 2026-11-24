@@ -64,7 +64,7 @@ const Tools = () => {
   return (
     <section
       id="tools"
-      className="relative bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
+      className="relative bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 border-t border-slate-200/60 scroll-mt-20"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

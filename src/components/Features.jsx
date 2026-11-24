@@ -65,7 +65,7 @@ const Features = () => {
   return (
     <section
       id="features"
-      className="relative bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/60 scroll-mt-16"
+      className="relative bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 border-t border-slate-200/60 scroll-mt-20"
     >
       {/* Anchor for #verify navigation */}
       <span id="verify" className="absolute -top-16 block h-0 w-0 invisible" />

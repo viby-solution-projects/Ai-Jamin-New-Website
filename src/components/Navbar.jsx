@@ -93,9 +93,9 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
-          {/* Left Side: Brand Logo + Desktop Nav Links */}
-          <div className="flex items-center gap-5 lg:gap-7 xl:gap-9">
+        <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
+          {/* Left Side: Brand Logo */}
+          <div className="flex items-center shrink-0">
             <a href="/" className="group flex items-center shrink-0">
               <div className="relative flex items-center h-5.5 sm:h-6.5">
                 <img
@@ -108,33 +108,33 @@ export default function Navbar() {
                 />
               </div>
             </a>
-
-            {/* Desktop Navigation Links */}
-            <nav
-              aria-label="Main"
-              className="hidden items-center gap-3.5 lg:gap-5 xl:gap-7 md:flex"
-            >
-              {nav.map(([label, href]) => {
-                const targetHref = resolveHref(href);
-                const isActive = pathname === href;
-                return (
-                  <a
-                    key={href}
-                    href={targetHref}
-                    className={`text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
-                      isActive
-                        ? "text-[#1D5CA9] font-bold"
-                        : "text-gray-700 hover:text-[#1D5CA9] font-medium"
-                    }`}
-                  >
-                    {label}
-                  </a>
-                );
-              })}
-            </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Centered Desktop Navigation Links */}
+          <nav
+            aria-label="Main"
+            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 lg:gap-8 xl:gap-10"
+          >
+            {nav.map(([label, href]) => {
+              const targetHref = resolveHref(href);
+              const isActive = pathname === href;
+              return (
+                <a
+                  key={href}
+                  href={targetHref}
+                  className={`text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
+                    isActive
+                      ? "text-[#1D5CA9] font-bold"
+                      : "text-gray-700 hover:text-[#1D5CA9] font-medium"
+                  }`}
+                >
+                  {label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
             {/* Desktop Pill CTA Button with #1D5CA9 & Signature Theme Shadow */}
             <button
               type="button"

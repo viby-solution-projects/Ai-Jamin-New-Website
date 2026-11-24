@@ -72,7 +72,7 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
   return (
     <section
       id="charges"
-      className="relative bg-white px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-7 scroll-mt-20 overflow-hidden"
+      className="relative bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 border-t border-slate-200/60 scroll-mt-20 overflow-hidden"
     >
       {/* Anchor aliases */}
       <span
