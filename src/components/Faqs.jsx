@@ -24,7 +24,7 @@ const Faqs = () => {
   return (
     <section
       id="faq"
-      className="relative bg-white px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 border-t border-slate-200/60 scroll-mt-20"
+      className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 scroll-mt-20"
     >
       {/* Anchor alias */}
       <span id="faqs" className="absolute -top-20 block h-0 w-0 invisible" />

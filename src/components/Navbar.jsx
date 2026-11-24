@@ -92,7 +92,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-white/95 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-[#FDFDFD]/95 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Left Side: Brand Logo */}
           <div className="flex items-center shrink-0">

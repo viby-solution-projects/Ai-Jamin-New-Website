@@ -10,7 +10,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative bg-white h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-0"
+      className="relative bg-[#FDFDFD] h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-0"
     >
       {/* Background Landscape Layer with Extended White Gradient Fade */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
@@ -27,7 +27,7 @@ const Hero = () => {
         />
 
         {/* Ambient Top White Scrim extending further down for seamless blend */}
-        <div className="absolute inset-x-0 top-0 h-[62%] sm:h-[68%] bg-gradient-to-b from-white from-25% via-white/85 via-55% to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-[62%] sm:h-[68%] bg-gradient-to-b from-[#FDFDFD] from-25% via-[#FDFDFD]/85 via-55% to-transparent pointer-events-none" />
       </div>
 
       {/* Hero Foreground Content */}

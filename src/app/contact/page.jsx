@@ -24,7 +24,7 @@ function ContactContent() {
   };
 
   return (
-    <main className="min-h-screen bg-white pt-28 sm:pt-36 pb-20 select-none">
+    <main className="min-h-screen bg-[#FDFDFD] pt-28 sm:pt-36 pb-20 select-none">
       <div className="mx-auto w-full max-w-4xl px-6 sm:px-8">
         {/* ========================================================= */}
         {/* Centered Classic Header matching Jeffrey's Toys Reference */}

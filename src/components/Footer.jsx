@@ -8,7 +8,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200/80 bg-white text-gray-900 overflow-hidden w-full pb-0 mb-0">
+    <footer className="bg-[#FDFDFD] text-gray-900 overflow-hidden w-full pb-0 mb-0">
       {/* Upper Footer Links Container */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-0 mb-0">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
@@ -168,8 +168,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Terms & Privacy on Left, Copyright on Right */}
-        <div className="mt-14 pt-8 border-t border-slate-200/80 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-medium">
+        {/* Bottom Bar: Terms & Privacy on Left, Copyright on Right (No border divider, clean modern layout matching Influish) */}
+        <div className="mt-12 sm:mt-16 pt-4 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-medium">
           <div className="flex items-center gap-6">
             <a
               href="#terms"
@@ -187,8 +187,8 @@ export default function Footer() {
           <div>© {new Date().getFullYear()} AI Jamin. All rights reserved.</div>
         </div>
 
-        {/* Massive Wordmark: Subtle -2 / -3 Negative Bottom Margin */}
-        <div className="w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-4 leading-none pb-0 -mb-2 sm:-mb-3">
+        {/* Massive Wordmark: Clean, rich gradient matching Influish design */}
+        <div className="w-full overflow-hidden select-none pointer-events-none mt-3 sm:mt-5 leading-none pb-0 -mb-2 sm:-mb-3">
           <svg
             viewBox="0 0 1200 308"
             className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom"
@@ -204,10 +204,9 @@ export default function Footer() {
                 y2="1"
               >
                 <stop offset="0%" stopColor="#1D5CA9" stopOpacity="1" />
-                <stop offset="25%" stopColor="#1D5CA9" stopOpacity="0.88" />
-                <stop offset="55%" stopColor="#1D5CA9" stopOpacity="0.55" />
-                <stop offset="82%" stopColor="#1D5CA9" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#1D5CA9" stopOpacity="0.04" />
+                <stop offset="35%" stopColor="#1D5CA9" stopOpacity="0.85" />
+                <stop offset="70%" stopColor="#1D5CA9" stopOpacity="0.58" />
+                <stop offset="100%" stopColor="#1D5CA9" stopOpacity="0.32" />
               </linearGradient>
             </defs>
             <text
@@ -216,7 +215,7 @@ export default function Footer() {
               fill="url(#footerWordmarkGrad)"
               style={{
                 fontFamily:
-                  "'PP Neue Montreal', 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  "'PP Neue Montreal', 'Neue Montreal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                 fontWeight: 900,
                 fontSize: "350px",
                 letterSpacing: "-0.04em",
