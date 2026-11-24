@@ -519,6 +519,9 @@
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
   }
+  .-mb-2 {
+    margin-bottom: calc(var(--spacing) * -2);
+  }
   .mb-0 {
     margin-bottom: 0px;
   }
@@ -2405,6 +2408,9 @@
     }
     .sm\:mt-16 {
       margin-top: calc(var(--spacing) * 16);
+    }
+    .sm\:-mb-3 {
+      margin-bottom: calc(var(--spacing) * -3);
     }
     .sm\:-ml-5 {
       margin-left: calc(var(--spacing) * -5);

@@ -187,8 +187,8 @@ export default function Footer() {
           <div>© {new Date().getFullYear()} AI Jamin. All rights reserved.</div>
         </div>
 
-        {/* Massive Wordmark: Zero bottom margin/padding + Richer Gradient */}
-        <div className="w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-4 leading-none pb-0 mb-0">
+        {/* Massive Wordmark: Subtle -2 / -3 Negative Bottom Margin */}
+        <div className="w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-4 leading-none pb-0 -mb-2 sm:-mb-3">
           <svg
             viewBox="0 0 1200 308"
             className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom"
