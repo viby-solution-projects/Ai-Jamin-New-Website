@@ -100,6 +100,7 @@
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
+    --radius-4xl: 2rem;
     --drop-shadow-xs: 0 1px 1px rgb(0 0 0 / 0.05);
     --drop-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -290,6 +291,9 @@
   .relative {
     position: relative;
   }
+  .sticky {
+    position: sticky;
+  }
   .inset-0 {
     inset: 0px;
   }
@@ -347,6 +351,9 @@
   .-right-3 {
     right: calc(var(--spacing) * -3);
   }
+  .-right-4 {
+    right: calc(var(--spacing) * -4);
+  }
   .-right-6 {
     right: calc(var(--spacing) * -6);
   }
@@ -376,6 +383,9 @@
   }
   .right-6 {
     right: calc(var(--spacing) * 6);
+  }
+  .-bottom-1 {
+    bottom: calc(var(--spacing) * -1);
   }
   .-bottom-2 {
     bottom: calc(var(--spacing) * -2);
@@ -518,6 +528,9 @@
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
   }
+  .mt-16 {
+    margin-top: calc(var(--spacing) * 16);
+  }
   .-mb-2 {
     margin-bottom: calc(var(--spacing) * -2);
   }
@@ -533,6 +546,9 @@
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
   .-ml-3 {
     margin-left: calc(var(--spacing) * -3);
   }
@@ -547,6 +563,9 @@
   }
   .hidden {
     display: none;
+  }
+  .inline-block {
+    display: inline-block;
   }
   .inline-flex {
     display: inline-flex;
@@ -598,6 +617,9 @@
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
+  }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
   }
   .h-12 {
     height: calc(var(--spacing) * 12);
@@ -694,6 +716,9 @@
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
@@ -913,6 +938,9 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
@@ -975,6 +1003,9 @@
   }
   .rounded-3xl {
     border-radius: var(--radius-3xl);
+  }
+  .rounded-4xl {
+    border-radius: var(--radius-4xl);
   }
   .rounded-\[2\.5rem\] {
     border-radius: 2.5rem;
@@ -1332,6 +1363,10 @@
     --tw-gradient-from: var(--color-teal-950);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-white {
+    --tw-gradient-from: var(--color-white);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-25\% {
     --tw-gradient-from-position: 25%;
   }
@@ -1400,6 +1435,10 @@
     --tw-gradient-to: #DDEBFA;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-\[\#F9FBFE\] {
+    --tw-gradient-to: #F9FBFE;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-blue-950 {
     --tw-gradient-to: var(--color-blue-950);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -1443,6 +1482,9 @@
   .stroke-\[2\.2\] {
     stroke-width: 2.2;
   }
+  .stroke-\[2\] {
+    stroke-width: 2;
+  }
   .object-contain {
     object-fit: contain;
   }
@@ -1478,6 +1520,12 @@
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+  .p-7 {
+    padding: calc(var(--spacing) * 7);
+  }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
   }
   .px-0\.5 {
     padding-inline: calc(var(--spacing) * 0.5);
@@ -1524,6 +1572,9 @@
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
   }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
   }
@@ -1556,6 +1607,9 @@
   }
   .pt-20 {
     padding-top: calc(var(--spacing) * 20);
+  }
+  .pt-24 {
+    padding-top: calc(var(--spacing) * 24);
   }
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
@@ -2221,6 +2275,9 @@
     .hover\:bg-\[\#154784\]:hover {
       background-color: #154784;
     }
+    .hover\:bg-black:hover {
+      background-color: var(--color-black);
+    }
     .hover\:bg-black\/20:hover {
       background-color: color-mix(in srgb, #000 20%, transparent);
     }
@@ -2239,6 +2296,9 @@
     }
     .hover\:bg-gray-50:hover {
       background-color: var(--color-gray-50);
+    }
+    .hover\:bg-gray-100:hover {
+      background-color: var(--color-gray-100);
     }
     .hover\:bg-gray-800:hover {
       background-color: var(--color-gray-800);
@@ -2291,6 +2351,10 @@
     }
     .hover\:shadow-\[3\.5px_3\.5px_0px_\#0C1A2E\]:hover {
       --tw-shadow: 3.5px 3.5px 0px var(--tw-shadow-color, #0C1A2E);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    .hover\:shadow-\[4\.5px_4\.5px_0px_\#0C1A2E\]:hover {
+      --tw-shadow: 4.5px 4.5px 0px var(--tw-shadow-color, #0C1A2E);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
     .hover\:shadow-\[7px_7px_0px_\#1D5CA9\]:hover {
@@ -2384,6 +2448,9 @@
     .sm\:mt-16 {
       margin-top: calc(var(--spacing) * 16);
     }
+    .sm\:mt-20 {
+      margin-top: calc(var(--spacing) * 20);
+    }
     .sm\:-mb-3 {
       margin-bottom: calc(var(--spacing) * -3);
     }
@@ -2474,6 +2541,9 @@
     .sm\:w-\[620px\] {
       width: 620px;
     }
+    .sm\:w-auto {
+      width: auto;
+    }
     .sm\:max-w-\[370px\] {
       max-width: 370px;
     }
@@ -2509,6 +2579,12 @@
     }
     .sm\:gap-3\.5 {
       gap: calc(var(--spacing) * 3.5);
+    }
+    .sm\:gap-6 {
+      gap: calc(var(--spacing) * 6);
+    }
+    .sm\:gap-8 {
+      gap: calc(var(--spacing) * 8);
     }
     .sm\:gap-12 {
       gap: calc(var(--spacing) * 12);
@@ -2552,6 +2628,15 @@
     .sm\:p-7 {
       padding: calc(var(--spacing) * 7);
     }
+    .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+    .sm\:p-10 {
+      padding: calc(var(--spacing) * 10);
+    }
+    .sm\:p-12 {
+      padding: calc(var(--spacing) * 12);
+    }
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -2581,6 +2666,9 @@
     }
     .sm\:pt-24 {
       padding-top: calc(var(--spacing) * 24);
+    }
+    .sm\:pt-32 {
+      padding-top: calc(var(--spacing) * 32);
     }
     .sm\:pt-36 {
       padding-top: calc(var(--spacing) * 36);
@@ -2697,6 +2785,9 @@
     .md\:h-8 {
       height: calc(var(--spacing) * 8);
     }
+    .md\:w-auto {
+      width: auto;
+    }
     .md\:-translate-x-2 {
       --tw-translate-x: calc(var(--spacing) * -2);
       translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -2718,11 +2809,17 @@
     .md\:rotate-4 {
       rotate: 4deg;
     }
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .md\:flex-row {
       flex-direction: row;
     }
     .md\:gap-6 {
       gap: calc(var(--spacing) * 6);
+    }
+    .md\:text-left {
+      text-align: left;
     }
     .md\:text-9xl {
       font-size: var(--text-9xl);
@@ -2796,6 +2893,9 @@
     .lg\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
+    .lg\:gap-7 {
+      gap: calc(var(--spacing) * 7);
+    }
     .lg\:gap-8 {
       gap: calc(var(--spacing) * 8);
     }
@@ -2807,6 +2907,9 @@
     }
     .lg\:p-6 {
       padding: calc(var(--spacing) * 6);
+    }
+    .lg\:p-12 {
+      padding: calc(var(--spacing) * 12);
     }
     .lg\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
@@ -2879,8 +2982,8 @@
     }
   }
   @media (width >= 80rem) {
-    .xl\:gap-10 {
-      gap: calc(var(--spacing) * 10);
+    .xl\:gap-8 {
+      gap: calc(var(--spacing) * 8);
     }
     .xl\:text-\[14rem\] {
       font-size: 14rem;

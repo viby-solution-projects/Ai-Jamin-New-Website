@@ -82,9 +82,9 @@ const Zeroharges = ({ charges = defaultCharges } = {}) => {
 
       <div className="relative mx-auto max-w-7xl">
         {/* Main Banner Showcase Card optimized to fit completely inside viewport */}
-        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#F4F8FD] via-[#E8F1FC] to-[#DDEBFA] px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-6 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] overflow-hidden">
+        <div className="relative rounded-4xl sm:rounded-[2.5rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#F4F8FD] via-[#E8F1FC] to-[#DDEBFA] px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-6 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] overflow-hidden">
           {/* Internal clipped container for subtle corner dot matrix patterns */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-4xl sm:rounded-[2.5rem]">
             {/* Corner Dot Matrices */}
             <DotMatrix
               rows={3}

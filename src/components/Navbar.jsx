@@ -43,6 +43,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [isPastHero, setIsPastHero] = useState(!isHome);
+  const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { openGetApp } = useGetApp();
 
@@ -58,11 +59,17 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  // Scrollspy & Hero detection for homepage
   useEffect(() => {
     if (!isHome) {
       setIsPastHero(true);
+      setActiveSection("");
       return;
     }
+
+    const sectionIds = nav
+      .filter(([_, href]) => href.startsWith("#"))
+      .map(([_, href]) => href.slice(1));
 
     const handleScroll = () => {
       const heroEl = document.getElementById("hero");
@@ -72,6 +79,44 @@ export default function Navbar() {
       } else {
         setIsPastHero(true);
       }
+
+      // Offset for sticky navbar
+      const scrollPosition = window.scrollY + 140;
+
+      // Highlight last section if scrolled to page bottom
+      const isBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 100;
+      if (isBottom) {
+        setActiveSection(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      let currentSection = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            currentSection = id;
+            break;
+          }
+        }
+      }
+
+      // Fallback: pick the closest section scrolled past
+      if (!currentSection && window.scrollY > 250) {
+        for (let i = sectionIds.length - 1; i >= 0; i--) {
+          const el = document.getElementById(sectionIds[i]);
+          if (el && el.offsetTop <= scrollPosition) {
+            currentSection = sectionIds[i];
+            break;
+          }
+        }
+      }
+
+      setActiveSection(currentSection);
     };
 
     handleScroll();
@@ -88,6 +133,19 @@ export default function Navbar() {
       return isHome ? href : `/${href}`;
     }
     return href;
+  };
+
+  const getIsActive = (href) => {
+    if (href.startsWith("#")) {
+      return isHome && activeSection === href.slice(1);
+    }
+    return pathname === href;
+  };
+
+  const handleNavClick = (href) => {
+    if (href.startsWith("#")) {
+      setActiveSection(href.slice(1));
+    }
   };
 
   return (
@@ -113,22 +171,26 @@ export default function Navbar() {
           {/* Centered Desktop Navigation Links */}
           <nav
             aria-label="Main"
-            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 lg:gap-8 xl:gap-10"
+            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-5 lg:gap-7 xl:gap-8"
           >
             {nav.map(([label, href]) => {
               const targetHref = resolveHref(href);
-              const isActive = pathname === href;
+              const isActive = getIsActive(href);
               return (
                 <a
                   key={href}
                   href={targetHref}
-                  className={`text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
+                  onClick={() => handleNavClick(href)}
+                  className={`relative py-1 text-xs lg:text-[14px] xl:text-[15px] transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "text-[#1D5CA9] font-bold"
                       : "text-gray-700 hover:text-[#1D5CA9] font-medium"
                   }`}
                 >
                   {label}
+                  {isActive && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#1D5CA9] transition-all" />
+                  )}
                 </a>
               );
             })}
@@ -215,12 +277,15 @@ export default function Navbar() {
           <nav className="flex flex-col divide-y divide-gray-100">
             {nav.map(([label, href], index) => {
               const targetHref = resolveHref(href);
-              const isActive = pathname === href;
+              const isActive = getIsActive(href);
               return (
                 <a
                   key={href}
                   href={targetHref}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    handleNavClick(href);
+                    setMobileMenuOpen(false);
+                  }}
                   style={{
                     transitionDelay: mobileMenuOpen ? `${index * 45}ms` : "0ms",
                   }}

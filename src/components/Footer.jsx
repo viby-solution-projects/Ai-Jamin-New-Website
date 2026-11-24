@@ -48,6 +48,14 @@ export default function Footer() {
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <a
+                    href="/about"
+                    className="text-gray-600 transition-colors hover:text-primary font-medium"
+                  >
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/#features"
                     className="text-gray-600 transition-colors hover:text-primary"
                   >
