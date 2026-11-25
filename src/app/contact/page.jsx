@@ -1,146 +1,197 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GetAppProvider } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
+import { Sparkle } from "@/components/Decorative";
 import {
   HiOutlineMapPin,
   HiOutlinePhone,
-  HiOutlineEnvelope,
   HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
+import { FaWhatsapp, FaPhone, FaInstagram, FaFacebookF } from "react-icons/fa6";
 
 function ContactContent() {
   return (
-    <main className="min-h-screen bg-[#FDFDFD] pt-16 sm:pt-20 select-none overflow-x-hidden flex flex-col justify-between">
+    <main className="min-h-screen bg-[#FDFDFD] pt-16 sm:pt-18 select-none flex flex-col justify-between overflow-x-hidden">
       {/* ========================================================= */}
-      {/* SECTION: CONTACT US (No Background Image - Pure Clean)    */}
+      {/* SECTION: SCREEN-FITTING SEAMLESS CONTACT HERO              */}
       {/* ========================================================= */}
-      <section className="relative w-full flex-1 flex flex-col justify-between pt-6 sm:pt-8 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8">
-        {/* TOP HEADER CONTENT */}
-        <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FC] px-3.5 py-1 text-xs font-bold text-[#1D5CA9] mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1D5CA9] animate-pulse" />
-            <span>Central Business Hub • Navsari, Gujarat</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0C1A2E] tracking-tight leading-tight">
-            Contact Us
-          </h1>
-          <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-500 font-normal leading-relaxed max-w-xl mx-auto">
-            Have any questions or need direct land verification in Gujarat?
-            Reach out to our team.
-          </p>
-        </div>
+      <section className="w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-2 sm:py-3 lg:py-4">
+        <div className="w-full max-w-5xl mx-auto flex flex-col justify-center my-auto">
+          {/* TOP SECTION: Left Tall Tab + Right Floating White Card */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between">
+            {/* Left Header Tab (Pure Seamless Solid Blue #1D5CA9 as in Reference) */}
+            <div className="relative w-full lg:w-[56%] bg-[#1D5CA9] rounded-t-[26px] sm:rounded-t-[36px] lg:rounded-tr-[32px] px-6 sm:px-8 lg:px-9 pt-6 sm:pt-7 lg:pt-8 pb-4 sm:pb-5 text-white z-10 shadow-2xs">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase leading-none">
+                CONTACTS
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-white/90 font-normal leading-relaxed max-w-md">
+                Have any questions or special requests? Feel free to reach out
+                to our dedicated team.
+              </p>
 
-        {/* CENTRAL LOCATION CARD (Clean, Centered, cbh.webp) */}
-        <div className="relative z-10 mx-auto my-8 sm:my-10 w-full max-w-[280px] sm:max-w-[320px]">
-          <div className="w-full rounded-2xl border border-gray-200/90 bg-white p-2.5 sm:p-3 shadow-sm hover:shadow-md transition-shadow">
-            {/* Card Thumbnail Image (cbh.webp) */}
-            <div className="relative h-36 sm:h-44 w-full rounded-xl overflow-hidden shadow-2xs bg-gray-100">
-              <Image
-                src="/cbh.webp"
-                alt="Central Business Hub"
-                fill
-                priority
-                sizes="(max-width: 640px) 280px, 320px"
-                className="object-cover transition-transform duration-500 hover:scale-105"
-              />
-              {/* Location Badge on Top Right */}
-              <div className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-[#1D5CA9] shadow-xs border border-gray-100">
-                <HiOutlineMapPin className="h-3 w-3 text-[#1D5CA9]" />
-                <span>Navsari</span>
+              {/* Concave fillet seamlessly blending tall tab into lower container (Zero borders/seams) */}
+              <div className="hidden lg:block absolute -right-8 bottom-0 w-8 h-8 pointer-events-none z-10">
+                <svg viewBox="0 0 32 32" className="w-8 h-8 fill-[#1D5CA9]">
+                  <path d="M0,0 A32,32 0 0,0 32,32 L0,32 Z" />
+                </svg>
               </div>
             </div>
 
-            {/* Card Meta Content */}
-            <div className="mt-3 px-1 text-left">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#1D5CA9]">
-                Corporate Desk
-              </span>
-              <h3 className="text-sm sm:text-base font-extrabold text-[#0C1A2E] leading-snug mt-0.5">
-                Central Business Hub
-              </h3>
-              <div className="mt-1 flex items-center gap-1.5 text-xs text-gray-500 font-medium">
-                <HiOutlineMapPin className="h-3.5 w-3.5 text-[#1D5CA9] shrink-0" />
-                <span>Luncikui - Gandevi Rd, Navsari, Gujarat</span>
+            {/* Right Notch Area containing Floating White Card */}
+            <div className="w-full lg:w-[42%] pt-3 lg:pt-0 pb-3 lg:pb-4 flex items-end">
+              <div className="w-full bg-white rounded-[22px] sm:rounded-[28px] px-5 py-3.5 sm:px-6 sm:py-4 border-2 border-[#0C1A2E] shadow-[5px_5px_0px_#1D5CA9] sm:shadow-[6px_6px_0px_#1D5CA9] text-center flex items-center justify-center">
+                <p className="text-xs sm:text-sm lg:text-[14px] font-black uppercase tracking-wide text-[#1D5CA9] leading-snug">
+                  CONTACT US TODAY AND LET US MAKE YOUR GUJARAT LAND
+                  VERIFICATION SEAMLESS!
+                </p>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* CONTACT DETAILS CARDS */}
-        <div className="relative z-10 mx-auto w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
-          {/* 1. Phone */}
-          <a
-            href="tel:+919825012345"
-            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-2xs hover:shadow-sm hover:border-[#1D5CA9]/40 transition-all group"
-          >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
-              <HiOutlinePhone className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                Call Support
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
-                +91 98250 12345
-              </span>
-            </div>
-          </a>
+          {/* BOTTOM MAIN CONTAINER (Pure Solid Blue #1D5CA9 Housing the 3 Feature Cards) */}
+          <div className="w-full bg-[#1D5CA9] rounded-b-[28px] sm:rounded-b-[40px] lg:rounded-tr-[36px] rounded-tl-[28px] sm:rounded-tl-[40px] lg:rounded-tl-none p-4 sm:p-5 lg:p-6 -mt-[1px] relative shadow-lg">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+              {/* CARD 1: ADDRESS (Exact Feature Card Style from Features.jsx) */}
+              <div className="group relative flex flex-col justify-between rounded-[24px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-5 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[7px_7px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[9px_9px_0px_#1D5CA9] hover:z-20 cursor-default select-none text-[#0C1A2E]">
+                <Sparkle className="absolute -bottom-2.5 -right-2.5 h-7 w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
-          {/* 2. WhatsApp */}
-          <a
-            href="https://wa.me/919825012345?text=Hello%20AI%20Jamin!%20I%20want%20to%20connect%20with%20your%20desk."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-2xs hover:shadow-sm hover:border-[#1D5CA9]/40 transition-all group cursor-pointer"
-          >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
-              <HiOutlineChatBubbleLeftRight className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                WhatsApp Desk
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
-                +91 98250 12345
-              </span>
-            </div>
-          </a>
+                <div className="relative z-10">
+                  {/* Feature Icon Squircle */}
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]">
+                    <HiOutlineMapPin className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                  </div>
 
-          {/* 3. Email */}
-          <a
-            href="mailto:support@aijamin.com"
-            className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-2xs hover:shadow-sm hover:border-[#1D5CA9]/40 transition-all group"
-          >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
-              <HiOutlineEnvelope className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                Official Email
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] group-hover:text-[#1D5CA9] transition-colors truncate block">
-                support@aijamin.com
-              </span>
-            </div>
-          </a>
+                  <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
+                    Office Location
+                  </h3>
 
-          {/* 4. Office */}
-          <div className="flex items-center gap-3 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-2xs">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF3FC] text-[#1D5CA9]">
-              <HiOutlineMapPin className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                Office Location
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-[#0C1A2E] truncate block">
-                Navsari &amp; Surat, Gujarat
-              </span>
+                  <p className="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+                    Central Business Hub, Luncikui - Gandevi Rd, Navsari,
+                    Gujarat - 396445
+                  </p>
+                </div>
+
+                <a
+                  href="https://maps.google.com/?q=Central+Business+Hub+Navsari+Gujarat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white text-xs font-bold shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:-translate-y-0.5 transition-all w-fit cursor-pointer"
+                >
+                  <HiOutlineMapPin className="h-3.5 w-3.5 shrink-0 text-white" />
+                  <span>View on Google Maps</span>
+                </a>
+              </div>
+
+              {/* CARD 2: PHONE & EMAIL (Feature Card Style from Features.jsx) */}
+              <div className="group relative flex flex-col justify-between rounded-[24px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-5 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[7px_7px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[9px_9px_0px_#1D5CA9] hover:z-20 cursor-default select-none text-[#0C1A2E]">
+                <Sparkle className="absolute -bottom-2.5 -right-2.5 h-7 w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+
+                <div className="relative z-10">
+                  {/* Feature Icon Squircle (Active Blue Theme) */}
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white transition-all duration-300 group-hover:scale-105 shadow-[2px_2px_0px_#0C1A2E]">
+                    <HiOutlinePhone className="h-6 w-6 text-white" />
+                  </div>
+
+                  <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
+                    Phone &amp; Email
+                  </h3>
+
+                  <div className="mt-1.5 space-y-1 text-xs sm:text-sm font-medium">
+                    <div>
+                      <span className="text-gray-400 font-bold block text-[10px] uppercase tracking-wider">
+                        Direct Call
+                      </span>
+                      <a
+                        href="tel:+919825012345"
+                        className="font-bold text-[#1D5CA9] hover:underline"
+                      >
+                        +91 98250 12345
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-gray-400 font-bold block text-[10px] uppercase tracking-wider">
+                        Email Desk
+                      </span>
+                      <a
+                        href="mailto:support@aijamin.com"
+                        className="font-bold text-[#0C1A2E] hover:text-[#1D5CA9] truncate block"
+                      >
+                        support@aijamin.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-[11px] text-gray-500 font-medium">
+                  Mon - Sat: 9:00 AM - 7:00 PM IST
+                </p>
+              </div>
+
+              {/* CARD 3: OUR SOCIALS (Feature Card Style from Features.jsx) */}
+              <div className="group relative flex flex-col justify-between rounded-[24px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-5 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[7px_7px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[9px_9px_0px_#1D5CA9] hover:z-20 cursor-default select-none text-[#0C1A2E]">
+                <Sparkle className="absolute -bottom-2.5 -right-2.5 h-7 w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+
+                <div className="relative z-10">
+                  {/* Feature Icon Squircle */}
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]">
+                    <HiOutlineChatBubbleLeftRight className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                  </div>
+
+                  <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
+                    Our Socials
+                  </h3>
+
+                  <p className="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+                    Connect on WhatsApp or social handles for instant land
+                    updates.
+                  </p>
+                </div>
+
+                {/* Neo-brutalist Social Action Buttons */}
+                <div className="mt-4 flex items-center gap-2.5 flex-wrap">
+                  <a
+                    href="https://wa.me/919825012345?text=Hello%20AI%20Jamin!%20I%20want%20to%20connect%20with%20your%20desk."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:-translate-y-0.5 hover:bg-[#164785] transition-all cursor-pointer"
+                  >
+                    <FaWhatsapp className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </a>
+
+                  <a
+                    href="tel:+919825012345"
+                    aria-label="Phone Call"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:-translate-y-0.5 hover:bg-[#1D5CA9] hover:text-white transition-all cursor-pointer"
+                  >
+                    <FaPhone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </a>
+
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:-translate-y-0.5 hover:bg-[#1D5CA9] hover:text-white transition-all cursor-pointer"
+                  >
+                    <FaInstagram className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </a>
+
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:-translate-y-0.5 hover:bg-[#1D5CA9] hover:text-white transition-all cursor-pointer"
+                  >
+                    <FaFacebookF className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
