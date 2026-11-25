@@ -66,7 +66,7 @@ export default function Tools() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {TOOLS_DATA.map((tool) => {
             const Icon = tool.icon;
             return (
@@ -75,32 +75,32 @@ export default function Tools() {
                 href={tool.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col justify-between rounded-[24px] sm:rounded-[28px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[10px_10px_0px_#1D5CA9] hover:z-20 cursor-pointer select-none text-[#0C1A2E]"
+                className="group relative flex flex-col justify-between rounded-[20px] sm:rounded-[28px] border-2 border-[#0C1A2E] bg-white p-3.5 sm:p-7 shadow-[4px_4px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[10px_10px_0px_#1D5CA9] hover:z-20 cursor-pointer select-none text-[#0C1A2E]"
               >
-                <Sparkle className="absolute -bottom-2.5 -right-2.5 h-7 w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <Sparkle className="absolute -bottom-1.5 -right-1.5 sm:-bottom-2.5 sm:-right-2.5 h-5 w-5 sm:h-7 sm:w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]">
-                      <Icon className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                    <div className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]">
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
                     </div>
                   </div>
 
-                  <h3 className="mt-5 text-lg font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
+                  <h3 className="mt-3 sm:mt-5 text-sm sm:text-lg font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
                     {tool.title}
                   </h3>
 
-                  <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed font-normal">
                     {tool.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-4 border-t-2 border-[#0C1A2E]/10 flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#1D5CA9] group-hover:text-[#154784] transition-colors">
+                <div className="relative z-10 mt-4 sm:mt-6 pt-3 sm:pt-4 border-t-2 border-[#0C1A2E]/10 flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-xs font-bold text-[#1D5CA9] group-hover:text-[#154784] transition-colors truncate">
                     {tool.actionText}
                   </span>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[#0C1A2E] bg-[#1D5CA9] text-white transition-all duration-300 group-hover:bg-[#154784] group-hover:translate-x-1 shadow-[2px_2px_0px_#0C1A2E]">
-                    <HiArrowRight className="h-3.5 w-3.5" />
+                  <div className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full border border-[#0C1A2E] bg-[#1D5CA9] text-white transition-all duration-300 group-hover:bg-[#154784] group-hover:translate-x-0.5 shadow-[1.5px_1.5px_0px_#0C1A2E] sm:shadow-[2px_2px_0px_#0C1A2E]">
+                    <HiArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   </div>
                 </div>
               </a>
