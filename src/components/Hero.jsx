@@ -35,7 +35,7 @@ export default function Hero() {
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center text-center px-4 sm:px-6 pt-24 sm:pt-26 lg:pt-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center text-center px-4 sm:px-6 pt-[220px] lg:pt-8">
         <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.12]">
           Land in Gujarat, <br />
           <span className="text-[#1D5CA9]">checked before you visit.</span>

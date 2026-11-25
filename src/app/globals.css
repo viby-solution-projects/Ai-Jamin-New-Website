@@ -1627,6 +1627,9 @@
   .pt-24 {
     padding-top: calc(var(--spacing) * 24);
   }
+  .pt-\[220px\] {
+    padding-top: 220px;
+  }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
@@ -2694,9 +2697,6 @@
     }
     .sm\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
-    }
-    .sm\:pt-26 {
-      padding-top: calc(var(--spacing) * 26);
     }
     .sm\:pt-32 {
       padding-top: calc(var(--spacing) * 32);
