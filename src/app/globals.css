@@ -27,7 +27,6 @@
     --color-emerald-500: oklch(69.6% 0.17 162.48);
     --color-emerald-950: oklch(26.2% 0.051 172.552);
     --color-teal-950: oklch(27.7% 0.046 192.524);
-    --color-cyan-300: oklch(86.5% 0.127 207.078);
     --color-sky-950: oklch(29.3% 0.066 243.157);
     --color-blue-950: oklch(28.2% 0.091 267.935);
     --color-slate-50: oklch(98.4% 0.003 247.858);
@@ -1808,9 +1807,6 @@
   }
   .text-amber-400 {
     color: var(--color-amber-400);
-  }
-  .text-cyan-300 {
-    color: var(--color-cyan-300);
   }
   .text-gray-300 {
     color: var(--color-gray-300);

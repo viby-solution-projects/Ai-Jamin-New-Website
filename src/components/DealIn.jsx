@@ -129,7 +129,7 @@ export default function DealIn() {
                         className="relative z-20 flex h-full flex-col justify-end p-5 sm:p-6"
                       >
                         <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-white/20 bg-black/60 p-4 sm:p-5 lg:p-6 shadow-2xl backdrop-blur-xl text-white">
-                          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
+                          <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#1D5CA9]">
                             Land Category
                           </span>
                           <h3 className="mt-1 text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
