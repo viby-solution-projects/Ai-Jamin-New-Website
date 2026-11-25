@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { HiPlus } from "react-icons/hi2";
 import { faqs } from "@/app/data";
 import { Sparkle } from "./Decorative";
+import { FadeIn, StaggerContainer, StaggerItem, Floating } from "./Motion";
 
 export default function Faqs() {
   const [openFaq, setOpenFaq] = useState(0);
@@ -15,7 +17,7 @@ export default function Faqs() {
     >
       <span id="faqs" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="mx-auto max-w-4xl">
-        <div className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
             Frequently Asked Questions
           </h2>
@@ -29,51 +31,84 @@ export default function Faqs() {
             Quick answers to common questions about buying, selling, and
             verifying land across Gujarat.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="mt-12 flex flex-col gap-4">
+        <StaggerContainer
+          staggerDelay={0.06}
+          delayChildren={0.1}
+          className="mt-12 flex flex-col gap-4"
+        >
           {faqs.map(([question, answer], index) => {
             const isOpen = openFaq === index;
             return (
-              <div
-                key={question}
-                className={`group relative flex flex-col justify-between rounded-[20px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white transition-all duration-300 ease-out select-none ${
-                  isOpen
-                    ? "shadow-[6px_6px_0px_#1D5CA9] sm:shadow-[8px_8px_0px_#1D5CA9] -translate-y-1 z-10"
-                    : "shadow-[5px_5px_0px_#0C1A2E] sm:shadow-[6px_6px_0px_#0C1A2E] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1D5CA9]"
-                }`}
-              >
-                <Sparkle className="absolute -bottom-2.5 -right-2.5 h-6 w-6 sm:h-7 sm:w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
-
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between p-5 text-left transition-colors sm:p-6 cursor-pointer"
-                  aria-expanded={isOpen}
+              <StaggerItem key={question}>
+                <motion.div
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.2 }}
+                  className={`group relative flex flex-col justify-between rounded-[20px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white transition-shadow duration-300 select-none overflow-hidden ${
+                    isOpen
+                      ? "shadow-[6px_6px_0px_#1D5CA9] sm:shadow-[8px_8px_0px_#1D5CA9] z-10"
+                      : "shadow-[5px_5px_0px_#0C1A2E] sm:shadow-[6px_6px_0px_#0C1A2E] hover:shadow-[7px_7px_0px_#1D5CA9]"
+                  }`}
                 >
-                  <span className="text-base font-bold text-[#0C1A2E] sm:text-lg pr-4 group-hover:text-[#1D5CA9] transition-colors">
-                    {question}
-                  </span>
-                  <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] transition-all duration-300 shadow-[2px_2px_0px_#0C1A2E] ${
-                      isOpen
-                        ? "bg-[#1D5CA9] text-white rotate-45 scale-105"
-                        : "bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white"
-                    }`}
+                  <Floating
+                    distance={3}
+                    duration={3.5}
+                    delay={index * 0.2}
+                    className="absolute -bottom-2.5 -right-2.5 z-20 pointer-events-none"
                   >
-                    <HiPlus className="h-4 w-4" />
-                  </div>
-                </button>
+                    <Sparkle className="h-6 w-6 sm:h-7 sm:w-7 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                  </Floating>
 
-                {isOpen && (
-                  <div className="border-t-2 border-[#0C1A2E]/10 px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 text-sm sm:text-base leading-relaxed text-gray-700 font-normal animate-hero-fade">
-                    {answer}
-                  </div>
-                )}
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                    className="flex w-full items-center justify-between p-5 text-left transition-colors sm:p-6 cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-base font-bold text-[#0C1A2E] sm:text-lg pr-4 group-hover:text-[#1D5CA9] transition-colors">
+                      {question}
+                    </span>
+                    <motion.div
+                      animate={{
+                        rotate: isOpen ? 45 : 0,
+                        scale: isOpen ? 1.05 : 1,
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 24,
+                      }}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] transition-colors shadow-[2px_2px_0px_#0C1A2E] ${
+                        isOpen
+                          ? "bg-[#1D5CA9] text-white"
+                          : "bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white"
+                      }`}
+                    >
+                      <HiPlus className="h-4 w-4" />
+                    </motion.div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t-2 border-[#0C1A2E]/10 px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 text-sm sm:text-base leading-relaxed text-gray-700 font-normal">
+                          {answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

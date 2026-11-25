@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FadeIn } from "./Motion";
 
 const CATEGORIES = [
   {
@@ -59,7 +61,7 @@ export default function DealIn() {
         className="absolute -top-20 block h-0 w-0 invisible"
       />
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
             We only deal in
           </h2>
@@ -73,9 +75,13 @@ export default function DealIn() {
             Strictly verified land categories across Gujarat. No unclear titles,
             no fake listings.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="mt-10 relative mx-auto max-w-6xl">
+        <FadeIn
+          direction="up"
+          delay={0.15}
+          className="mt-10 relative mx-auto max-w-6xl"
+        >
           <div className="flex items-center justify-center gap-2 sm:gap-3.5 lg:gap-4 h-[370px] sm:h-[410px] lg:h-[440px] w-full">
             {CATEGORIES.map((cat, index) => {
               const isActive = index === activeIndex;
@@ -85,7 +91,7 @@ export default function DealIn() {
                   key={cat.id}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => setActiveIndex(index)}
-                  className={`relative h-full overflow-hidden cursor-default select-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                  className={`relative h-full overflow-hidden cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isActive
                       ? "flex-[4] sm:flex-[3.5] lg:flex-[3] rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-[#1D5CA9]/25 ring-2 ring-[#1D5CA9]/40 z-20"
                       : "flex-[0.7] sm:flex-[0.9] lg:flex-1 rounded-2xl sm:rounded-[2rem] opacity-85 hover:opacity-100 hover:flex-[0.9] sm:hover:flex-[1.1] z-10"
@@ -112,36 +118,50 @@ export default function DealIn() {
                     }`}
                   />
 
-                  {isActive && (
-                    <div className="relative z-20 flex h-full flex-col justify-end p-5 sm:p-6 animate-hero-fade">
-                      <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-white/20 bg-black/60 p-4 sm:p-5 lg:p-6 shadow-2xl backdrop-blur-xl text-white">
-                        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
-                          Land Category
-                        </span>
-                        <h3 className="mt-1 text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-                          {cat.title}
-                        </h3>
-                        <p className="mt-1 text-xs sm:text-sm text-white/80 font-medium">
-                          {cat.location}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {!isActive && (
-                    <div className="relative z-20 flex h-full flex-col justify-center items-center p-3 sm:p-4 text-white">
-                      <div className="[writing-mode:vertical-rl] rotate-180">
-                        <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-white/90 drop-shadow-sm whitespace-nowrap">
-                          {cat.shortTitle}
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {isActive ? (
+                      <motion.div
+                        key="active-info"
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        className="relative z-20 flex h-full flex-col justify-end p-5 sm:p-6"
+                      >
+                        <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-white/20 bg-black/60 p-4 sm:p-5 lg:p-6 shadow-2xl backdrop-blur-xl text-white">
+                          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
+                            Land Category
+                          </span>
+                          <h3 className="mt-1 text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                            {cat.title}
+                          </h3>
+                          <p className="mt-1 text-xs sm:text-sm text-white/80 font-medium">
+                            {cat.location}
+                          </p>
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="inactive-title"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="relative z-20 flex h-full flex-col justify-center items-center p-3 sm:p-4 text-white"
+                      >
+                        <div className="[writing-mode:vertical-rl] rotate-180">
+                          <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-white/90 drop-shadow-sm whitespace-nowrap">
+                            {cat.shortTitle}
+                          </span>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

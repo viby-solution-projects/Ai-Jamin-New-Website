@@ -1,7 +1,11 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { FaStar } from "react-icons/fa6";
 import { reviews as defaultReviews } from "../app/data";
 import { Sparkle, DotMatrix } from "./Decorative";
+import { FadeIn, Floating } from "./Motion";
 
 export default function Review({ reviews = defaultReviews } = {}) {
   const [rev1, rev2, rev3] = reviews;
@@ -24,7 +28,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
           className="absolute top-2 right-4 sm:right-8 lg:right-16 opacity-25 hidden sm:grid"
         />
 
-        <div className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
             What They Say?
           </h2>
@@ -38,7 +42,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
             Real experiences and verified land deals across Surat, Navsari &amp;
             Gujarat.
           </p>
-        </div>
+        </FadeIn>
 
         <div className="relative mx-auto mt-12 sm:mt-16 max-w-[860px] px-2 sm:px-4">
           <DotMatrix
@@ -85,8 +89,21 @@ export default function Review({ reviews = defaultReviews } = {}) {
             {/* Top Row: Cards 1 and 2 */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
               {/* Card 1: Primary Blue */}
-              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-4 md:translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white">
-                <Sparkle className="absolute -top-4 -right-2 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+              <motion.div
+                initial={{ opacity: 0, y: 24, rotate: -6 }}
+                whileInView={{ opacity: 1, y: 0, rotate: -4 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
+                className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:translate-x-2 md:translate-y-1 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white transition-shadow duration-300"
+              >
+                <Floating
+                  distance={5}
+                  duration={3.2}
+                  className="absolute -top-4 -right-2 z-20 pointer-events-none"
+                >
+                  <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                </Floating>
 
                 <div>
                   <div className="flex items-center gap-1 text-amber-300">
@@ -113,11 +130,29 @@ export default function Review({ reviews = defaultReviews } = {}) {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Card 2: Soft Sky Blue */}
-              <div className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:rotate-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
-                <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+              <motion.div
+                initial={{ opacity: 0, y: 24, rotate: 6 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 4 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.1,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
+                className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-translate-x-2 md:translate-y-1 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-shadow duration-300"
+              >
+                <Floating
+                  distance={5}
+                  duration={3.5}
+                  delay={0.4}
+                  className="absolute -bottom-3 -right-3 z-20 pointer-events-none"
+                >
+                  <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+                </Floating>
 
                 <div>
                   <div className="flex items-center gap-1 text-amber-400">
@@ -144,12 +179,30 @@ export default function Review({ reviews = defaultReviews } = {}) {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom Card: Overlapping White Card */}
-            <div className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none">
-              <Sparkle className="absolute -bottom-3 -right-3 h-8 w-8 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.2,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
+              className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-shadow duration-300"
+            >
+              <Floating
+                distance={5}
+                duration={3}
+                delay={0.8}
+                className="absolute -bottom-3 -right-3 z-20 pointer-events-none"
+              >
+                <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+              </Floating>
 
               <div>
                 <div className="flex items-center gap-1 text-amber-400">
@@ -176,7 +229,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

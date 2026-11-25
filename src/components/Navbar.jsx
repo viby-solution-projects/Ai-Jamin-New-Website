@@ -5,9 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { HiBars3, HiXMark, HiArrowRight } from "react-icons/hi2";
+import { motion, AnimatePresence } from "framer-motion";
 import { nav } from "../app/data";
 import { useGetApp } from "../context/GetAppContext";
 import { Sparkle, DotMatrix } from "./Decorative";
+import { Floating } from "./Motion";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -55,17 +57,6 @@ export default function Navbar() {
           }
         }
       }
-
-      if (!currentSection && window.scrollY > 250) {
-        for (let i = sectionIds.length - 1; i >= 0; i--) {
-          const el = document.getElementById(sectionIds[i]);
-          if (el && el.offsetTop <= scrollPosition) {
-            currentSection = sectionIds[i];
-            break;
-          }
-        }
-      }
-
       setActiveSection(currentSection);
     };
 
@@ -99,11 +90,21 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-in-out bg-[#FDFDFD]/95 backdrop-blur-md">
+      <motion.header
+        initial={{ y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-300 bg-[#FDFDFD]/95 backdrop-blur-md"
+      >
         <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center shrink-0">
             <Link href="/" className="group flex items-center shrink-0">
-              <div className="relative flex items-center h-5.5 sm:h-6.5">
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.2 }}
+                className="relative flex items-center h-5.5 sm:h-6.5"
+              >
                 <Image
                   src="/logo-nav-blue.png"
                   alt="AI Jamin Logo"
@@ -112,7 +113,7 @@ export default function Navbar() {
                   priority
                   className="h-5.5 sm:h-6.5 w-auto object-contain"
                 />
-              </div>
+              </motion.div>
             </Link>
           </div>
 
@@ -128,15 +129,29 @@ export default function Navbar() {
                   key={href}
                   href={targetHref}
                   onClick={() => handleNavClick(href)}
-                  className={`relative py-1 text-xs lg:text-[14px] xl:text-[15px] transition-all duration-200 whitespace-nowrap ${
+                  className={`relative py-1 text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
                     isActive
                       ? "text-[#1D5CA9] font-bold"
                       : "text-gray-700 hover:text-[#1D5CA9] font-medium"
                   }`}
                 >
-                  {label}
+                  <motion.span
+                    whileHover={{ y: -1 }}
+                    transition={{ duration: 0.15 }}
+                    className="inline-block"
+                  >
+                    {label}
+                  </motion.span>
                   {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#1D5CA9] transition-all" />
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#1D5CA9]"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
                   )}
                 </Link>
               );
@@ -144,142 +159,161 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
+            <motion.button
               type="button"
               onClick={() => openGetApp()}
-              className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] px-5 sm:px-6 py-2 text-sm font-bold text-white transition-all duration-300 active:scale-95 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0px_#0C1A2E]"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] px-5 sm:px-6 py-2 text-sm font-bold text-white transition-shadow cursor-pointer"
             >
               Get App
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               onClick={() => setMobileMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] transition-all duration-200 md:hidden active:scale-95"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.92 }}
+              transition={{ duration: 0.15 }}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] md:hidden cursor-pointer"
               aria-label="Open full screen navigation"
             >
               <HiBars3 className="h-6 w-6 stroke-[2.2]" />
-            </button>
+            </motion.button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
-      {/* Full-Screen Mobile Navigation Overlay */}
-      <div
-        className={`fixed inset-0 z-50 flex flex-col justify-between bg-[#FDFDFD] md:hidden transition-all duration-300 ease-out ${
-          mobileMenuOpen
-            ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none -translate-y-5"
-        }`}
-      >
-        <DotMatrix
-          rows={5}
-          cols={5}
-          className="absolute top-20 right-6 opacity-20 pointer-events-none"
-        />
-        <DotMatrix
-          rows={4}
-          cols={4}
-          className="absolute bottom-32 left-6 opacity-15 pointer-events-none"
-        />
-        <Sparkle className="absolute top-28 left-8 h-6 w-6 pointer-events-none opacity-40" />
-
-        <div className="flex h-16 sm:h-17 shrink-0 items-center justify-between border-b-2 border-[#0C1A2E]/10 px-5 sm:px-8 bg-white/80 backdrop-blur-md">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center"
+      {/* Full-Screen Mobile Navigation Overlay with AnimatePresence */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#FDFDFD] md:hidden select-none"
           >
-            <Image
-              src="/logo-nav-blue.png"
-              alt="AI Jamin Logo"
-              width={140}
-              height={26}
-              className="h-6 w-auto object-contain"
+            <DotMatrix
+              rows={5}
+              cols={5}
+              className="absolute top-20 right-6 opacity-20 pointer-events-none"
             />
-          </Link>
+            <DotMatrix
+              rows={4}
+              cols={4}
+              className="absolute bottom-32 left-6 opacity-15 pointer-events-none"
+            />
+            <Floating className="absolute top-28 left-8 pointer-events-none opacity-40">
+              <Sparkle className="h-6 w-6" />
+            </Floating>
 
-          <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] transition-all duration-200 hover:bg-[#1D5CA9] hover:text-white active:scale-95"
-            aria-label="Close navigation"
-          >
-            <HiXMark className="h-6 w-6 stroke-[2.2]" />
-          </button>
-        </div>
+            <div className="flex h-16 sm:h-17 shrink-0 items-center justify-between border-b-2 border-[#0C1A2E]/10 px-5 sm:px-8 bg-white/80 backdrop-blur-md">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center"
+              >
+                <Image
+                  src="/logo-nav-blue.png"
+                  alt="AI Jamin Logo"
+                  width={140}
+                  height={26}
+                  className="h-6 w-auto object-contain"
+                />
+              </Link>
 
-        <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 flex flex-col justify-center">
-          <div className="mb-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1D5CA9]">
-              Navigation Menu
-            </span>
-          </div>
+              <motion.button
+                onClick={() => setMobileMenuOpen(false)}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.92 }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] transition-colors hover:bg-[#1D5CA9] hover:text-white cursor-pointer"
+                aria-label="Close navigation"
+              >
+                <HiXMark className="h-6 w-6 stroke-[2.2]" />
+              </motion.button>
+            </div>
 
-          <nav className="flex flex-col divide-y divide-gray-100">
-            {nav.map(([label, href], index) => {
-              const targetHref = resolveHref(href);
-              const isActive = getIsActive(href);
-              return (
-                <Link
-                  key={href}
-                  href={targetHref}
-                  onClick={() => {
-                    handleNavClick(href);
-                    setMobileMenuOpen(false);
-                  }}
-                  style={{
-                    transitionDelay: mobileMenuOpen ? `${index * 45}ms` : "0ms",
-                  }}
-                  className={`group flex items-center justify-between py-3.5 sm:py-4 transition-all duration-300 ease-out transform ${
-                    mobileMenuOpen
-                      ? "translate-x-0 opacity-100"
-                      : "-translate-x-6 opacity-0"
-                  }`}
-                >
-                  <div className="flex items-baseline gap-3.5">
-                    <span className="font-mono text-xs font-bold text-[#1D5CA9]/70 group-hover:text-[#1D5CA9] transition-colors">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-200 ${
-                        isActive
-                          ? "text-[#1D5CA9] translate-x-1"
-                          : "text-[#0C1A2E] group-hover:text-[#1D5CA9] group-hover:translate-x-1"
-                      }`}
+            <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 flex flex-col justify-center">
+              <div className="mb-3">
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1D5CA9]">
+                  Navigation Menu
+                </span>
+              </div>
+
+              <nav className="flex flex-col divide-y divide-gray-100">
+                {nav.map(([label, href], index) => {
+                  const targetHref = resolveHref(href);
+                  const isActive = getIsActive(href);
+                  return (
+                    <motion.div
+                      key={href}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: 0.05 + index * 0.045,
+                        duration: 0.35,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                     >
-                      {label}
-                    </span>
-                  </div>
+                      <Link
+                        href={targetHref}
+                        onClick={() => {
+                          handleNavClick(href);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="group flex items-center justify-between py-3.5 sm:py-4 transition-all duration-200"
+                      >
+                        <div className="flex items-baseline gap-3.5">
+                          <span className="font-mono text-xs font-bold text-[#1D5CA9]/70 group-hover:text-[#1D5CA9] transition-colors">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-200 ${
+                              isActive
+                                ? "text-[#1D5CA9] translate-x-1"
+                                : "text-[#0C1A2E] group-hover:text-[#1D5CA9] group-hover:translate-x-1"
+                            }`}
+                          >
+                            {label}
+                          </span>
+                        </div>
 
-                  <div className="flex items-center gap-2">
-                    {isActive && (
-                      <span className="rounded-full border border-[#1D5CA9] bg-[#EBF3FC] px-2 py-0.5 text-[10px] font-extrabold text-[#1D5CA9]">
-                        Active
-                      </span>
-                    )}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-transparent text-[#0C1A2E]/40 transition-all duration-200 group-hover:border-[#0C1A2E] group-hover:bg-[#EBF3FC] group-hover:text-[#1D5CA9] group-hover:shadow-[2px_2px_0px_#0C1A2E]">
-                      <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+                        <div className="flex items-center gap-2">
+                          {isActive && (
+                            <span className="rounded-full border border-[#1D5CA9] bg-[#EBF3FC] px-2 py-0.5 text-[10px] font-extrabold text-[#1D5CA9]">
+                              Active
+                            </span>
+                          )}
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-transparent text-[#0C1A2E]/40 transition-all duration-200 group-hover:border-[#0C1A2E] group-hover:bg-[#EBF3FC] group-hover:text-[#1D5CA9] group-hover:shadow-[2px_2px_0px_#0C1A2E]">
+                            <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+            </div>
 
-        <div className="shrink-0 border-t-2 border-[#0C1A2E]/10 bg-white/95 backdrop-blur-md px-6 pt-4 pb-6 sm:px-8">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              openGetApp();
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] py-3.5 text-base font-extrabold text-white shadow-[4px_4px_0px_#0C1A2E] transition-all hover:bg-[#154682] active:scale-[0.98] active:shadow-[1px_1px_0px_#0C1A2E] cursor-pointer"
-          >
-            <span>Get AI Jamin App</span>
-            <HiArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+            <div className="shrink-0 border-t-2 border-[#0C1A2E]/10 bg-white/95 backdrop-blur-md px-6 pt-4 pb-6 sm:px-8">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openGetApp();
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] py-3.5 text-base font-extrabold text-white shadow-[4px_4px_0px_#0C1A2E] transition-colors hover:bg-[#154682] cursor-pointer"
+              >
+                <span>Get AI Jamin App</span>
+                <HiArrowRight className="h-4 w-4" />
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

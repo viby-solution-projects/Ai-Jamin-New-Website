@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   HiOutlinePaperAirplane,
   HiOutlinePhoto,
@@ -13,6 +14,7 @@ import { HiHome } from "react-icons/hi";
 import { IoCellular, IoWifi, IoBatteryFull } from "react-icons/io5";
 import AppDownloadButtons from "./AppDownloadButtons";
 import { useGetApp } from "../context/GetAppContext";
+import { FadeIn } from "./Motion";
 
 export default function Cta() {
   const { openGetApp } = useGetApp();
@@ -23,10 +25,20 @@ export default function Cta() {
       className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 scroll-mt-20 overflow-visible"
     >
       <div className="relative mx-auto max-w-7xl">
-        <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#DBEAFE] to-[#CFE3FB] px-6 pt-10 pb-0 sm:px-12 sm:pt-12 sm:pb-0 lg:px-16 lg:pt-12 lg:pb-0 shadow-[8px_8px_0px_#0C1A2E]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="relative rounded-[2.5rem] sm:rounded-[3rem] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#DBEAFE] to-[#CFE3FB] px-6 pt-10 pb-0 sm:px-12 sm:pt-12 sm:pb-0 lg:px-16 lg:pt-12 lg:pb-0 shadow-[8px_8px_0px_#0C1A2E]"
+        >
           {/* Concentric aura background rings */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.5rem] sm:rounded-[3rem]">
-            <div className="absolute -right-24 top-1/2 -translate-y-1/2 h-[520px] w-[520px] sm:h-[620px] sm:w-[620px] rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
+            <motion.div
+              animate={{ scale: [1, 1.04, 1] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -right-24 top-1/2 -translate-y-1/2 h-[520px] w-[520px] sm:h-[620px] sm:w-[620px] rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15"
+            />
             <div className="absolute -right-10 top-1/2 -translate-y-1/2 h-[380px] w-[380px] sm:h-[460px] sm:w-[460px] rounded-full bg-white/45 border border-white/60" />
             <div className="absolute right-4 top-1/2 -translate-y-1/2 h-[240px] w-[240px] sm:h-[300px] sm:w-[300px] rounded-full bg-white/65" />
           </div>
@@ -34,30 +46,44 @@ export default function Cta() {
           <div className="relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
-                AI Jamin,{" "}
-                <span className="font-serif italic font-normal text-[#1D5CA9]">
-                  your partner
-                </span>
-                <br className="hidden sm:inline" /> in Gujarat land deals.
-              </h2>
+              <FadeIn direction="up">
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
+                  AI Jamin,{" "}
+                  <span className="font-serif italic font-normal text-[#1D5CA9]">
+                    your partner
+                  </span>
+                  <br className="hidden sm:inline" /> in Gujarat land deals.
+                </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-md">
-                Find and explore verified land parcels, official AnyRoR 7/12
-                records, and direct deals from anywhere with our mobile
-                platform.
-              </p>
+                <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-md">
+                  Find and explore verified land parcels, official AnyRoR 7/12
+                  records, and direct deals from anywhere with our mobile
+                  platform.
+                </p>
 
-              <AppDownloadButtons
-                variant="dark"
-                className="mt-8"
-                onStoreClick={(platform) => openGetApp(platform)}
-              />
+                <div className="mt-8">
+                  <AppDownloadButtons
+                    variant="dark"
+                    onStoreClick={(platform) => openGetApp(platform)}
+                  />
+                </div>
+              </FadeIn>
             </div>
 
             {/* Right Phone Mockup */}
             <div className="lg:col-span-5 flex justify-center lg:justify-center items-end">
-              <div className="relative w-[285px] sm:w-[310px] sm:-mt-12 lg:-mt-26 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-4 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none">
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.15,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                className="relative w-[285px] sm:w-[310px] sm:-mt-12 lg:-mt-26 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-4 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none"
+              >
                 {/* Status Bar */}
                 <div className="relative mx-auto mb-3 flex items-center justify-between px-2 pt-1">
                   <span className="text-[11px] font-bold text-[#0C1A2E]">
@@ -181,10 +207,10 @@ export default function Cta() {
                 </div>
 
                 <div className="mx-auto mt-3 mb-1 h-1 w-28 rounded-full bg-[#0C1A2E]/25" />
-              </div>
+              </motion.div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

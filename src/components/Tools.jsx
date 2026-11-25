@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import {
   HiArrowRight,
   HiOutlineCalculator,
@@ -7,6 +10,7 @@ import {
   HiOutlineMapPin,
 } from "react-icons/hi2";
 import { Sparkle } from "./Decorative";
+import { FadeIn, Floating, StaggerContainer, StaggerItem } from "./Motion";
 
 const TOOLS_DATA = [
   {
@@ -50,7 +54,7 @@ export default function Tools() {
       className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 scroll-mt-20"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
             Gujarat Land Records &amp; Tools
           </h2>
@@ -64,49 +68,66 @@ export default function Tools() {
             Direct 1-click access to official Gujarat government land
             verification portals.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        <StaggerContainer
+          staggerDelay={0.08}
+          delayChildren={0.12}
+          className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+        >
           {TOOLS_DATA.map((tool) => {
             const Icon = tool.icon;
             return (
-              <a
-                key={tool.title}
-                href={tool.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex flex-col justify-between rounded-[20px] sm:rounded-[28px] border-2 border-[#0C1A2E] bg-white p-3.5 sm:p-7 shadow-[4px_4px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[10px_10px_0px_#1D5CA9] hover:z-20 cursor-pointer select-none text-[#0C1A2E]"
-              >
-                <Sparkle className="absolute -bottom-1.5 -right-1.5 sm:-bottom-2.5 sm:-right-2.5 h-5 w-5 sm:h-7 sm:w-7 drop-shadow-xs z-20 pointer-events-none transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+              <StaggerItem key={tool.title}>
+                <motion.a
+                  href={tool.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative flex flex-col justify-between h-full rounded-[20px] sm:rounded-[28px] border-2 border-[#0C1A2E] bg-white p-3.5 sm:p-7 shadow-[4px_4px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] hover:shadow-[7px_7px_0px_#1D5CA9] sm:hover:shadow-[11px_11px_0px_#1D5CA9] transition-shadow duration-300 ease-out cursor-pointer select-none text-[#0C1A2E]"
+                >
+                  <Floating
+                    distance={4}
+                    duration={3.2}
+                    className="absolute -bottom-1.5 -right-1.5 sm:-bottom-2.5 sm:-right-2.5 z-20 pointer-events-none"
+                  >
+                    <Sparkle className="h-5 w-5 sm:h-7 sm:w-7 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                  </Floating>
 
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]">
-                      <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between">
+                      <motion.div
+                        whileHover={{ scale: 1.08, rotate: -4 }}
+                        transition={{ duration: 0.2 }}
+                        className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                      >
+                        <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                      </motion.div>
+                    </div>
+
+                    <h3 className="mt-3 sm:mt-5 text-sm sm:text-lg font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
+                      {tool.title}
+                    </h3>
+
+                    <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed font-normal">
+                      {tool.description}
+                    </p>
+                  </div>
+
+                  <div className="relative z-10 mt-4 sm:mt-6 pt-3 sm:pt-4 border-t-2 border-[#0C1A2E]/10 flex items-center justify-between gap-1">
+                    <span className="text-[10px] sm:text-xs font-bold text-[#1D5CA9] group-hover:text-[#154784] transition-colors truncate">
+                      {tool.actionText}
+                    </span>
+                    <div className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full border border-[#0C1A2E] bg-[#1D5CA9] text-white transition-all duration-300 group-hover:bg-[#154784] group-hover:translate-x-0.5 shadow-[1.5px_1.5px_0px_#0C1A2E] sm:shadow-[2px_2px_0px_#0C1A2E]">
+                      <HiArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     </div>
                   </div>
-
-                  <h3 className="mt-3 sm:mt-5 text-sm sm:text-lg font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
-                    {tool.title}
-                  </h3>
-
-                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed font-normal">
-                    {tool.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 mt-4 sm:mt-6 pt-3 sm:pt-4 border-t-2 border-[#0C1A2E]/10 flex items-center justify-between gap-1">
-                  <span className="text-[10px] sm:text-xs font-bold text-[#1D5CA9] group-hover:text-[#154784] transition-colors truncate">
-                    {tool.actionText}
-                  </span>
-                  <div className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full border border-[#0C1A2E] bg-[#1D5CA9] text-white transition-all duration-300 group-hover:bg-[#154784] group-hover:translate-x-0.5 shadow-[1.5px_1.5px_0px_#0C1A2E] sm:shadow-[2px_2px_0px_#0C1A2E]">
-                    <HiArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  </div>
-                </div>
-              </a>
+                </motion.a>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
