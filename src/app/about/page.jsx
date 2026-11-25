@@ -97,14 +97,10 @@ function AboutContent() {
     <main className="min-h-screen bg-[#FDFDFD] pt-24 sm:pt-32 pb-20 select-none">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         {/* Header */}
-        <FadeIn direction="up" className="text-center max-w-3xl mx-auto relative">
-          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0C1A2E] bg-white px-3.5 py-1 text-xs font-bold text-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E] mb-6">
-            <Floating distance={3} duration={2.5}>
-              <Sparkle className="h-3.5 w-3.5" />
-            </Floating>
-            <span>GUJARAT&apos;S DIRECT LAND REVOLUTION</span>
-          </div>
-
+        <FadeIn
+          direction="up"
+          className="text-center max-w-3xl mx-auto relative"
+        >
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0C1A2E] leading-tight">
             Direct, Transparent &amp;{" "}
             <span className="text-[#1D5CA9]">AI-Verified</span> Land Deals
@@ -169,18 +165,18 @@ function AboutContent() {
 
               <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
                 In Gujarat, buying or selling land has historically been filled
-                with uncertainty: middlemen charging 2% to 5% commissions, forged
-                or outdated 7/12 papers, non-disclosed legal disputes, and
-                confusion surrounding TP (Town Planning) and DP scheme
+                with uncertainty: middlemen charging 2% to 5% commissions,
+                forged or outdated 7/12 papers, non-disclosed legal disputes,
+                and confusion surrounding TP (Town Planning) and DP scheme
                 reservations.
               </p>
 
               <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                We created <strong className="text-[#0C1A2E]">AI Jamin</strong> to
-                solve this once and for all. By combining Gujarat Revenue Portal
-                integrations (AnyRoR, Garvi, e-Dhara) with AI-powered parcel
-                demarcations and on-ground verification, we ensure every listing
-                is 100% genuine and directly accessible with{" "}
+                We created <strong className="text-[#0C1A2E]">AI Jamin</strong>{" "}
+                to solve this once and for all. By combining Gujarat Revenue
+                Portal integrations (AnyRoR, Garvi, e-Dhara) with AI-powered
+                parcel demarcations and on-ground verification, we ensure every
+                listing is 100% genuine and directly accessible with{" "}
                 <strong className="text-[#1D5CA9]">zero brokerage</strong>.
               </p>
             </div>
@@ -190,9 +186,6 @@ function AboutContent() {
         {/* Core Pillars */}
         <div className="mt-16 sm:mt-20">
           <FadeIn direction="up" className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
-              Our Core Pillars
-            </span>
             <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
               Built On Integrity, Scrutiny &amp; Technology
             </h2>
