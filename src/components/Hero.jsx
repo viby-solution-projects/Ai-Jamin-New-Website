@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative bg-[#FDFDFD] h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-0"
+      className="relative bg-[#FDFDFD] h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-center lg:justify-between pt-16 sm:pt-20 lg:pt-24 pb-6 lg:pb-0"
     >
       {/* Background Landscape Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
@@ -35,13 +35,13 @@ export default function Hero() {
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center text-center px-4 sm:px-6 pt-4 sm:pt-8">
+      <div className="relative z-10 mx-auto my-auto lg:my-0 flex w-full max-w-4xl shrink-0 flex-col items-center text-center px-4 sm:px-6 lg:pt-8">
         <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.12]">
           Land in Gujarat, <br />
           <span className="text-[#1D5CA9]">checked before you visit.</span>
         </h1>
 
-        <p className="mt-4 text-sm sm:text-base lg:text-lg text-gray-600 font-normal leading-relaxed max-w-xl">
+        <p className="mt-4 text-sm sm:text-base lg:text-lg text-gray-600 font-normal leading-relaxed max-w-xl mx-auto">
           Direct zero-brokerage land marketplace. Search verified agricultural
           &amp; NA plots with official AnyRoR 7/12 records and clear revenue
           titles.
@@ -56,7 +56,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="flex-1 pointer-events-none" />
+      <div className="hidden lg:block flex-1 pointer-events-none" />
     </section>
   );
 }
