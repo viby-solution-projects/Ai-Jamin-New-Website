@@ -12,14 +12,14 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative bg-[#FDFDFD] h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-16 sm:pt-20 lg:pt-24 pb-0"
+      className="relative bg-[#FDFDFD] h-[100svh] sm:h-[100dvh] max-h-[100svh] sm:max-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-16 sm:pt-20 lg:pt-24 pb-0"
     >
       {/* Background Landscape Layer */}
       <motion.div
-        initial={{ scale: 1.05, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="absolute inset-0 z-0 h-full w-full overflow-hidden pointer-events-none select-none"
       >
         <Image
           src="/hero.jpg"

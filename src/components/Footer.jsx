@@ -146,8 +146,8 @@ export default function Footer() {
         {/* Wordmark branding SVG */}
         <div className="w-full overflow-hidden select-none pointer-events-none mt-3 sm:mt-5 leading-none pb-0 -mb-2 sm:-mb-3">
           <svg
-            viewBox="0 0 1200 308"
-            className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom"
+            viewBox="0 0 1260 310"
+            className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-visible"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
@@ -167,8 +167,9 @@ export default function Footer() {
               </linearGradient>
             </defs>
             <text
-              x="0"
-              y="300"
+              x="630"
+              y="298"
+              textAnchor="middle"
               fill="url(#footerWordmarkGrad)"
               style={{
                 fontFamily:
@@ -177,7 +178,7 @@ export default function Footer() {
                 fontSize: "350px",
                 letterSpacing: "-0.04em",
               }}
-              textLength="1200"
+              textLength="1140"
               lengthAdjust="spacingAndGlyphs"
             >
               AI Jamin
