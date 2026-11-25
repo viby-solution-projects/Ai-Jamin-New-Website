@@ -14,7 +14,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
   return (
     <section
       id="reviews"
-      className="relative bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 overflow-hidden scroll-mt-20"
+      className="relative z-10 bg-[#FDFDFD] px-4 pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20 overflow-hidden scroll-mt-20"
     >
       <span id="review" className="absolute -top-20 block h-0 w-0 invisible" />
       <div className="relative mx-auto max-w-7xl">
@@ -98,7 +98,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 onClick={() => setActiveCard(0)}
                 className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative translate-x-2 md:translate-x-2 md:translate-y-1 transition-all duration-300 ${
                   activeCard === 0
-                    ? "z-40 md:z-10 scale-[1.02] md:scale-100"
+                    ? "z-30 md:z-10 scale-[1.02] md:scale-100"
                     : "z-10 opacity-95 md:opacity-100 scale-100"
                 }`}
               >
@@ -152,7 +152,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 onClick={() => setActiveCard(1)}
                 className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ${
                   activeCard === 1
-                    ? "z-40 md:z-20 scale-[1.02] md:scale-100"
+                    ? "z-30 md:z-20 scale-[1.02] md:scale-100"
                     : "z-20 opacity-95 md:opacity-100 scale-100"
                 }`}
               >
@@ -208,7 +208,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
               onClick={() => setActiveCard(2)}
               className={`w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0 transition-all duration-300 ${
                 activeCard === 2
-                  ? "z-40 md:z-20 scale-[1.02] md:scale-100"
+                  ? "z-30 md:z-20 scale-[1.02] md:scale-100"
                   : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100"
               }`}
             >

@@ -29,7 +29,7 @@ export default function GetAppModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/70 backdrop-blur-md select-none"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/70 backdrop-blur-md select-none"
           onClick={closeGetApp}
         >
           <motion.div

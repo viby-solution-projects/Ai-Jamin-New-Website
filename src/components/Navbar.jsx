@@ -94,7 +94,7 @@ export default function Navbar() {
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-300 bg-[#FDFDFD]/95 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-300 bg-[#FDFDFD]/95 backdrop-blur-md"
       >
         <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center shrink-0">
@@ -192,7 +192,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#FDFDFD] md:hidden select-none"
+            className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#FDFDFD] md:hidden select-none"
           >
             <DotMatrix
               rows={5}
