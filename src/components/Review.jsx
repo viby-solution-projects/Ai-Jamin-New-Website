@@ -9,6 +9,7 @@ import { FadeIn, Floating } from "./Motion";
 
 export default function Review({ reviews = defaultReviews } = {}) {
   const [rev1, rev2, rev3] = reviews;
+  const [activeCard, setActiveCard] = React.useState(2);
 
   return (
     <section
@@ -94,9 +95,14 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative z-10 translate-x-2 md:translate-x-2 md:translate-y-1"
+                onClick={() => setActiveCard(0)}
+                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative translate-x-2 md:translate-x-2 md:translate-y-1 transition-all duration-300 ${
+                  activeCard === 0
+                    ? "z-40 md:z-10 scale-[1.02] md:scale-100"
+                    : "z-10 opacity-95 md:opacity-100 scale-100"
+                }`}
               >
-                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-1 md:-rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white transition-all duration-300">
+                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-1 md:-rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-pointer select-none text-white transition-all duration-300">
                   <Floating
                     distance={5}
                     duration={3.2}
@@ -143,9 +149,14 @@ export default function Review({ reviews = defaultReviews } = {}) {
                   delay: 0.1,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative z-20 -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1"
+                onClick={() => setActiveCard(1)}
+                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ${
+                  activeCard === 1
+                    ? "z-40 md:z-20 scale-[1.02] md:scale-100"
+                    : "z-20 opacity-95 md:opacity-100 scale-100"
+                }`}
               >
-                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] -rotate-2 md:rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-all duration-300">
+                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] -rotate-2 md:rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-pointer select-none transition-all duration-300">
                   <Floating
                     distance={5}
                     duration={3.5}
@@ -184,7 +195,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
               </motion.div>
             </div>
 
-            {/* Bottom Card: Overlapping White Card */}
+            {/* Bottom Card: Overlapping White Card (Card 3: Crossed) */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -194,9 +205,14 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 delay: 0.2,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative z-30 md:z-20 -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0"
+              onClick={() => setActiveCard(2)}
+              className={`w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0 transition-all duration-300 ${
+                activeCard === 2
+                  ? "z-40 md:z-20 scale-[1.02] md:scale-100"
+                  : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100"
+              }`}
             >
-              <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-all duration-300">
+              <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-[5deg] md:-rotate-1 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-pointer select-none transition-all duration-300">
                 <Floating
                   distance={5}
                   duration={3}

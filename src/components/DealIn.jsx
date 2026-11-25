@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "./Motion";
 
@@ -49,7 +49,24 @@ const CATEGORIES = [
 ];
 
 export default function DealIn() {
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [timerKey, setTimerKey] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % CATEGORIES.length);
+    }, 2200);
+
+    return () => clearInterval(timer);
+  }, [timerKey, isPaused]);
+
+  const handleSelect = (index) => {
+    setActiveIndex(index);
+    setTimerKey((k) => k + 1);
+  };
 
   return (
     <section
@@ -82,23 +99,27 @@ export default function DealIn() {
           delay={0.15}
           className="mt-10 relative mx-auto max-w-6xl"
         >
-          <div className="flex items-center justify-center gap-2 sm:gap-3.5 lg:gap-4 h-[370px] sm:h-[410px] lg:h-[440px] w-full">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="flex items-center justify-center gap-2 sm:gap-3.5 lg:gap-4 h-[370px] sm:h-[410px] lg:h-[440px] w-full"
+          >
             {CATEGORIES.map((cat, index) => {
               const isActive = index === activeIndex;
 
               return (
                 <div
                   key={cat.id}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
-                  className={`relative h-full overflow-hidden cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                  onMouseEnter={() => handleSelect(index)}
+                  onClick={() => handleSelect(index)}
+                  className={`relative h-full overflow-hidden cursor-pointer select-none transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isActive
                       ? "flex-[4] sm:flex-[3.5] lg:flex-[3] rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-[#1D5CA9]/25 ring-2 ring-[#1D5CA9]/40 z-20"
                       : "flex-[0.7] sm:flex-[0.9] lg:flex-1 rounded-2xl sm:rounded-[2rem] opacity-85 hover:opacity-100 hover:flex-[0.9] sm:hover:flex-[1.1] z-10"
                   }`}
                 >
                   <div
-                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ${
+                    className={`absolute inset-0 bg-cover bg-center transition-all duration-500 ${
                       isActive
                         ? "scale-105 filter-none brightness-105 saturate-110"
                         : "scale-100 filter-none brightness-90 saturate-90 hover:brightness-100 hover:saturate-100"
