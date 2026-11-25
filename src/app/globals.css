@@ -1627,8 +1627,8 @@
   .pt-24 {
     padding-top: calc(var(--spacing) * 24);
   }
-  .pt-\[220px\] {
-    padding-top: 220px;
+  .pt-\[170px\] {
+    padding-top: 170px;
   }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
