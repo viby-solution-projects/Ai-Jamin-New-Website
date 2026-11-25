@@ -97,7 +97,7 @@ export default function Zeroharges({ charges = defaultCharges } = {}) {
                         <div className="flex items-center justify-between">
                           <motion.div
                             whileHover={{ rotate: 6, scale: 1.08 }}
-                            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-[#EBF3FC] text-[#1D5CA9] shadow-[1.5px_1.5px_0px_#0C1A2E] transition-colors duration-300 group-hover:bg-[#1D5CA9] group-hover:text-white"
+                            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-[#EBF3FC] text-[#1D5CA9] shadow-[1.5px_1.5px_0px_#0C1A2E] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] sm:group-hover:text-white"
                           >
                             <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
                           </motion.div>

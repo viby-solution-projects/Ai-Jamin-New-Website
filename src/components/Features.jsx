@@ -107,9 +107,9 @@ export default function Features() {
                       <motion.div
                         whileHover={{ scale: 1.08, rotate: 4 }}
                         transition={{ duration: 0.2 }}
-                        className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                        className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
                       >
-                        <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                        <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
                       </motion.div>
 
                       <h3 className="mt-3 sm:mt-5 text-sm sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">

@@ -108,9 +108,9 @@ function ContactContent() {
                     {/* Feature Icon Squircle */}
                     <motion.div
                       whileHover={{ scale: 1.08, rotate: -4 }}
-                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
                     >
-                      <HiOutlineMapPin className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                      <HiOutlineMapPin className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
                     </motion.div>
 
                     <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
@@ -156,9 +156,9 @@ function ContactContent() {
                     {/* Feature Icon Squircle */}
                     <motion.div
                       whileHover={{ scale: 1.08, rotate: 4 }}
-                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
                     >
-                      <HiOutlinePhone className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                      <HiOutlinePhone className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
                     </motion.div>
 
                     <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
@@ -232,9 +232,9 @@ function ContactContent() {
                     {/* Feature Icon Squircle */}
                     <motion.div
                       whileHover={{ scale: 1.08, rotate: -4 }}
-                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
                     >
-                      <HiOutlineChatBubbleLeftRight className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                      <HiOutlineChatBubbleLeftRight className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
                     </motion.div>
 
                     <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">

@@ -83,7 +83,10 @@ export default function Tools() {
                   href={tool.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
+                  whileHover={{
+                    y: -6,
+                    transition: { duration: 0.22, ease: "easeOut" },
+                  }}
                   whileTap={{ scale: 0.98 }}
                   className="group relative flex flex-col justify-between h-full rounded-[20px] sm:rounded-[28px] border-2 border-[#0C1A2E] bg-white p-3.5 sm:p-7 shadow-[4px_4px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] hover:shadow-[7px_7px_0px_#1D5CA9] sm:hover:shadow-[11px_11px_0px_#1D5CA9] transition-shadow duration-300 ease-out cursor-pointer select-none text-[#0C1A2E]"
                 >
@@ -100,9 +103,9 @@ export default function Tools() {
                       <motion.div
                         whileHover={{ scale: 1.08, rotate: -4 }}
                         transition={{ duration: 0.2 }}
-                        className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
+                        className="flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
                       >
-                        <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 group-hover:text-white" />
+                        <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
                       </motion.div>
                     </div>
 

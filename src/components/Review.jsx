@@ -87,71 +87,123 @@ export default function Review({ reviews = defaultReviews } = {}) {
 
           <div className="flex flex-col items-center">
             {/* Top Row: Cards 1 and 2 */}
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-6 lg:gap-8 w-full">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 lg:gap-8 w-full">
               {/* Card 1: Primary Blue */}
               <motion.div
-                initial={{ opacity: 0, y: 24, rotate: -6 }}
-                whileInView={{ opacity: 1, y: 0, rotate: -4 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
-                className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:translate-x-2 md:translate-y-1 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white transition-shadow duration-300"
+                className="w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative z-10 translate-x-2 md:translate-x-2 md:translate-y-1"
               >
-                <Floating
-                  distance={5}
-                  duration={3.2}
-                  className="absolute -top-4 -right-2 z-20 pointer-events-none"
-                >
-                  <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
-                </Floating>
+                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-1 md:-rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-default select-none text-white transition-all duration-300">
+                  <Floating
+                    distance={5}
+                    duration={3.2}
+                    className="absolute -top-4 -right-2 z-20 pointer-events-none"
+                  >
+                    <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                  </Floating>
 
-                <div>
-                  <div className="flex items-center gap-1 text-amber-300">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
-                    ))}
-                  </div>
+                  <div>
+                    <div className="flex items-center gap-1 text-amber-300">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
+                      ))}
+                    </div>
 
-                  <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-white/95">
-                    &ldquo;{rev1?.text}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 border-t-2 border-white/20 pt-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white text-xs font-bold text-[#1D5CA9] shadow-2xs">
-                    {rev1?.initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-bold text-white">
-                      {rev1?.name}
-                    </h3>
-                    <p className="truncate text-[11px] font-semibold text-white/80">
-                      {rev1?.role} • {rev1?.place}
+                    <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-white/95">
+                      &ldquo;{rev1?.text}&rdquo;
                     </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-3 border-t-2 border-white/20 pt-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white text-xs font-bold text-[#1D5CA9] shadow-2xs">
+                      {rev1?.initials}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-sm font-bold text-white">
+                        {rev1?.name}
+                      </h3>
+                      <p className="truncate text-[11px] font-semibold text-white/80">
+                        {rev1?.role} • {rev1?.place}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </motion.div>
 
               {/* Card 2: Soft Sky Blue */}
               <motion.div
-                initial={{ opacity: 0, y: 24, rotate: 6 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 4 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.6,
                   delay: 0.1,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
-                className="w-full max-w-[360px] sm:max-w-[385px] lg:max-w-[400px] group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-translate-x-2 md:translate-y-1 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-shadow duration-300"
+                className="w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative z-20 -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1"
               >
+                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] -rotate-2 md:rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-all duration-300">
+                  <Floating
+                    distance={5}
+                    duration={3.5}
+                    delay={0.4}
+                    className="absolute -top-3 -left-2 md:-bottom-3 md:left-auto md:-right-3 z-20 pointer-events-none"
+                  >
+                    <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+                  </Floating>
+
+                  <div>
+                    <div className="flex items-center gap-1 text-amber-400">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
+                      ))}
+                    </div>
+
+                    <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-[#0C1A2E]">
+                      &ldquo;{rev2?.text}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-3 border-t-2 border-[#0C1A2E]/10 pt-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-white text-xs font-bold text-[#0C1A2E] shadow-2xs">
+                      {rev2?.initials}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-sm font-bold text-[#0C1A2E]">
+                        {rev2?.name}
+                      </h3>
+                      <p className="truncate text-[11px] font-semibold text-[#0C1A2E]/75">
+                        {rev2?.role} • {rev2?.place}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bottom Card: Overlapping White Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.2,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative z-30 md:z-20 -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0"
+            >
+              <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-all duration-300">
                 <Floating
                   distance={5}
-                  duration={3.5}
-                  delay={0.4}
+                  duration={3}
+                  delay={0.8}
                   className="absolute -bottom-3 -right-3 z-20 pointer-events-none"
                 >
-                  <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12" />
+                  <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
                 </Floating>
 
                 <div>
@@ -162,71 +214,22 @@ export default function Review({ reviews = defaultReviews } = {}) {
                   </div>
 
                   <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-[#0C1A2E]">
-                    &ldquo;{rev2?.text}&rdquo;
+                    &ldquo;{rev3?.text}&rdquo;
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center gap-3 border-t-2 border-[#0C1A2E]/10 pt-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-white text-xs font-bold text-[#0C1A2E] shadow-2xs">
-                    {rev2?.initials}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-[#1D5CA9] text-xs font-bold text-white shadow-2xs">
+                    {rev3?.initials}
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-bold text-[#0C1A2E]">
-                      {rev2?.name}
+                      {rev3?.name}
                     </h3>
                     <p className="truncate text-[11px] font-semibold text-[#0C1A2E]/75">
-                      {rev2?.role} • {rev2?.place}
+                      {rev3?.role} • {rev3?.place}
                     </p>
                   </div>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Bottom Card: Overlapping White Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 30, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.2,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              whileHover={{ rotate: 0, y: -8, scale: 1.01 }}
-              className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] mt-6 md:-mt-16 lg:-mt-20 z-20 relative group flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] md:-rotate-1 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-default select-none transition-shadow duration-300"
-            >
-              <Floating
-                distance={5}
-                duration={3}
-                delay={0.8}
-                className="absolute -bottom-3 -right-3 z-20 pointer-events-none"
-              >
-                <Sparkle className="h-8 w-8 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
-              </Floating>
-
-              <div>
-                <div className="flex items-center gap-1 text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <FaStar key={i} className="h-4 w-4 drop-shadow-xs" />
-                  ))}
-                </div>
-
-                <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-[#0C1A2E]">
-                  &ldquo;{rev3?.text}&rdquo;
-                </p>
-              </div>
-
-              <div className="mt-5 flex items-center gap-3 border-t-2 border-[#0C1A2E]/10 pt-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-[#1D5CA9] text-xs font-bold text-white shadow-2xs">
-                  {rev3?.initials}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-bold text-[#0C1A2E]">
-                    {rev3?.name}
-                  </h3>
-                  <p className="truncate text-[11px] font-semibold text-[#0C1A2E]/75">
-                    {rev3?.role} • {rev3?.place}
-                  </p>
                 </div>
               </div>
             </motion.div>

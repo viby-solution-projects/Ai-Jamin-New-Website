@@ -82,7 +82,7 @@ export default function Faqs() {
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1A2E] transition-colors shadow-[2px_2px_0px_#0C1A2E] ${
                         isOpen
                           ? "bg-[#1D5CA9] text-white"
-                          : "bg-[#EBF3FC] text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white"
+                          : "bg-[#EBF3FC] text-[#1D5CA9] sm:group-hover:bg-[#1D5CA9] sm:group-hover:text-white"
                       }`}
                     >
                       <HiPlus className="h-4 w-4" />

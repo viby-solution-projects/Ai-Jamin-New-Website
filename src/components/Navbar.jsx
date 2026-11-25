@@ -227,7 +227,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.92 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] transition-colors hover:bg-[#1D5CA9] hover:text-white cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-white text-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] transition-colors active:bg-[#EBF3FC] cursor-pointer"
                 aria-label="Close navigation"
               >
                 <HiXMark className="h-6 w-6 stroke-[2.2]" />
