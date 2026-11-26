@@ -10,6 +10,29 @@ import { FadeIn, Floating } from "./Motion";
 export default function Review({ reviews = defaultReviews } = {}) {
   const [rev1, rev2, rev3] = reviews;
   const [activeCard, setActiveCard] = React.useState(2);
+  const [hoveredCard, setHoveredCard] = React.useState(null);
+
+  // Elevation state: on desktop, mouse hover takes priority; on mobile, activeCard click takes priority
+  const isCard1Hovered = hoveredCard === 0;
+  const isCard2Hovered = hoveredCard === 1;
+  const isCard3Hovered = hoveredCard === 2;
+
+  const isCard1Active = activeCard === 0;
+  const isCard2Active = activeCard === 1;
+  const isCard3Active = activeCard === 2;
+
+  // On desktop hover: top row is on top if card 1 or 2 is hovered. On mobile: if card 1 or 2 is active.
+  const isTopRowOnTop =
+    hoveredCard !== null
+      ? isCard1Hovered || isCard2Hovered
+      : isCard1Active || isCard2Active;
+
+  const card1Elevated =
+    isCard1Hovered || (hoveredCard === null && isCard1Active);
+  const card2Elevated =
+    isCard2Hovered || (hoveredCard === null && isCard2Active);
+  const card3Elevated =
+    isCard3Hovered || (hoveredCard === null && isCard3Active);
 
   return (
     <section
@@ -88,21 +111,33 @@ export default function Review({ reviews = defaultReviews } = {}) {
 
           <div className="flex flex-col items-center">
             {/* Top Row: Cards 1 and 2 */}
-            <div className="flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 lg:gap-8 w-full">
+            <div
+              className={`flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 lg:gap-8 w-full transition-all duration-300 ${
+                isTopRowOnTop ? "relative z-30" : "relative z-10"
+              }`}
+            >
               {/* Card 1: Primary Blue */}
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={() => setHoveredCard(0)}
+                onMouseLeave={() => setHoveredCard(null)}
                 onClick={() => setActiveCard(0)}
                 className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative translate-x-2 md:translate-x-2 md:translate-y-1 transition-all duration-300 ${
-                  activeCard === 0
-                    ? "z-30 md:z-10 scale-[1.02] md:scale-100"
-                    : "z-10 opacity-95 md:opacity-100 scale-100"
+                  card1Elevated
+                    ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                    : "z-10 opacity-95 md:opacity-100 scale-100 translate-y-0"
                 }`}
               >
-                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-1 md:-rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#0C1A2E] hover:z-30 cursor-pointer select-none text-white transition-all duration-300">
+                <div
+                  className={`group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#1D5CA9] p-6 sm:p-7 cursor-pointer select-none text-white transition-all duration-300 hover:rotate-0 hover:-translate-y-1 ${
+                    card1Elevated
+                      ? "rotate-0 shadow-[14px_14px_0px_#0C1A2E] sm:shadow-[18px_18px_0px_#0C1A2E]"
+                      : "rotate-1 md:-rotate-4 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E]"
+                  }`}
+                >
                   <Floating
                     distance={5}
                     duration={3.2}
@@ -149,14 +184,22 @@ export default function Review({ reviews = defaultReviews } = {}) {
                   delay: 0.1,
                   ease: [0.16, 1, 0.3, 1],
                 }}
+                onMouseEnter={() => setHoveredCard(1)}
+                onMouseLeave={() => setHoveredCard(null)}
                 onClick={() => setActiveCard(1)}
                 className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ${
-                  activeCard === 1
-                    ? "z-30 md:z-20 scale-[1.02] md:scale-100"
-                    : "z-20 opacity-95 md:opacity-100 scale-100"
+                  card2Elevated
+                    ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                    : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100 translate-y-0"
                 }`}
               >
-                <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] -rotate-2 md:rotate-4 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-pointer select-none transition-all duration-300">
+                <div
+                  className={`group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-[#DBEAFE] p-6 sm:p-7 cursor-pointer select-none transition-all duration-300 hover:rotate-0 hover:-translate-y-1 ${
+                    card2Elevated
+                      ? "rotate-0 shadow-[14px_14px_0px_#1D5CA9] sm:shadow-[18px_18px_0px_#1D5CA9]"
+                      : "-rotate-2 md:rotate-4 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E]"
+                  }`}
+                >
                   <Floating
                     distance={5}
                     duration={3.5}
@@ -205,14 +248,22 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 delay: 0.2,
                 ease: [0.16, 1, 0.3, 1],
               }}
+              onMouseEnter={() => setHoveredCard(2)}
+              onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard(2)}
               className={`w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0 transition-all duration-300 ${
-                activeCard === 2
-                  ? "z-30 md:z-20 scale-[1.02] md:scale-100"
-                  : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100"
+                card3Elevated
+                  ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                  : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100 translate-y-0"
               }`}
             >
-              <div className="group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E] rotate-[5deg] md:-rotate-1 hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0px_#1D5CA9] hover:z-30 cursor-pointer select-none transition-all duration-300">
+              <div
+                className={`group relative flex flex-col justify-between rounded-[26px] sm:rounded-[30px] border-2 border-[#0C1A2E] bg-white p-6 sm:p-7 cursor-pointer select-none transition-all duration-300 hover:rotate-0 hover:-translate-y-1 ${
+                  card3Elevated
+                    ? "rotate-0 shadow-[14px_14px_0px_#1D5CA9] sm:shadow-[18px_18px_0px_#1D5CA9]"
+                    : "rotate-[5deg] md:-rotate-1 shadow-[8px_8px_0px_#0C1A2E] sm:shadow-[10px_10px_0px_#0C1A2E]"
+                }`}
+              >
                 <Floating
                   distance={5}
                   duration={3}
