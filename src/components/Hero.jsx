@@ -22,7 +22,7 @@ export default function Hero() {
         className="absolute inset-0 z-0 h-full w-full overflow-hidden pointer-events-none select-none"
       >
         <Image
-          src="/hero.png"
+          src="/hero1.jpg"
           alt="Gujarat Farmland & Rolling Hills"
           fill
           priority

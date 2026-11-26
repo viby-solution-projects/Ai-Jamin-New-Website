@@ -1,0 +1,6 @@
+{
+  "terminal.integrated.hideOnStartup": "always",
+  "terminal.integrated.enablePersistentSessions": false,
+  "terminal.integrated.persistentSessionReviveProcess": "never",
+  "powershell.integratedConsole.showOnStartup": false
+}
