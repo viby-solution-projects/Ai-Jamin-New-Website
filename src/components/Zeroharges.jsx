@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const DEFAULT_FEE_CARDS = [
   {
-    num: "0%",
+    num: "₹0",
     title: "Platform Fee",
     rotateDir: "group-hover:rotate-6",
   },
@@ -198,21 +198,11 @@ export default function Zeroharges({ charges } = {}) {
                         "inset 6px 12px 24px rgba(15, 39, 71, 0.28), inset -6px -10px 18px rgba(255, 255, 255, 0.9), 0 8px 18px rgba(29, 92, 169, 0.12)",
                     }}
                   >
-                    {/* Subtle Watermark 0 */}
                     <span
-                      className="font-num text-7xl sm:text-8xl md:text-9xl font-black text-[#1d5ca9]/10 select-none absolute"
+                      className="font-num relative z-10 text-6xl sm:text-8xl md:text-9xl font-extrabold text-[#1d5ca9] tracking-tight leading-none"
                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     >
                       0
-                    </span>
-                    <span
-                      className="font-num relative z-10 text-5xl sm:text-7xl md:text-8xl font-extrabold text-[#1d5ca9] tracking-tight leading-none"
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      0
-                    </span>
-                    <span className="relative z-10 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-widest text-[#1d5ca9]/70 mt-1">
-                      Universal
                     </span>
                   </div>
 
@@ -226,7 +216,7 @@ export default function Zeroharges({ charges } = {}) {
             </div>
           </div>
 
-          {/* Column 2: The 4 Clean Fee Items */}
+          {/* Column 2: The 4 Clean Fee Items with Right-Side Gradient */}
           <div className="lg:col-span-7 flex flex-col gap-3.5 sm:gap-4.5 w-full">
             {feeItems.map((item, idx) => (
               <motion.div
@@ -239,10 +229,10 @@ export default function Zeroharges({ charges } = {}) {
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="glass-fee-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 flex items-center group cursor-default transition-all duration-300"
+                className="glass-fee-card relative overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 flex items-center justify-between group cursor-default transition-all duration-300"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.88) 100%)",
+                    "linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 252, 255, 0.94) 55%, rgba(235, 243, 254, 0.85) 85%, rgba(214, 232, 253, 0.75) 100%)",
                   backdropFilter: "blur(16px)",
                   WebkitBackdropFilter: "blur(16px)",
                   border: "1px solid rgba(226, 238, 255, 0.95)",
@@ -250,7 +240,10 @@ export default function Zeroharges({ charges } = {}) {
                     "0 18px 36px -12px rgba(29, 92, 169, 0.08), 0 6px 16px -6px rgba(15, 39, 71, 0.04), inset 0 1px 2px rgba(255, 255, 255, 0.95), inset 0 -1px 3px rgba(29, 92, 169, 0.05)",
                 }}
               >
-                <div className="flex items-center gap-4 sm:gap-6">
+                {/* Right side subtle gradient accent wash */}
+                <div className="absolute right-0 top-0 bottom-0 w-36 sm:w-52 bg-gradient-to-l from-[#1D5CA9]/15 via-[#3b82f6]/8 to-transparent pointer-events-none rounded-r-2xl sm:rounded-r-3xl transition-opacity duration-300 group-hover:from-[#1D5CA9]/25" />
+
+                <div className="relative z-10 flex items-center gap-4 sm:gap-6">
                   {/* Micro 3D Zero Emblem */}
                   <div
                     className={`relative w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full micro-orb flex-shrink-0 flex items-center justify-center group-hover:scale-105 ${item.rotateDir} transition-all duration-300`}

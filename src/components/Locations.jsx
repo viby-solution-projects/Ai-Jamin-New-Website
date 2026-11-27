@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { HiArrowRight, HiMapPin, HiArrowUpRight } from "react-icons/hi2";
+import { HiArrowRight } from "react-icons/hi2";
 import { useGetApp } from "../context/GetAppContext";
 import { Sparkle } from "./Decorative";
 import { FadeIn, Floating, StaggerContainer, StaggerItem } from "./Motion";
@@ -103,21 +103,9 @@ export default function Locations() {
                   {/* Gradient Depth Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Parcels Count Badge (Top Right) */}
-                  <div className="absolute top-4 right-4 z-10">
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0C1A2E]/80 backdrop-blur-md text-white text-[11px] font-bold border border-white/25">
-                      <HiArrowUpRight className="w-3.5 h-3.5 text-white/90" />
-                      {loc.parcels}
-                    </div>
-                  </div>
-
-                  {/* Bottom-left: Region & City Name */}
+                  {/* Bottom-left: City Name */}
                   <div className="absolute bottom-4 left-5 sm:left-6 z-10 text-white">
-                    <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-white/90">
-                      <HiMapPin className="w-3.5 h-3.5 text-sky-400" />
-                      <span>{loc.region}</span>
-                    </div>
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-0.5">
+                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                       {loc.city}
                     </h3>
                   </div>
