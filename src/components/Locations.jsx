@@ -12,7 +12,8 @@ const LOCATIONS = [
   {
     city: "Surat",
     region: "South Gujarat, India",
-    image: "/cbh.webp",
+    image: "/surat.webp",
+    link: "https://the-world.in/blog/exploring-the-enchanting-charms-of-surat/",
     parcels: "1,240+ Parcels",
     stats: [
       { label: "Avg. CAGR", value: "14.8%" },
@@ -146,7 +147,7 @@ export default function Locations() {
                     <button
                       type="button"
                       onClick={openGetApp}
-                      className="w-full flex items-center justify-between px-5 py-3.5 rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white font-extrabold text-sm sm:text-base hover:bg-[#154784] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group/btn cursor-pointer"
+                      className="w-full flex items-center justify-between px-5 py-3.5 rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white font-extrabold text-sm sm:text-base shadow-[3px_3px_0px_#0C1A2E] sm:shadow-[4px_4px_0px_#0C1A2E] hover:shadow-[5px_5px_0px_#0C1A2E] hover:bg-[#154784] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0px_#0C1A2E] transition-all duration-200 group/btn cursor-pointer"
                     >
                       <span>{loc.buttonText}</span>
                       <HiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
