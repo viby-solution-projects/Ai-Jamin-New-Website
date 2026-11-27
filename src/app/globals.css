@@ -400,6 +400,9 @@
   .-bottom-1\.5 {
     bottom: calc(var(--spacing) * -1.5);
   }
+  .-bottom-2 {
+    bottom: calc(var(--spacing) * -2);
+  }
   .-bottom-2\.5 {
     bottom: calc(var(--spacing) * -2.5);
   }
@@ -1106,6 +1109,10 @@
   .rounded-t-\[44px\] {
     border-top-left-radius: 44px;
     border-top-right-radius: 44px;
+  }
+  .rounded-b-\[18px\] {
+    border-bottom-right-radius: 18px;
+    border-bottom-left-radius: 18px;
   }
   .rounded-b-\[28px\] {
     border-bottom-right-radius: 28px;
@@ -2821,6 +2828,10 @@
     .sm\:rounded-t-\[36px\] {
       border-top-left-radius: 36px;
       border-top-right-radius: 36px;
+    }
+    .sm\:rounded-b-\[22px\] {
+      border-bottom-right-radius: 22px;
+      border-bottom-left-radius: 22px;
     }
     .sm\:rounded-b-\[40px\] {
       border-bottom-right-radius: 40px;

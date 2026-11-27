@@ -45,7 +45,7 @@ export default function Faqs() {
                 <motion.div
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className={`group relative flex flex-col justify-between rounded-[20px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white transition-shadow duration-300 select-none overflow-hidden ${
+                  className={`group relative flex flex-col justify-between rounded-[20px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white transition-shadow duration-300 select-none ${
                     isOpen
                       ? "shadow-[6px_6px_0px_#1D5CA9] sm:shadow-[8px_8px_0px_#1D5CA9] z-10"
                       : "shadow-[5px_5px_0px_#0C1A2E] sm:shadow-[6px_6px_0px_#0C1A2E] hover:shadow-[7px_7px_0px_#1D5CA9]"
@@ -55,7 +55,7 @@ export default function Faqs() {
                     distance={3}
                     duration={3.5}
                     delay={index * 0.2}
-                    className="absolute -bottom-2.5 -right-2.5 z-20 pointer-events-none"
+                    className="absolute -bottom-2 -right-2 sm:-bottom-2.5 sm:-right-2.5 z-20 pointer-events-none"
                   >
                     <Sparkle className="h-6 w-6 sm:h-7 sm:w-7 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
                   </Floating>
@@ -96,7 +96,7 @@ export default function Faqs() {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
+                        className="overflow-hidden rounded-b-[18px] sm:rounded-b-[22px]"
                       >
                         <div className="border-t-2 border-[#0C1A2E]/10 px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 text-sm sm:text-base leading-relaxed text-gray-700 font-normal">
                           {answer}
