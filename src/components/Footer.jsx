@@ -144,10 +144,10 @@ export default function Footer() {
         </div>
 
         {/* Wordmark branding SVG */}
-        <div className="w-full overflow-hidden select-none pointer-events-none mt-3 sm:mt-5 leading-none pb-0 -mb-2 sm:-mb-3">
+        <div className="w-full overflow-hidden select-none pointer-events-none mt-3 sm:mt-5 leading-none pb-0 -mb-[2px]">
           <svg
-            viewBox="0 0 1600 310"
-            className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-visible"
+            viewBox="0 0 1600 255"
+            className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-hidden"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
@@ -168,7 +168,7 @@ export default function Footer() {
             </defs>
             <text
               x="800"
-              y="255"
+              y="257"
               textAnchor="middle"
               fill="url(#footerWordmarkGrad)"
               style={{
