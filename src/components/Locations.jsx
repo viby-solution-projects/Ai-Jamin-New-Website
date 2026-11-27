@@ -114,7 +114,7 @@ export default function Locations() {
                 {/* Bottom Stats & CTA Button in Theme Style */}
                 <div className="flex flex-col justify-between p-5 sm:p-6 bg-white rounded-b-[20px] sm:rounded-b-[26px]">
                   {/* 3 Stat Boxes matching theme */}
-                  <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {/* <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                     {loc.stats.map((stat) => (
                       <div
                         key={stat.label}
@@ -128,7 +128,7 @@ export default function Locations() {
                         </span>
                       </div>
                     ))}
-                  </div>
+                  </div> */}
 
                   {/* Explore Button matching theme */}
                   <div className="mt-5">
