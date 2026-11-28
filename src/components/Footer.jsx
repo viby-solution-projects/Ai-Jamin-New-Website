@@ -172,39 +172,17 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Wordmark branding SVG - 100% Full Width & Increased Height */}
-      <div className="w-full overflow-hidden select-none pointer-events-none mt-4 sm:mt-6 leading-none pb-0 -mb-[2px]">
-        <svg
-          viewBox="0 0 1200 240"
-          className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-hidden"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="footerWordmarkGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1D5CA9" stopOpacity="1" />
-              <stop offset="35%" stopColor="#1D5CA9" stopOpacity="0.85" />
-              <stop offset="70%" stopColor="#1D5CA9" stopOpacity="0.58" />
-              <stop offset="100%" stopColor="#1D5CA9" stopOpacity="0.32" />
-            </linearGradient>
-          </defs>
-          <text
-            x="600"
-            y="242"
-            textAnchor="middle"
-            fill="url(#footerWordmarkGrad)"
-            style={{
-              fontFamily:
-                "'PP Neue Montreal', 'Neue Montreal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontWeight: 900,
-              fontSize: "300px",
-              letterSpacing: "-0.04em",
-            }}
-          >
-            AI Jamin
-          </text>
-        </svg>
+      {/* Big Branding Logo at the very bottom - Edge to Edge with Bottom Fade */}
+      <div className="relative w-full overflow-hidden select-none pointer-events-none mt-6 sm:mt-8 leading-none pb-0 -mb-[2px]">
+        <Image
+          src="/logo-nav-blue.png"
+          alt="AI Jamin Large Wordmark"
+          width={1600}
+          height={300}
+          className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-hidden object-contain"
+        />
+        {/* Bottom White Gradient Overlay */}
+        <div className="absolute inset-x-0 bottom-0 h-1/2 sm:h-3/5 bg-gradient-to-t from-[#FDFDFD] via-[#FDFDFD]/60 to-transparent pointer-events-none" />
       </div>
     </footer>
   );
