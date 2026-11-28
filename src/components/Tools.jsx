@@ -6,8 +6,8 @@ import {
   HiArrowRight,
   HiOutlineCalculator,
   HiOutlineDocumentText,
-  HiOutlineMap,
-  HiOutlineMapPin,
+  HiOutlineArrowDownTray,
+  HiOutlineIdentification,
 } from "react-icons/hi2";
 import { Sparkle } from "./Decorative";
 import { FadeIn, Floating, StaggerContainer, StaggerItem } from "./Motion";
@@ -30,20 +30,20 @@ const TOOLS_DATA = [
     href: "https://www.aijamin.in/jantri-rates",
   },
   {
-    icon: HiOutlineMap,
-    title: "TP Scheme Maps",
+    icon: HiOutlineArrowDownTray,
+    title: "Dastavej Download",
     description:
-      "Official Town Planning draft & final scheme layout maps across Surat & Gujarat.",
-    actionText: "Explore TP Directory",
-    href: "https://www.aijamin.in/tp-maps",
+      "Official Garvi Gujarat portal to view and download registered sale deed documents.",
+    actionText: "Download Dastavej",
+    href: "https://garvi.gujarat.gov.in/FrmViewUploadedScanDocumentsforCitizen_New.aspx",
   },
   {
-    icon: HiOutlineMapPin,
-    title: "DP Scheme Maps",
+    icon: HiOutlineIdentification,
+    title: "Property Card",
     description:
-      "Development Plan master zoning, road reservations & authority clearance maps.",
-    actionText: "Explore DP Directory",
-    href: "https://www.aijamin.in/dp-maps",
+      "Official e-Milkat Gujarat portal to check and download urban property card details.",
+    actionText: "View Property Card",
+    href: "https://e-milkat.gujarat.gov.in/GeneralReport.aspx",
   },
 ];
 
