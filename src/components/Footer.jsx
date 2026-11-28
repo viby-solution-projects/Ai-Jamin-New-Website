@@ -57,9 +57,9 @@ export default function Footer() {
                     transition={{ duration: 0.2 }}
                   >
                     <Image
-                      src="/AI_Jamin_Guj.png"
+                      src="/AIJamin_Guj.png"
                       alt="AI Jamin Logo"
-                      width={220}
+                      width={170}
                       height={58}
                       className="w-48 sm:w-56 md:w-60 h-auto object-contain"
                     />
