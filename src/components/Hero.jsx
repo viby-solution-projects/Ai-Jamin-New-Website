@@ -59,8 +59,7 @@ export default function Hero() {
           transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.18] sm:leading-[1.12]"
         >
-          Find the Right Land.{" "}
-          <br className="hidden sm:inline" />
+          Find the Right Land. <br className="hidden sm:inline" />
           <span className="text-[#1D5CA9]">Buy or Sell with AI Jamin.</span>
         </motion.h1>
 

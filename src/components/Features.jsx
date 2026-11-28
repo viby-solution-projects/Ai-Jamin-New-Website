@@ -63,7 +63,7 @@ export default function Features() {
       <div className="mx-auto max-w-7xl">
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            Features
+            Everything You Need for Your Land Journey
           </h2>
 
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
@@ -72,8 +72,9 @@ export default function Features() {
           </div>
 
           <p className="mt-4 text-base font-medium text-gray-600 sm:text-lg">
-            Built for transparent, secure, and hassle-free land investments
-            across Gujarat.
+            From discovering land opportunities to accessing useful government
+            resources, AI Jamin brings together services designed around the
+            needs of land buyers and sellers.
           </p>
         </FadeIn>
 

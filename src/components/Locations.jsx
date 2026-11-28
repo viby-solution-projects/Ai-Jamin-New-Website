@@ -20,7 +20,7 @@ const LOCATIONS = [
       { label: "Clear Title", value: "100% RoR" },
       { label: "Zone Type", value: "R1, R2, Ind." },
     ],
-    buttonText: "Explore Surat Properties",
+    buttonText: "Explore Land in Surat",
   },
   {
     city: "Navsari",
@@ -33,7 +33,7 @@ const LOCATIONS = [
       { label: "Title Check", value: "AnyRoR Done" },
       { label: "Zone Type", value: "NA, Agri, Res." },
     ],
-    buttonText: "Explore Navsari Properties",
+    buttonText: "Explore Land in Navsari",
   },
 ];
 
@@ -49,9 +49,9 @@ export default function Locations() {
         {/* Section Header */}
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            Your Next Property.{" "}
+            Your Next Land Opportunity{" "}
             <span className="font-serif italic font-normal text-[#1D5CA9]">
-              Closer Than You Think
+              Starts Here
             </span>
           </h2>
 
@@ -61,9 +61,10 @@ export default function Locations() {
           </div>
 
           <p className="mt-3.5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Discover land opportunities and explore property options in
-            Gujarat&apos;s growing cities. AI Jamin is now serving Surat and
-            Navsari.
+            AI Jamin currently focuses on two regions in Gujarat: Surat and
+            Navsari. Whether you are looking to buy agricultural land or sell an
+            NA plot, our platform is designed to bring local land opportunities
+            and interested buyers and sellers closer together.
           </p>
         </FadeIn>
 

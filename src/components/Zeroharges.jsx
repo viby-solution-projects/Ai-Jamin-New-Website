@@ -6,12 +6,12 @@ import { motion } from "framer-motion";
 const DEFAULT_FEE_CARDS = [
   {
     num: "₹0",
-    title: "Platform Fee",
+    title: "Joining Fee",
     rotateDir: "group-hover:rotate-6",
   },
   {
     num: "₹0",
-    title: "Joining Fee",
+    title: "Listing Fee",
     rotateDir: "group-hover:-rotate-6",
   },
   {
@@ -127,7 +127,7 @@ export default function Zeroharges({ charges } = {}) {
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-20"
         >
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-[#0C1A2E]">
-            Everything completely{" "}
+            Everything You Need.{" "}
             <span
               className="shimmer-text inline-block"
               style={{
@@ -139,12 +139,13 @@ export default function Zeroharges({ charges } = {}) {
                 color: "#1d5ca9",
               }}
             >
-              at ZERO
+              Without Platform Fees.
             </span>
           </h2>
           <p className="mt-3 sm:mt-4 text-base sm:text-lg lg:text-xl text-slate-500 font-medium max-w-2xl mx-auto">
-            Pure transparency. No hidden catches, just absolute zero across
-            every stage.
+            Buying or selling land should not come with unnecessary platform
+            charges. AI Jamin keeps its platform accessible without charging
+            users for joining, listing land or using its services.
           </p>
         </motion.div>
 
