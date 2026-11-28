@@ -48,17 +48,21 @@ export default function Cta() {
             <div className="lg:col-span-7 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
               <FadeIn direction="up">
                 <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
-                  AI Jamin,{" "}
+                  AI Jamin.{" "}
                   <span className="font-serif italic font-normal text-[#1D5CA9]">
-                    your partner
+                    Your Land Journey,
                   </span>
-                  <br className="hidden sm:inline" /> in Gujarat land deals.
+                  <br className="hidden sm:inline" /> Made Simpler.
                 </h2>
 
                 <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-md">
-                  Find and explore verified land parcels, official AnyRoR 7/12
-                  records, and direct deals from anywhere with our mobile
-                  platform.
+                  Discover land opportunities and connect with buyers or sellers
+                  through a platform built specifically for agricultural and
+                  non-agricultural land. The AI Jamin mobile application is
+                  being developed for people looking to buy or sell land in Surat
+                  and Navsari. With a straightforward experience and a focus on
+                  local land opportunities, we aim to make the process easier to
+                  navigate.
                 </p>
 
                 <div className="mt-8">
