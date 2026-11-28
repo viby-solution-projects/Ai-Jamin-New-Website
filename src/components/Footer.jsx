@@ -51,17 +51,17 @@ export default function Footer() {
             {/* Brand info */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <Link href="/" className="group inline-flex items-center gap-3">
+                <Link href="/" className="group inline-flex items-center">
                   <motion.div
-                    whileHover={{ scale: 1.04 }}
+                    whileHover={{ scale: 1.03 }}
                     transition={{ duration: 0.2 }}
                   >
                     <Image
-                      src="/logo-nav-blue.png"
+                      src="/AI_Jamin_Guj.png"
                       alt="AI Jamin Logo"
-                      width={140}
-                      height={32}
-                      className="h-8 sm:h-9 md:h-8 w-auto object-contain"
+                      width={220}
+                      height={58}
+                      className="w-48 sm:w-56 md:w-60 h-auto object-contain"
                     />
                   </motion.div>
                 </Link>
