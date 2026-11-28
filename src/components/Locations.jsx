@@ -49,7 +49,7 @@ export default function Locations() {
         {/* Section Header */}
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            Your Next Land Opportunity{" "}
+            Your Next Real Estate Opportunity{" "}
             <span className="font-serif italic font-normal text-[#1D5CA9]">
               Starts Here
             </span>
@@ -62,9 +62,10 @@ export default function Locations() {
 
           <p className="mt-3.5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
             AI Jamin currently focuses on two regions in Gujarat: Surat and
-            Navsari. Whether you are looking to buy agricultural land or sell an
-            NA plot, our platform is designed to bring local land opportunities
-            and interested buyers and sellers closer together.
+            Navsari. Whether you are looking to buy or sell agricultural land or
+            non-agricultural (NA) land, our platform is designed to bring local
+            land opportunities and interested buyers and sellers closer
+            together.
           </p>
         </FadeIn>
 

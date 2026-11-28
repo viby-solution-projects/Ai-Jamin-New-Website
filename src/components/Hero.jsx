@@ -42,16 +42,6 @@ export default function Hero() {
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-4xl flex-col items-center text-center px-4 sm:px-6 pt-2 sm:pt-4 lg:pt-6">
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
-          className="mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-[#0C1A2E]/15 bg-[#EBF3FC] px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D5CA9]"
-        >
-          AGRICULTURAL &amp; NON-AGRICULTURAL LAND
-        </motion.div>
-
         {/* Main Heading */}
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
@@ -62,20 +52,6 @@ export default function Hero() {
           Find the Right Land. <br className="hidden sm:inline" />
           <span className="text-[#1D5CA9]">Buy or Sell with AI Jamin.</span>
         </motion.h1>
-
-        {/* Supporting Text */}
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 text-sm sm:text-base lg:text-lg text-gray-600 font-normal leading-relaxed max-w-2xl mx-auto"
-        >
-          AI Jamin is a land-focused platform for people looking to buy or sell
-          agricultural and non-agricultural land in Surat and Navsari, Gujarat.
-          Discover land opportunities, connect with interested buyers or
-          sellers, and explore useful land-related resources. No brokerage. No
-          commission. No platform joining or subscription fees.
-        </motion.p>
 
         {/* Download Buttons - Original UI */}
         <motion.div

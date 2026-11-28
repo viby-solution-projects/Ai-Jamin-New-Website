@@ -87,11 +87,6 @@ export default function DealIn() {
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
           </div>
-
-          <p className="mt-3 text-base font-medium text-gray-600 sm:text-lg">
-            Strictly verified land categories across Gujarat. No unclear titles,
-            no fake listings.
-          </p>
         </FadeIn>
 
         <FadeIn

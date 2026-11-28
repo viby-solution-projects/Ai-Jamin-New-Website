@@ -63,19 +63,13 @@ export default function Features() {
       <div className="mx-auto max-w-7xl">
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            Everything You Need for Your Land Journey
+            Everything You Need for Your <br /> Real Estate Journey
           </h2>
 
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
           </div>
-
-          <p className="mt-4 text-base font-medium text-gray-600 sm:text-lg">
-            From discovering land opportunities to accessing useful government
-            resources, AI Jamin brings together services designed around the
-            needs of land buyers and sellers.
-          </p>
         </FadeIn>
 
         <StaggerContainer

@@ -102,10 +102,6 @@ function AboutContent() {
           direction="up"
           className="text-center max-w-3xl mx-auto relative"
         >
-          <span className="inline-block rounded-full border border-[#0C1A2E]/15 bg-[#EBF3FC] px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D5CA9]">
-            ABOUT AI JAMIN
-          </span>
-
           <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0C1A2E] leading-tight">
             Making Land Buying and Selling Simpler
           </h1>
@@ -115,19 +111,7 @@ function AboutContent() {
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
           </div>
 
-          <div className="mt-6 text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed font-normal space-y-3">
-            <p>
-              AI Jamin is a land-focused platform created to make buying and
-              selling agricultural and non-agricultural land more accessible in
-              Surat and Navsari, Gujarat.
-            </p>
-            <p>
-              We bring land buyers and sellers closer together through a
-              straightforward platform built around local land opportunities,
-              transparent communication and easy access to useful land-related
-              information.
-            </p>
-          </div>
+          <div className="mt-6 text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed font-normal space-y-3"></div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
             <motion.button
@@ -328,15 +312,8 @@ function AboutContent() {
           <div className="rounded-3xl border-2 border-[#0C1A2E] bg-[#1D5CA9] p-8 sm:p-12 text-white shadow-[4px_4px_0px_#0C1A2E] flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl text-center md:text-left">
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Your Next Land Opportunity Starts with AI Jamin
+                Your Next Real Estate Opportunity Starts with AI Jamin
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-white/90 leading-relaxed font-medium">
-                Whether you are looking to buy land or sell your property, AI
-                Jamin is being built to make the process simpler. Explore a
-                platform focused on agricultural and non-agricultural land in
-                Surat and Navsari, with no platform joining fee, listing fee,
-                brokerage, commission or subscription charges.
-              </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">

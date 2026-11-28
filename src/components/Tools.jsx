@@ -56,7 +56,7 @@ export default function Tools() {
       <div className="mx-auto max-w-7xl">
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            Useful Government Land Resources, All in One Place
+            Useful Government Resources, All in One Place
           </h2>
 
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
@@ -65,12 +65,9 @@ export default function Tools() {
           </div>
 
           <p className="mt-4 text-base font-medium text-gray-600 sm:text-lg">
-            Finding the right government land service can be confusing when
-            information is spread across different websites. AI Jamin brings
-            together useful official government links related to land records,
-            land information and property-related services in Gujarat. Our goal
-            is to help users find the right resources more easily and understand
-            where to go next.
+            AI Jamin brings together useful official government links related to
+            land records, land information and property-related services in
+            Gujarat.
           </p>
         </FadeIn>
 

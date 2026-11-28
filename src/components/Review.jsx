@@ -54,7 +54,7 @@ export default function Review({ reviews = defaultReviews } = {}) {
 
         <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl">
-            What Matters to Land Buyers and Sellers
+            What Our Users Say,
           </h2>
 
           <div className="mx-auto mt-2.5 flex flex-col items-center gap-1">
@@ -63,9 +63,8 @@ export default function Review({ reviews = defaultReviews } = {}) {
           </div>
 
           <p className="mt-4 text-base font-medium text-gray-600 sm:text-lg">
-            Buying or selling land is an important decision. AI Jamin is being
-            built around the needs of people who want a simpler way to explore
-            land opportunities and connect with interested buyers or sellers.
+            Real experiences from people who have used AI Jamin to buy or sell
+            land.
           </p>
         </FadeIn>
 

@@ -58,11 +58,7 @@ export default function Cta() {
                 <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-md">
                   Discover land opportunities and connect with buyers or sellers
                   through a platform built specifically for agricultural and
-                  non-agricultural land. The AI Jamin mobile application is
-                  being developed for people looking to buy or sell land in
-                  Surat and Navsari. With a straightforward experience and a
-                  focus on local land opportunities, we aim to make the process
-                  easier to navigate.
+                  non-agricultural land.
                 </p>
 
                 <div className="mt-8">

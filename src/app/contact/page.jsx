@@ -39,7 +39,7 @@ function ContactContent() {
               className="relative w-full lg:w-[56%] bg-[#1D5CA9] rounded-t-[26px] sm:rounded-t-[36px] lg:rounded-tr-[32px] px-6 sm:px-8 lg:px-9 pt-6 sm:pt-7 lg:pt-8 pb-4 sm:pb-5 text-white z-10 shadow-2xs"
             >
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase leading-none">
-                CONTACTS
+                CONTACT AS
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-white/90 font-normal leading-relaxed max-w-md">
                 Have any questions or special requests? Feel free to reach out
@@ -181,9 +181,6 @@ function ContactContent() {
                         >
                           support@aijamin.com
                         </a>
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-medium pt-0.5">
-                        Mon - Sat: 9:00 AM - 7:00 PM IST
                       </p>
                     </div>
                   </div>

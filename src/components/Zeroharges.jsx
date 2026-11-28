@@ -16,7 +16,7 @@ const DEFAULT_FEE_CARDS = [
   },
   {
     num: "0%",
-    title: "Commission",
+    title: "Commission / Brokerage",
     rotateDir: "group-hover:rotate-6",
   },
   {

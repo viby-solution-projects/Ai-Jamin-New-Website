@@ -26,11 +26,6 @@ export default function Faqs() {
             <div className="h-1 w-24 rounded-full bg-[#1D5CA9]" />
             <div className="h-0.5 w-14 rounded-full bg-[#1D5CA9]/40" />
           </div>
-
-          <p className="mt-4 text-base font-medium text-gray-600 sm:text-lg">
-            Quick answers to common questions about buying, selling, and
-            verifying land across Gujarat.
-          </p>
         </FadeIn>
 
         <StaggerContainer

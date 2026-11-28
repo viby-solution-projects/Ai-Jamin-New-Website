@@ -122,7 +122,7 @@ export const charges = [
   },
   {
     value: "0%",
-    label: "Commission",
+    label: "Commission / Brokerage",
     tag: "Keep 100%",
     description: "Retain 100% of your property transaction value.",
   },
