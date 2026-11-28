@@ -13,7 +13,7 @@ import {
   HiOutlineEnvelope,
   HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
-import { FaWhatsapp, FaPhone, FaInstagram, FaFacebookF } from "react-icons/fa6";
+import { FaWhatsapp, FaPhone, FaInstagram, FaEnvelope } from "react-icons/fa6";
 import {
   FadeIn,
   Floating,
@@ -168,18 +168,18 @@ function ContactContent() {
                     <div className="mt-1.5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
                       <p>
                         <a
-                          href="tel:+919825012345"
+                          href="tel:+919512722011"
                           className="font-semibold text-[#0C1A2E] hover:text-[#1D5CA9] transition-colors"
                         >
-                          +91 98250 12345
+                          +91 95127 22011
                         </a>
                       </p>
                       <p>
                         <a
-                          href="mailto:support@aijamin.com"
+                          href="mailto:info@aijamin.in"
                           className="font-semibold text-[#0C1A2E] hover:text-[#1D5CA9] transition-colors truncate block"
                         >
-                          support@aijamin.com
+                          info@aijamin.in
                         </a>
                       </p>
                     </div>
@@ -188,7 +188,7 @@ function ContactContent() {
                   {/* Neo-brutalist Action Buttons */}
                   <div className="mt-4 flex items-center gap-2.5 flex-wrap">
                     <motion.a
-                      href="tel:+919825012345"
+                      href="tel:+919512722011"
                       whileHover={{ scale: 1.03, y: -1 }}
                       whileTap={{ scale: 0.96 }}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white text-xs font-bold shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] transition-all w-fit cursor-pointer"
@@ -198,7 +198,7 @@ function ContactContent() {
                     </motion.a>
 
                     <motion.a
-                      href="mailto:support@aijamin.com"
+                      href="mailto:info@aijamin.in"
                       whileHover={{ scale: 1.03, y: -1 }}
                       whileTap={{ scale: 0.96 }}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] text-xs font-bold shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-all w-fit cursor-pointer"
@@ -247,7 +247,7 @@ function ContactContent() {
                   {/* Neo-brutalist Social Action Buttons */}
                   <div className="mt-4 flex items-center gap-2.5 flex-wrap">
                     <motion.a
-                      href="https://wa.me/919825012345?text=Hello%20AI%20Jamin!%20I%20want%20to%20connect%20with%20your%20desk."
+                      href="https://wa.me/919512722011?text=Hello%20AI%20Jamin!%20I%20want%20to%20connect%20with%20your%20desk."
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="WhatsApp"
@@ -259,13 +259,23 @@ function ContactContent() {
                     </motion.a>
 
                     <motion.a
-                      href="tel:+919825012345"
+                      href="tel:+919512722011"
                       aria-label="Phone Call"
                       whileHover={{ scale: 1.08, y: -2 }}
                       whileTap={{ scale: 0.94 }}
                       className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-colors cursor-pointer"
                     >
                       <FaPhone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    </motion.a>
+
+                    <motion.a
+                      href="mailto:info@aijamin.in"
+                      aria-label="Email"
+                      whileHover={{ scale: 1.08, y: -2 }}
+                      whileTap={{ scale: 0.94 }}
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-colors cursor-pointer"
+                    >
+                      <FaEnvelope className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </motion.a>
 
                     <motion.a
@@ -278,18 +288,6 @@ function ContactContent() {
                       className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-colors cursor-pointer"
                     >
                       <FaInstagram className="h-4 w-4 sm:h-5 sm:w-5" />
-                    </motion.a>
-
-                    <motion.a
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Facebook"
-                      whileHover={{ scale: 1.08, y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-colors cursor-pointer"
-                    >
-                      <FaFacebookF className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </motion.a>
                   </div>
                 </motion.div>

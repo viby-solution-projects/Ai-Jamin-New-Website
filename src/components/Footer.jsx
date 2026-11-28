@@ -4,12 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  FaWhatsapp,
-  FaInstagram,
-  FaFacebookF,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { FaWhatsapp, FaInstagram, FaPhone, FaEnvelope } from "react-icons/fa6";
 import { FadeIn } from "./Motion";
 
 const ESSENTIAL_LINKS = [
@@ -22,11 +17,27 @@ const ESSENTIAL_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-  { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
-  { label: "Twitter (X)", href: "https://twitter.com", icon: FaXTwitter },
-  { label: "WhatsApp", href: "https://whatsapp.com", icon: FaWhatsapp },
+const CONTACT_LINKS = [
+  {
+    label: "+91 95127 22011",
+    href: "tel:+919512722011",
+    icon: FaPhone,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/919512722011",
+    icon: FaWhatsapp,
+  },
+  {
+    label: "info@aijamin.in",
+    href: "mailto:info@aijamin.in",
+    icon: FaEnvelope,
+  },
+  {
+    label: "Instagram",
+    href: "https://instagram.com",
+    icon: FaInstagram,
+  },
 ];
 
 export default function Footer() {
@@ -87,19 +98,23 @@ export default function Footer() {
 
               <div>
                 <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                  Social Media
+                  Contact &amp; Social
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
-                  {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  {CONTACT_LINKS.map(({ label, href, icon: Icon }) => (
                     <li key={label}>
                       <a
                         href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={href.startsWith("http") ? "_blank" : undefined}
+                        rel={
+                          href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
                         className="inline-flex items-center gap-2 text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1"
                       >
-                        <Icon className="h-4 w-4 text-[#1D5CA9]" />
-                        <span>{label}</span>
+                        <Icon className="h-4 w-4 text-[#1D5CA9] shrink-0" />
+                        <span className="truncate">{label}</span>
                       </a>
                     </li>
                   ))}
@@ -108,15 +123,28 @@ export default function Footer() {
 
               <div>
                 <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                  Coverage
+                  Legal
                 </h3>
-                <ul className="mt-4 space-y-3 text-sm text-gray-600">
-                  <li className="font-medium text-gray-900">Surat District</li>
-                  <li>Navsari District</li>
-                  <li>Bharuch Corridor</li>
-                  <li>Kamrej &amp; Olpad Hubs</li>
-                  <li className="pt-1 text-xs text-[#1D5CA9] font-semibold">
-                    0% Brokerage Assured
+                <ul className="mt-4 space-y-3 text-sm">
+                  <li>
+                    <a
+                      href="https://www.aijamin.in/legal-disclaimer"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
+                    >
+                      Legal Disclaimer
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.aijamin.in/listing-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
+                    >
+                      Listing Policy
+                    </a>
                   </li>
                 </ul>
               </div>
