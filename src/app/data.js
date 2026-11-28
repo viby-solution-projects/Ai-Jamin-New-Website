@@ -68,20 +68,36 @@ export const districts = [
 
 export const faqs = [
   [
-    "Who can buy agricultural land in Gujarat?",
-    "As a rule, agricultural land can be bought by a person who is already a farmer in the state. Our team explains what applies to your case before you commit.",
+    "What is AI Jamin?",
+    "AI Jamin is a land-focused platform being developed for agricultural and non-agricultural land buying and selling in Surat and Navsari, Gujarat.",
   ],
   [
-    "What does 'verified' mean on a listing?",
-    "The owner's documents have been checked and our team has visited the plot. You can see which documents were checked on each listing.",
+    "Which locations does AI Jamin serve?",
+    "AI Jamin currently focuses on Surat and Navsari. We are concentrating on these regions before expanding to other locations.",
   ],
   [
-    "Does it cost anything to list my land?",
-    "Talk to our team for current terms. We confirm the details before your listing goes live.",
+    "What types of land are available on AI Jamin?",
+    "AI Jamin focuses exclusively on agricultural land and non-agricultural (NA) land.",
   ],
   [
-    "Do you help with the registration?",
-    "We connect you with local legal and registration support. The final sale is completed through the sub-registrar office.",
+    "Does AI Jamin deal in houses or commercial properties?",
+    "No. AI Jamin is a land-focused platform and does not deal in residential homes, villas, apartments or commercial properties.",
+  ],
+  [
+    "Does AI Jamin charge brokerage or commission?",
+    "No. AI Jamin does not charge users a joining fee, listing fee, brokerage, commission or subscription fee for using the platform.",
+  ],
+  [
+    "Can I buy or sell land through the AI Jamin website?",
+    "The current website provides information about AI Jamin and its services. The land buying and selling platform is being developed as a mobile application.",
+  ],
+  [
+    "Does AI Jamin provide government land record services?",
+    "AI Jamin provides access to useful official government links related to land and property information. These links help users locate relevant government services more easily.",
+  ],
+  [
+    "Are AI Jamin's government resources free?",
+    "Accessing the links through AI Jamin is free. However, individual government services may have their own charges, requirements or procedures.",
   ],
 ];
 
