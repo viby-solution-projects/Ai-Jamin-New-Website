@@ -929,6 +929,10 @@
     --tw-translate-y: calc(var(--spacing) * -2.5);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .-translate-y-16 {
+    --tw-translate-y: calc(var(--spacing) * -16);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .translate-y-0 {
     --tw-translate-y: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1872,6 +1876,9 @@
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
+  .pt-0 {
+    padding-top: 0px;
+  }
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -1893,14 +1900,14 @@
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
+  }
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
   }
   .pt-16 {
     padding-top: calc(var(--spacing) * 16);
-  }
-  .pt-20 {
-    padding-top: calc(var(--spacing) * 20);
   }
   .pt-24 {
     padding-top: calc(var(--spacing) * 24);
@@ -1994,6 +2001,9 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
+  .text-\[1\.65rem\] {
+    font-size: 1.65rem;
+  }
   .text-\[8px\] {
     font-size: 8px;
   }
@@ -2006,13 +2016,13 @@
   .text-\[11px\] {
     font-size: 11px;
   }
+  .leading-\[1\.2\] {
+    --tw-leading: 1.2;
+    line-height: 1.2;
+  }
   .leading-\[1\.15\] {
     --tw-leading: 1.15;
     line-height: 1.15;
-  }
-  .leading-\[1\.18\] {
-    --tw-leading: 1.18;
-    line-height: 1.18;
   }
   .leading-none {
     --tw-leading: 1;
@@ -2800,6 +2810,9 @@
     .sm\:-mt-14 {
       margin-top: calc(var(--spacing) * -14);
     }
+    .sm\:mt-0 {
+      margin-top: 0px;
+    }
     .sm\:mt-2 {
       margin-top: calc(var(--spacing) * 2);
     }
@@ -3161,9 +3174,6 @@
     }
     .sm\:pt-18 {
       padding-top: calc(var(--spacing) * 18);
-    }
-    .sm\:pt-24 {
-      padding-top: calc(var(--spacing) * 24);
     }
     .sm\:pt-32 {
       padding-top: calc(var(--spacing) * 32);
@@ -3530,9 +3540,6 @@
     .lg\:pt-0 {
       padding-top: 0px;
     }
-    .lg\:pt-6 {
-      padding-top: calc(var(--spacing) * 6);
-    }
     .lg\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
     }
@@ -3544,9 +3551,6 @@
     }
     .lg\:pt-16 {
       padding-top: calc(var(--spacing) * 16);
-    }
-    .lg\:pt-28 {
-      padding-top: calc(var(--spacing) * 28);
     }
     .lg\:pb-0 {
       padding-bottom: 0px;
