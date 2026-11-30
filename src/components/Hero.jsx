@@ -21,20 +21,41 @@ export default function Hero() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="absolute inset-0 z-0 h-full w-full overflow-hidden pointer-events-none select-none"
       >
-        <Image
-          src="/2.png"
-          alt="Gujarat Farmland & Sunrise"
-          fill
-          priority
-          sizes="100vw"
-          className="w-full h-full object-cover object-bottom"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
-            maskImage:
-              "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
-          }}
-        />
+        {/* Mobile View Background Image (moblie-size.png) */}
+        <div className="block sm:hidden absolute inset-0 w-full h-full">
+          <Image
+            src="/moblie-size.png"
+            alt="Gujarat Farmland & Sunrise Mobile"
+            fill
+            priority
+            sizes="100vw"
+            className="w-full h-full object-cover object-bottom"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
+            }}
+          />
+        </div>
+
+        {/* Desktop View Background Image (2.png) */}
+        <div className="hidden sm:block absolute inset-0 w-full h-full">
+          <Image
+            src="/2.png"
+            alt="Gujarat Farmland & Sunrise"
+            fill
+            priority
+            sizes="100vw"
+            className="w-full h-full object-cover object-bottom"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 15%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 55%, black 75%)",
+            }}
+          />
+        </div>
 
         {/* Ambient Top Gradient Fade */}
         <div className="absolute inset-x-0 top-0 h-[65%] sm:h-[70%] bg-gradient-to-b from-[#FDFDFD] from-20% via-[#FDFDFD]/85 via-50% to-transparent pointer-events-none" />
