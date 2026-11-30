@@ -127,24 +127,36 @@ export default function Footer() {
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
                   <li>
-                    <a
-                      href="https://www.aijamin.in/legal-disclaimer"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/legal-disclaimer"
                       className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
                     >
                       Legal Disclaimer
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
-                      href="https://www.aijamin.in/listing-policy"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/listing-policy"
                       className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
                     >
                       Listing Policy
-                    </a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/terms"
+                      className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy-policy"
+                      className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
+                    >
+                      Privacy Policy
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -155,18 +167,18 @@ export default function Footer() {
         {/* Legal & copyright */}
         <div className="mt-12 sm:mt-16 pt-4 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-medium">
           <div className="flex items-center gap-6">
-            <a
-              href="#terms"
+            <Link
+              href="/terms"
               className="text-gray-600 hover:text-gray-900 transition-colors"
             >
               Terms
-            </a>
-            <a
-              href="#privacy"
+            </Link>
+            <Link
+              href="/privacy-policy"
               className="text-gray-600 hover:text-gray-900 transition-colors"
             >
               Privacy
-            </a>
+            </Link>
           </div>
           <div>© {currentYear} AI Jamin. All rights reserved.</div>
         </div>
