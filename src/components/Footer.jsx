@@ -175,11 +175,12 @@ export default function Footer() {
       {/* Big Branding Logo at the very bottom - Edge to Edge with Bottom Fade */}
       <div className="relative w-full overflow-hidden select-none pointer-events-none mt-6 sm:mt-8 leading-none pb-0 -mb-[2px]">
         <Image
-          src="/logo-nav-blue.png"
+          src="/logo.svg"
           alt="AI Jamin Large Wordmark"
-          width={1600}
-          height={300}
-          className="w-full h-auto block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-hidden object-contain"
+          width={1145}
+          height={220}
+          priority
+          className="w-full h-auto max-h-[80px] sm:max-h-[150px] md:max-h-[220px] lg:max-h-[290px] xl:max-h-[340px] block select-none pointer-events-none pb-0 mb-0 align-bottom overflow-hidden object-contain mx-auto"
         />
         {/* Bottom White Gradient Overlay */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 sm:h-3/5 bg-gradient-to-t from-[#FDFDFD] via-[#FDFDFD]/60 to-transparent pointer-events-none" />
