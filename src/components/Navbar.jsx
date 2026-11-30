@@ -88,6 +88,17 @@ export default function Navbar() {
     }
   };
 
+  const handleLogoClick = (e) => {
+    setActiveSection("");
+    if (isHome) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.location.hash) {
+        window.history.pushState(null, "", "/");
+      }
+    }
+  };
+
   return (
     <>
       <motion.header
@@ -98,7 +109,11 @@ export default function Navbar() {
       >
         <div className="relative mx-auto flex h-16 sm:h-17 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center shrink-0">
-            <Link href="/" className="group flex items-center shrink-0">
+            <Link
+              href="/"
+              onClick={handleLogoClick}
+              className="group flex items-center shrink-0"
+            >
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
@@ -211,7 +226,10 @@ export default function Navbar() {
             <div className="flex h-16 sm:h-17 shrink-0 items-center justify-between border-b-2 border-[#0C1A2E]/10 px-5 sm:px-8 bg-white/80 backdrop-blur-md">
               <Link
                 href="/"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleLogoClick(e);
+                }}
                 className="flex items-center"
               >
                 <Image

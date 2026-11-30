@@ -16,6 +16,9 @@ import { GetAppProvider } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
 
 export default function Home() {
+  React.useEffect(() => {
+    document.title = "AI Jamin - Gujarat's #1 Land Marketplace";
+  }, []);
   return (
     <GetAppProvider>
       <Navbar />

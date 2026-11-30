@@ -11,6 +11,12 @@ export default function LegalPageLayout({
   lastUpdated = "August 20, 2026",
   children,
 }) {
+  React.useEffect(() => {
+    if (title) {
+      document.title = `${title} | AI Jamin`;
+    }
+  }, [title]);
+
   return (
     <GetAppProvider>
       <Navbar />

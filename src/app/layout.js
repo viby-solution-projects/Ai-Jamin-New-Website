@@ -1,11 +1,14 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "AIJamin - Gujarat's #1 Land & Farmland App",
+  title: {
+    default: "AI Jamin - Gujarat's #1 Land Marketplace",
+    template: "%s | AI Jamin",
+  },
   description:
-    "Experience fast & easy AnyRoR 7/12 land discovery, verified parcels & GPS walk on the AIJamin app",
+    "Buy and sell verified agricultural & non-agricultural (NA) land with zero brokerage across Surat, Navsari & Gujarat on AI Jamin.",
   icons: {
-    icon: "/Favicon.png",
+    icon: [{ url: "/Favicon.png", type: "image/png" }],
     shortcut: "/Favicon.png",
     apple: "/Favicon.png",
   },
@@ -15,6 +18,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased scroll-smooth">
       <head>
+        <link rel="icon" type="image/png" href="/Favicon.png" />
+        <link rel="shortcut icon" href="/Favicon.png" />
+        <link rel="apple-touch-icon" href="/Favicon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

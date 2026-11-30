@@ -22,6 +22,9 @@ import {
 } from "@/components/Motion";
 
 function ContactContent() {
+  React.useEffect(() => {
+    document.title = "Contact Us | AI Jamin";
+  }, []);
   return (
     <main className="min-h-screen bg-[#FDFDFD] pt-16 sm:pt-18 select-none flex flex-col justify-between overflow-x-hidden">
       {/* ========================================================= */}

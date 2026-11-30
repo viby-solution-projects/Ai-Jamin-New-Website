@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaInstagram, FaPhone, FaEnvelope } from "react-icons/fa6";
 import { FadeIn } from "./Motion";
@@ -42,6 +43,17 @@ const CONTACT_LINKS = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname();
+
+  const handleLogoClick = (e) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.location.hash) {
+        window.history.pushState(null, "", "/");
+      }
+    }
+  };
 
   return (
     <footer className="bg-[#FDFDFD] text-gray-900 overflow-hidden w-full pb-0 mb-0">
@@ -51,7 +63,11 @@ export default function Footer() {
             {/* Brand info */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <Link href="/" className="group inline-flex items-center">
+                <Link
+                  href="/"
+                  onClick={handleLogoClick}
+                  className="group inline-flex items-center"
+                >
                   <motion.div
                     whileHover={{ scale: 1.03 }}
                     transition={{ duration: 0.2 }}

@@ -94,6 +94,10 @@ const COMMITMENTS_DATA = [
 function AboutContent() {
   const { openGetApp } = useGetApp();
 
+  React.useEffect(() => {
+    document.title = "About Us | AI Jamin";
+  }, []);
+
   return (
     <main className="min-h-screen bg-[#FDFDFD] pt-24 sm:pt-32 pb-20 select-none">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
