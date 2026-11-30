@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative bg-[#FDFDFD] min-h-[100svh] sm:min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-8 sm:pt-14 lg:pt-16 pb-6 sm:pb-10"
+      className="relative bg-[#FDFDFD] min-h-[100svh] sm:min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-[165px] sm:pt-[180px] pb-6 sm:pb-10"
     >
       {/* Background Landscape Layer */}
       <motion.div
@@ -61,14 +61,14 @@ export default function Hero() {
         <div className="absolute inset-x-0 top-0 h-[65%] sm:h-[70%] bg-gradient-to-b from-[#FDFDFD] from-20% via-[#FDFDFD]/85 via-50% to-transparent pointer-events-none" />
       </motion.div>
 
-      {/* Hero Foreground Content */}
-      <div className="relative z-10 mx-auto my-auto -translate-y-16 sm:-translate-y-4 flex w-full max-w-4xl flex-col items-center text-center px-4 sm:px-6 pt-0">
+      {/* Hero Foreground Content - Positioned cleanly at the top */}
+      <div className="relative z-10 mx-auto mt-0 flex w-full max-w-4xl flex-col items-center text-center px-4 sm:px-6 pt-0">
         {/* Main Heading */}
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[1.65rem] xs:text-[1.85rem] sm:text-4xl md:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.2] sm:leading-[1.12]"
+          className="text-[2.05rem] xs:text-[2.25rem] sm:text-4xl md:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-[#0C1A2E] leading-[1.18] sm:leading-[1.14]"
         >
           <span className="block">Find the Right Land.</span>
           <span className="block text-[#1D5CA9] mt-1 sm:mt-0">
