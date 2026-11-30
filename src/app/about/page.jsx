@@ -28,7 +28,7 @@ const STATS_DATA = [
     numeric: 0,
     suffix: "%",
     label: "Brokerage",
-    sub: "No brokerage or commission charged by AI Jamin.",
+    sub: "No brokerage or commission charged.",
   },
   {
     value: "₹0",
@@ -103,7 +103,7 @@ function AboutContent() {
           className="text-center max-w-3xl mx-auto relative"
         >
           <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0C1A2E] leading-tight">
-            Making Land Buying and Selling Simpler
+            About Us
           </h1>
 
           <div className="mx-auto mt-4 flex flex-col items-center gap-1">
@@ -140,7 +140,7 @@ function AboutContent() {
             className="text-center max-w-2xl mx-auto mb-8 sm:mb-10"
           >
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
-              A Better Approach to Land Transactions
+              A Better Approach to Real Estate Transactions
             </h2>
             <p className="mt-2 text-sm sm:text-base text-gray-600 leading-relaxed">
               AI Jamin is built around a simple idea: finding land opportunities
@@ -152,22 +152,24 @@ function AboutContent() {
           <StaggerContainer
             staggerDelay={0.08}
             delayChildren={0.15}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch"
           >
             {STATS_DATA.map((s, idx) => (
-              <StaggerItem key={idx}>
+              <StaggerItem key={idx} className="h-full">
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="group relative rounded-2xl border-2 border-[#0C1A2E] bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#0C1A2E] hover:shadow-[5px_5px_0px_#1D5CA9] transition-shadow duration-200"
+                  className="group relative h-full flex flex-col justify-between rounded-2xl border-2 border-[#0C1A2E] bg-white p-5 sm:p-6 shadow-[3px_3px_0px_#0C1A2E] hover:shadow-[5px_5px_0px_#1D5CA9] transition-all duration-200"
                 >
-                  <div className="font-mono text-3xl sm:text-4xl font-extrabold text-[#1D5CA9]">
-                    <AnimatedCounter value={s.value} />
+                  <div>
+                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-[#1D5CA9]">
+                      <AnimatedCounter value={s.value} />
+                    </div>
+                    <div className="mt-2 text-sm sm:text-base font-extrabold text-[#0C1A2E]">
+                      {s.label}
+                    </div>
                   </div>
-                  <div className="mt-2 text-sm sm:text-base font-extrabold text-[#0C1A2E]">
-                    {s.label}
-                  </div>
-                  <div className="mt-1 text-xs text-gray-500 leading-relaxed">
+                  <div className="mt-2 text-xs text-gray-500 leading-relaxed">
                     {s.sub}
                   </div>
                 </motion.div>
