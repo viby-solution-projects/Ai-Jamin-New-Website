@@ -21,7 +21,7 @@ const DEFAULT_FEE_CARDS = [
   },
   {
     num: "₹0",
-    title: "Subscription",
+    title: "Subscription Charges",
     rotateDir: "group-hover:-rotate-6",
   },
 ];
