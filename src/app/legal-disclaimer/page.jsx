@@ -3,7 +3,6 @@
 import React from "react";
 import LegalPageLayout from "@/components/LegalPageLayout";
 import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
-import { FaWhatsapp } from "react-icons/fa6";
 
 export default function LegalDisclaimerPage() {
   return (
@@ -190,17 +189,15 @@ export default function LegalDisclaimerPage() {
           </a>
 
           <a
-            href="https://wa.me/919512722011?text=Hello%20AI%20Jamin%2C%20I%20want%20to%20report%20a%20suspicious%20listing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 bg-white hover:border-emerald-500 transition-colors group"
+            href="tel:+919512722011"
+            className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 bg-white hover:border-[#1D5CA9] transition-colors group"
           >
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <FaWhatsapp className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-[#1D5CA9] group-hover:bg-[#1D5CA9] group-hover:text-white transition-colors">
+              <HiOutlinePhone className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 font-medium">WhatsApp Us</p>
-              <p className="text-sm font-bold text-gray-900">95127 22011</p>
+              <p className="text-xs text-gray-500 font-medium">Call Us</p>
+              <p className="text-sm font-bold text-gray-900">+91 95127 22011</p>
             </div>
           </a>
         </div>
