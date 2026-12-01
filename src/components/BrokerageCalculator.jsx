@@ -57,10 +57,10 @@ function SavingsDoughnutChart({
   const formattedSavings = formatINR(brokerageAmount);
   const amountSizeClass =
     formattedSavings.length >= 11
-      ? "text-xl sm:text-2xl"
+      ? "text-base sm:text-2xl"
       : formattedSavings.length >= 9
-        ? "text-2xl sm:text-[1.9rem]"
-        : "text-3xl sm:text-[2.35rem]";
+        ? "text-lg sm:text-[1.9rem]"
+        : "text-2xl sm:text-[2.35rem]";
 
   return (
     <div className="relative flex items-center justify-center mx-auto w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[370px] lg:h-[370px]">
@@ -123,10 +123,10 @@ function SavingsDoughnutChart({
 
       {/* Highlighted Center Readout */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C1A2E] bg-emerald-600 px-3 py-0.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-[2px_2px_0px_#0C1A2E]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C1A2E] bg-emerald-600 px-2.5 sm:px-3 py-0.5 text-[9px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-[2px_2px_0px_#0C1A2E]">
           You Save
         </span>
-        <div className="mt-2 rounded-2xl border-2 border-[#0C1A2E] bg-white px-3.5 py-1.5 shadow-[3px_3px_0px_#1D5CA9]">
+        <div className="mt-1.5 sm:mt-2 rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[2.5px_2.5px_0px_#1D5CA9] sm:shadow-[3px_3px_0px_#1D5CA9]">
           <span
             className={`block font-black tracking-tight text-[#1D5CA9] tabular-nums leading-tight whitespace-nowrap ${amountSizeClass}`}
           >
