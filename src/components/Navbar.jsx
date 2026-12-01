@@ -180,9 +180,12 @@ export default function Navbar() {
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="rounded-full bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] px-5 sm:px-6 py-2 text-sm font-bold text-white transition-shadow cursor-pointer"
+              className="relative rounded-full bg-[#1D5CA9] hover:bg-[#154784] border-2 border-[#0C1A2E] shadow-[2.5px_2.5px_0px_#0C1A2E] hover:shadow-[3.5px_3.5px_0px_#0C1A2E] px-5 sm:px-6 py-2 text-sm font-bold text-white transition-shadow cursor-pointer"
             >
-              Get App
+              <span>Get App</span>
+              <span className="pointer-events-none absolute -top-2 -right-1.5 rounded-full border border-[#0C1A2E] bg-[#deecff] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#0C1A2E] shadow-[1.5px_1.5px_0px_#0C1A2E] leading-none whitespace-nowrap">
+                Coming Soon
+              </span>
             </motion.button>
 
             <motion.button
@@ -326,6 +329,9 @@ export default function Navbar() {
                 className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#0C1A2E] bg-[#1D5CA9] py-3.5 text-base font-extrabold text-white shadow-[4px_4px_0px_#0C1A2E] transition-colors hover:bg-[#154682] cursor-pointer"
               >
                 <span>Get AI Jamin App</span>
+                <span className="rounded-full border border-[#0C1A2E] bg-[#deecff] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#0C1A2E] leading-none">
+                  Coming Soon
+                </span>
                 <HiArrowRight className="h-4 w-4" />
               </motion.button>
             </div>

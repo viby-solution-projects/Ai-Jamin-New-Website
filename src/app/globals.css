@@ -310,6 +310,9 @@
   .inset-x-0 {
     inset-inline: 0px;
   }
+  .-top-2 {
+    top: calc(var(--spacing) * -2);
+  }
   .-top-3 {
     top: calc(var(--spacing) * -3);
   }
@@ -1348,6 +1351,9 @@
   }
   .bg-\[\#FDFDFD\]\/95 {
     background-color: color-mix(in oklab, #FDFDFD 95%, transparent);
+  }
+  .bg-\[\#deecff\] {
+    background-color: #deecff;
   }
   .bg-amber-50\/80 {
     background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 80%, transparent);
