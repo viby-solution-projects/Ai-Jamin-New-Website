@@ -73,10 +73,10 @@ export default function Footer() {
                     transition={{ duration: 0.2 }}
                   >
                     <Image
-                      src="/AIJamin_Guj.png"
+                      src="/logo_guj.svg"
                       alt="AI Jamin Logo"
-                      width={170}
-                      height={58}
+                      width={240}
+                      height={64}
                       className="w-48 sm:w-56 md:w-60 h-auto object-contain"
                     />
                   </motion.div>
