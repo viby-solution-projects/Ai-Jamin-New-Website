@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Metrics from "@/components/Metrics";
 import { GetAppProvider, useGetApp } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
 import { DotMatrix } from "@/components/Decorative";
@@ -80,13 +81,13 @@ const COMMITMENTS_DATA = [
   {
     badge: "FOR FARMERS & LANDOWNERS",
     title: "Looking to Sell Your Land?",
-    desc: "Selling land can be a significant decision, whether it is agricultural land you have owned for years or an NA plot you are looking to sell. AI Jamin is being developed to give landowners in Surat and Navsari a dedicated platform to present their land to people interested in buying. Our goal is to make it easier for sellers to reach potential buyers and explore land-selling opportunities without paying platform brokerage or commission.",
+    desc: "Selling land can be a significant decision, whether it is agricultural land you have owned for years or an NA Land ( plot ) you are looking to sell. AI Jamin is being developed to give landowners in Surat and Navsari a dedicated platform to present their land to people interested in buying. Our goal is to make it easier for sellers to reach potential buyers and explore land-selling opportunities without paying platform brokerage or commission.",
     btnText: "Sell Your Land",
   },
   {
     badge: "FOR LAND BUYERS",
     title: "Looking to Buy Land?",
-    desc: "Finding land that meets your requirements starts with knowing where to look. AI Jamin is being developed to help buyers explore agricultural and non-agricultural land opportunities in Surat and Navsari. Whether you are looking for agricultural land or an NA plot, our platform aims to make discovering relevant opportunities and connecting with interested sellers easier.",
+    desc: "Finding land that meets your requirements starts with knowing where to look. AI Jamin is being developed to help buyers explore agricultural and non-agricultural land opportunities in Surat and Navsari. Whether you are looking for agricultural land or an NA Land ( plot ), our platform aims to make discovering relevant opportunities and connecting with interested sellers easier.",
     btnText: "Explore Land Opportunities",
   },
 ];
@@ -196,7 +197,7 @@ function AboutContent() {
                 THE REASON BEHIND AI JAMIN
               </span>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
-                Making Land Opportunities Easier to Access
+                Making Real Estate Opportunities Easier to Access
               </h2>
 
               <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
@@ -224,6 +225,9 @@ function AboutContent() {
             </div>
           </div>
         </FadeIn>
+
+        {/* Regional Coverage Metrics */}
+        <Metrics embedded />
 
         {/* Core Pillars / Features */}
         <div className="mt-16 sm:mt-20">

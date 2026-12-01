@@ -1000,6 +1000,9 @@
   .cursor-default {
     cursor: default;
   }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
   .cursor-pointer {
     cursor: pointer;
   }
@@ -1260,6 +1263,9 @@
   .border-\[\#0C1A2E\]\/15 {
     border-color: color-mix(in oklab, #0C1A2E 15%, transparent);
   }
+  .border-\[\#0C1A2E\]\/30 {
+    border-color: color-mix(in oklab, #0C1A2E 30%, transparent);
+  }
   .border-\[\#1D5CA9\] {
     border-color: #1D5CA9;
   }
@@ -1415,6 +1421,9 @@
   }
   .bg-gray-50 {
     background-color: var(--color-gray-50);
+  }
+  .bg-gray-100 {
+    background-color: var(--color-gray-100);
   }
   .bg-gray-400 {
     background-color: var(--color-gray-400);
@@ -2306,6 +2315,9 @@
   }
   .opacity-40 {
     opacity: 40%;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .opacity-80 {
     opacity: 80%;
@@ -3456,9 +3468,6 @@
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .md\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .md\:flex-row {
       flex-direction: row;

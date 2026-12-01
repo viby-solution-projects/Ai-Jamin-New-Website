@@ -8,7 +8,6 @@ import { GetAppProvider } from "@/context/GetAppContext";
 import GetAppModal from "@/components/GetAppModal";
 import { Sparkle } from "@/components/Decorative";
 import {
-  HiOutlineMapPin,
   HiOutlinePhone,
   HiOutlineEnvelope,
   HiOutlineChatBubbleLeftRight,
@@ -77,7 +76,7 @@ function ContactContent() {
             </motion.div>
           </div>
 
-          {/* BOTTOM MAIN CONTAINER (Pure Solid Blue #1D5CA9 Housing the 3 Feature Cards) */}
+          {/* BOTTOM MAIN CONTAINER (Pure Solid Blue #1D5CA9 Housing the 2 Feature Cards) */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,56 +90,9 @@ function ContactContent() {
             <StaggerContainer
               staggerDelay={0.08}
               delayChildren={0.2}
-              className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch"
+              className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch"
             >
-              {/* CARD 1: ADDRESS */}
-              <StaggerItem>
-                <motion.div
-                  whileHover={{ y: -5, transition: { duration: 0.22 } }}
-                  className="group relative flex flex-col justify-between h-full rounded-[24px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-5 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[7px_7px_0px_#0C1A2E] hover:shadow-[9px_9px_0px_#1D5CA9] transition-shadow duration-300 cursor-default select-none text-[#0C1A2E]"
-                >
-                  <Floating
-                    distance={4}
-                    duration={3}
-                    className="absolute -bottom-2.5 -right-2.5 z-20 pointer-events-none"
-                  >
-                    <Sparkle className="h-7 w-7 drop-shadow-xs transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
-                  </Floating>
-
-                  <div className="relative z-10">
-                    {/* Feature Icon Squircle */}
-                    <motion.div
-                      whileHover={{ scale: 1.08, rotate: -4 }}
-                      className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-2 border-[#0C1A2E] bg-[#EBF3FC] transition-colors duration-300 sm:group-hover:bg-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E]"
-                    >
-                      <HiOutlineMapPin className="h-6 w-6 text-[#1D5CA9] transition-colors duration-300 sm:group-hover:text-white" />
-                    </motion.div>
-
-                    <h3 className="mt-3.5 text-lg sm:text-xl font-bold tracking-tight text-[#0C1A2E] transition-colors duration-200 group-hover:text-[#1D5CA9]">
-                      Office Location
-                    </h3>
-
-                    <p className="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                      Central Business Hub, Luncikui - Gandevi Rd, Navsari,
-                      Gujarat - 396445
-                    </p>
-                  </div>
-
-                  <motion.a
-                    href="https://maps.google.com/?q=Central+Business+Hub+Navsari+Gujarat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.96 }}
-                    className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-[#0C1A2E] bg-[#1D5CA9] text-white text-xs font-bold shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] transition-all w-fit cursor-pointer"
-                  >
-                    <HiOutlineMapPin className="h-3.5 w-3.5 shrink-0 text-white" />
-                    <span>View on Google Maps</span>
-                  </motion.a>
-                </motion.div>
-              </StaggerItem>
-
-              {/* CARD 2: PHONE & EMAIL */}
+              {/* CARD 1: PHONE & EMAIL */}
               <StaggerItem>
                 <motion.div
                   whileHover={{ y: -5, transition: { duration: 0.22 } }}
@@ -281,17 +233,14 @@ function ContactContent() {
                       <FaEnvelope className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </motion.a>
 
-                    <motion.a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      disabled
                       aria-label="Instagram"
-                      whileHover={{ scale: 1.08, y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E] bg-white text-[#1D5CA9] flex items-center justify-center shadow-[2px_2px_0px_#0C1A2E] hover:shadow-[3px_3px_0px_#0C1A2E] hover:bg-[#1D5CA9] hover:text-white transition-colors cursor-pointer"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#0C1A2E]/30 bg-gray-100 text-gray-400 flex items-center justify-center opacity-60 cursor-not-allowed"
                     >
                       <FaInstagram className="h-4 w-4 sm:h-5 sm:w-5" />
-                    </motion.a>
+                    </button>
                   </div>
                 </motion.div>
               </StaggerItem>

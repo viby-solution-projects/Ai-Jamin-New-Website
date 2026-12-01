@@ -35,7 +35,8 @@ const CONTACT_LINKS = [
   },
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: null,
+    disabled: true,
     icon: FaInstagram,
   },
 ];
@@ -81,12 +82,9 @@ export default function Footer() {
                   </motion.div>
                 </Link>
 
-                <p className="mt-2 text-xs font-bold text-primary tracking-wide uppercase">
-                  Gujarat&apos;s Land Marketplace
-                </p>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-600">
-                  Buy and sell verified agricultural &amp; NA land with zero
-                  brokerage across Surat, Navsari &amp; Gujarat.
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-600">
+                  Buy and sell agricultural &amp; NA land with zero brokerage
+                  across Surat, Navsari.
                 </p>
               </div>
             </div>
@@ -95,7 +93,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
               <div>
                 <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                  Essential Links
+                  Company
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
                   {ESSENTIAL_LINKS.map(({ label, highlight, href }) => (
@@ -121,32 +119,46 @@ export default function Footer() {
 
               <div>
                 <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                  Contact &amp; Social
+                  Support
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
-                  {CONTACT_LINKS.map(({ label, href, icon: Icon }) => (
-                    <li key={label}>
-                      <a
-                        href={href}
-                        target={href.startsWith("http") ? "_blank" : undefined}
-                        rel={
-                          href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="inline-flex items-center gap-2 text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1"
-                      >
-                        <Icon className="h-4 w-4 text-[#1D5CA9] shrink-0" />
-                        <span className="truncate">{label}</span>
-                      </a>
-                    </li>
-                  ))}
+                  {CONTACT_LINKS.map(
+                    ({ label, href, disabled, icon: Icon }) => (
+                      <li key={label}>
+                        {disabled ? (
+                          <span
+                            aria-disabled="true"
+                            className="inline-flex items-center gap-2 text-gray-400 opacity-60 cursor-not-allowed select-none"
+                          >
+                            <Icon className="h-4 w-4 text-gray-400 shrink-0" />
+                            <span className="truncate">{label}</span>
+                          </span>
+                        ) : (
+                          <a
+                            href={href}
+                            target={
+                              href.startsWith("http") ? "_blank" : undefined
+                            }
+                            rel={
+                              href.startsWith("http")
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            className="inline-flex items-center gap-2 text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1"
+                          >
+                            <Icon className="h-4 w-4 text-[#1D5CA9] shrink-0" />
+                            <span className="truncate">{label}</span>
+                          </a>
+                        )}
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
 
               <div>
                 <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                  Legal
+                  Policies
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
                   <li>

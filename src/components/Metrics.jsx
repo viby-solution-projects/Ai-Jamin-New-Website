@@ -82,77 +82,83 @@ function MetricNumber({ target, formattedFallback }) {
   );
 }
 
-export default function Metrics() {
+export default function Metrics({ embedded = false } = {}) {
+  const card = (
+    <FadeIn direction="up">
+      <div className="relative rounded-[26px] sm:rounded-[34px] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#E2EEFC] to-[#D6E6FA] p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] overflow-hidden">
+        {/* Subtle decorative ring */}
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/40 border border-white/70" />
+        <div className="pointer-events-none absolute -left-12 -bottom-12 h-44 w-44 rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
+
+        <div className="relative z-10 text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0C1A2E]">
+            Focused Regional Coverage
+          </h2>
+        </div>
+
+        <StaggerContainer
+          staggerDelay={0.07}
+          delayChildren={0.1}
+          className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 items-stretch"
+        >
+          {METRICS_DATA.map((item) => {
+            const Icon = item.icon;
+            return (
+              <StaggerItem key={item.label} className="h-full">
+                <motion.div
+                  whileHover={{
+                    y: -5,
+                    transition: { duration: 0.2, ease: "easeOut" },
+                  }}
+                  className="group flex h-full flex-col justify-between rounded-[18px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-6 shadow-[4px_4px_0px_#0C1A2E] hover:shadow-[6px_6px_0px_#1D5CA9] transition-shadow duration-300 select-none"
+                >
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3.5">
+                    <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-[#deecff] text-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E] transition-colors duration-200 group-hover:bg-[#1D5CA9] group-hover:text-white">
+                      <Icon className="h-5 w-5 sm:h-5.5 sm:w-5.5 stroke-[2]" />
+                    </div>
+
+                    {item.isBadge ? (
+                      <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C1A2E] bg-[#deecff] px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] whitespace-nowrap">
+                        <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#1D5CA9] animate-pulse" />
+                        <span>{item.displayValue}</span>
+                      </div>
+                    ) : (
+                      <div className="text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.5rem] font-extrabold tracking-tight text-[#1D5CA9] leading-none">
+                        <MetricNumber
+                          target={item.numericValue}
+                          formattedFallback={item.displayValue}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-4 sm:mt-5">
+                    <h3 className="text-sm sm:text-base lg:text-lg font-extrabold text-[#0C1A2E]">
+                      {item.label}
+                    </h3>
+                    <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-gray-600">
+                      {item.sub}
+                    </p>
+                  </div>
+                </motion.div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
+      </div>
+    </FadeIn>
+  );
+
+  if (embedded) {
+    return <div className="mt-16 sm:mt-20">{card}</div>;
+  }
+
   return (
     <section
       id="metrics"
       className="relative bg-[#FDFDFD] px-4 py-8 sm:py-10 lg:py-12 scroll-mt-20"
     >
-      <div className="mx-auto max-w-7xl">
-        <FadeIn direction="up">
-          <div className="relative rounded-[26px] sm:rounded-[34px] border-2 border-[#0C1A2E] bg-linear-to-br from-[#E8F1FC] via-[#E2EEFC] to-[#D6E6FA] p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0C1A2E] sm:shadow-[8px_8px_0px_#0C1A2E] overflow-hidden">
-            {/* Subtle decorative ring */}
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/40 border border-white/70" />
-            <div className="pointer-events-none absolute -left-12 -bottom-12 h-44 w-44 rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
-
-            <div className="relative z-10 text-center mb-6 sm:mb-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0C1A2E]">
-                Focused Regional Coverage
-              </h2>
-            </div>
-
-            <StaggerContainer
-              staggerDelay={0.07}
-              delayChildren={0.1}
-              className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 items-stretch"
-            >
-              {METRICS_DATA.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <StaggerItem key={item.label} className="h-full">
-                    <motion.div
-                      whileHover={{
-                        y: -5,
-                        transition: { duration: 0.2, ease: "easeOut" },
-                      }}
-                      className="group flex h-full flex-col justify-between rounded-[18px] sm:rounded-[24px] border-2 border-[#0C1A2E] bg-white p-4 sm:p-6 shadow-[4px_4px_0px_#0C1A2E] hover:shadow-[6px_6px_0px_#1D5CA9] transition-shadow duration-300 select-none"
-                    >
-                      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3.5">
-                        <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#0C1A2E] bg-[#deecff] text-[#1D5CA9] shadow-[2px_2px_0px_#0C1A2E] transition-colors duration-200 group-hover:bg-[#1D5CA9] group-hover:text-white">
-                          <Icon className="h-5 w-5 sm:h-5.5 sm:w-5.5 stroke-[2]" />
-                        </div>
-
-                        {item.isBadge ? (
-                          <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C1A2E] bg-[#deecff] px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide text-[#0C1A2E] shadow-[2px_2px_0px_#0C1A2E] whitespace-nowrap">
-                            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#1D5CA9] animate-pulse" />
-                            <span>{item.displayValue}</span>
-                          </div>
-                        ) : (
-                          <div className="text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.5rem] font-extrabold tracking-tight text-[#1D5CA9] leading-none">
-                            <MetricNumber
-                              target={item.numericValue}
-                              formattedFallback={item.displayValue}
-                            />
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="mt-4 sm:mt-5">
-                        <h3 className="text-sm sm:text-base lg:text-lg font-extrabold text-[#0C1A2E]">
-                          {item.label}
-                        </h3>
-                        <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-gray-600">
-                          {item.sub}
-                        </p>
-                      </div>
-                    </motion.div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerContainer>
-          </div>
-        </FadeIn>
-      </div>
+      <div className="mx-auto max-w-7xl">{card}</div>
     </section>
   );
 }
