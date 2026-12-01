@@ -48,9 +48,9 @@ export default function Cta() {
             <div className="lg:col-span-7 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
               <FadeIn direction="up">
                 <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
-                  AI Jamin.{" "}
+                  AI Jamin{" "}
                   <span className="font-serif italic font-normal text-[#1D5CA9]">
-                    Your Land Journey,
+                    Your Real Estate Journey,
                   </span>
                   <br className="hidden sm:inline" /> Made Simpler.
                 </h2>
