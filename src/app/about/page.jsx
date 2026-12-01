@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,6 +19,7 @@ import {
 } from "react-icons/hi2";
 import {
   FadeIn,
+  Floating,
   StaggerContainer,
   StaggerItem,
   AnimatedCounter,
@@ -192,36 +194,50 @@ function AboutContent() {
               className="absolute -top-4 -right-4 opacity-15 pointer-events-none"
             />
 
-            <div className="max-w-3xl">
-              <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
-                THE REASON BEHIND AI JAMIN
-              </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
-                Making Real Estate Opportunities Easier to Access
-              </h2>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+              <div className="lg:col-span-7">
+                <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
+                  THE REASON BEHIND AI JAMIN
+                </span>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
+                  Making Real Estate Opportunities Easier to Access
+                </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-                Buying or selling land is an important decision. Finding the
-                right opportunity, reaching interested buyers or sellers, and
-                understanding the information related to a property can take
-                time and effort.
-              </p>
+                <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Buying or selling land is an important decision. Finding the
+                  right opportunity, reaching interested buyers or sellers, and
+                  understanding the information related to a property can take
+                  time and effort.
+                </p>
 
-              <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                AI Jamin was created to make this process more approachable. We
-                are building a dedicated platform for agricultural and
-                non-agricultural land, where buyers can explore opportunities
-                and landowners can connect with people interested in buying
-                land.
-              </p>
+                <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
+                  AI Jamin was created to make this process more approachable.
+                  We are building a dedicated platform for agricultural and
+                  non-agricultural land, where buyers can explore opportunities
+                  and landowners can connect with people interested in buying
+                  land.
+                </p>
 
-              <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                Our focus is on Surat and Navsari, where we aim to make local
-                land opportunities easier to discover. Alongside buying and
-                selling, we also provide access to useful government land
-                resources to help people find relevant information more
-                conveniently.
-              </p>
+                <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Our focus is on Surat and Navsari, where we aim to make local
+                  land opportunities easier to discover. Alongside buying and
+                  selling, we also provide access to useful government land
+                  resources to help people find relevant information more
+                  conveniently.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <Floating distance={6} duration={3.4}>
+                  <Image
+                    src="/mascot.png"
+                    alt="AI Jamin Mascot"
+                    width={320}
+                    height={320}
+                    className="w-56 sm:w-64 lg:w-72 xl:w-80 h-auto object-contain drop-shadow-md select-none"
+                  />
+                </Floating>
+              </div>
             </div>
           </div>
         </FadeIn>

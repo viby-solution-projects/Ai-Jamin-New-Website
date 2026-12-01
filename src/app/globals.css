@@ -112,6 +112,7 @@
     --radius-3xl: 1.5rem;
     --drop-shadow-xs: 0 1px 1px rgb(0 0 0 / 0.05);
     --drop-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15);
+    --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --animate-spin: spin 1s linear infinite;
     --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -2458,6 +2459,11 @@
     --tw-brightness: brightness(105%);
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
+  .drop-shadow-md {
+    --tw-drop-shadow-size: drop-shadow(0 3px 3px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.12)));
+    --tw-drop-shadow: drop-shadow(var(--drop-shadow-md));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
   .drop-shadow-sm {
     --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.15)));
     --tw-drop-shadow: drop-shadow(var(--drop-shadow-sm));
@@ -3052,6 +3058,9 @@
     .sm\:w-56 {
       width: calc(var(--spacing) * 56);
     }
+    .sm\:w-64 {
+      width: calc(var(--spacing) * 64);
+    }
     .sm\:w-80 {
       width: calc(var(--spacing) * 80);
     }
@@ -3551,6 +3560,9 @@
     .lg\:w-16 {
       width: calc(var(--spacing) * 16);
     }
+    .lg\:w-72 {
+      width: calc(var(--spacing) * 72);
+    }
     .lg\:w-\[42\%\] {
       width: 42%;
     }
@@ -3590,6 +3602,9 @@
     .lg\:justify-center {
       justify-content: center;
     }
+    .lg\:justify-end {
+      justify-content: flex-end;
+    }
     .lg\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
@@ -3601,6 +3616,9 @@
     }
     .lg\:gap-8 {
       gap: calc(var(--spacing) * 8);
+    }
+    .lg\:gap-10 {
+      gap: calc(var(--spacing) * 10);
     }
     .lg\:gap-14 {
       gap: calc(var(--spacing) * 14);
@@ -3714,6 +3732,9 @@
     }
     .xl\:max-h-\[340px\] {
       max-height: 340px;
+    }
+    .xl\:w-80 {
+      width: calc(var(--spacing) * 80);
     }
     .xl\:w-\[310px\] {
       width: 310px;
