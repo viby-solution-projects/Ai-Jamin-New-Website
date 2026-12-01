@@ -73,7 +73,7 @@ export const faqs = [
   ],
   [
     "Which locations does AI Jamin serve?",
-    "AI Jamin currently focuses on Surat and Navsari. We are concentrating on these regions before expanding to other locations.",
+    "AI Jamin currently serves 24 districts and over 1,200 villages, with a focus on Surat and Navsari. We are continuously expanding our reach to make land buying and selling more accessible across Gujarat.",
   ],
   [
     "What types of land are available on AI Jamin?",
@@ -154,7 +154,7 @@ export const reviews = [
     role: "Industrial Investor",
     place: "Dahej, Bharuch",
     rating: 5,
-    text: "The physical site visit report and boundary verification gave me complete peace of mind. Transparent legal assistance made the sub-registrar process smooth.",
+    text: "A useful platform for buying and selling land. Easy listing, a simple interface, and no charges for publishing my property.",
     initials: "PS",
   },
   {
