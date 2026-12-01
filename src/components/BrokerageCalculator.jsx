@@ -15,9 +15,9 @@ const MAX_PERCENTAGE = 10;
 
 const PROPERTY_PRESETS = [
   { label: "₹50L", value: 5000000 },
+  { label: "₹1 Cr", value: 10000000 },
+  { label: "₹2 Cr", value: 20000000 },
   { label: "₹5 Cr", value: 50000000 },
-  { label: "₹25 Cr", value: 250000000 },
-  { label: "₹50 Cr", value: 500000000 },
 ];
 
 function formatINR(value) {
@@ -34,108 +34,6 @@ function formatIndianDigits(digits) {
   return new Intl.NumberFormat("en-IN", {
     maximumFractionDigits: 0,
   }).format(num);
-}
-
-function SavingsDoughnutChart({
-  propertyValue,
-  percentage,
-  brokerageAmount,
-  propertyRatio,
-  percentageRatio,
-}) {
-  const size = 360;
-  const center = size / 2;
-
-  const outerRadius = 154;
-  const outerCircumference = 2 * Math.PI * outerRadius;
-  const outerOffset = outerCircumference * (1 - propertyRatio);
-
-  const innerRadius = 128;
-  const innerCircumference = 2 * Math.PI * innerRadius;
-  const innerOffset = innerCircumference * (1 - percentageRatio);
-
-  const formattedSavings = formatINR(brokerageAmount);
-  const amountSizeClass =
-    formattedSavings.length >= 11
-      ? "text-base sm:text-2xl"
-      : formattedSavings.length >= 9
-        ? "text-lg sm:text-[1.9rem]"
-        : "text-2xl sm:text-[2.35rem]";
-
-  return (
-    <div className="relative flex items-center justify-center mx-auto w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[370px] lg:h-[370px]">
-      <svg
-        viewBox={`0 0 ${size} ${size}`}
-        className="w-full h-full -rotate-90"
-        role="img"
-        aria-label={`Savings doughnut chart: You save ${formattedSavings} on ${formatINR(propertyValue)} property value at ${percentage}% brokerage`}
-      >
-        {/* Outer Ring Track (Property Value) */}
-        <circle
-          cx={center}
-          cy={center}
-          r={outerRadius}
-          fill="none"
-          stroke="#BDD5F4"
-          strokeWidth="14"
-        />
-        {/* Outer Ring Progress (Property Value) */}
-        <circle
-          cx={center}
-          cy={center}
-          r={outerRadius}
-          fill="none"
-          stroke="#0F356B"
-          strokeWidth="14"
-          strokeLinecap="round"
-          strokeDasharray={outerCircumference}
-          strokeDashoffset={outerOffset}
-          style={{
-            transition: "stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        />
-
-        {/* Inner Ring Track (Brokerage Saved) */}
-        <circle
-          cx={center}
-          cy={center}
-          r={innerRadius}
-          fill="none"
-          stroke="#D4F2E4"
-          strokeWidth="12"
-        />
-        {/* Inner Ring Progress (Brokerage Saved) */}
-        <circle
-          cx={center}
-          cy={center}
-          r={innerRadius}
-          fill="none"
-          stroke="#059669"
-          strokeWidth="12"
-          strokeLinecap="round"
-          strokeDasharray={innerCircumference}
-          strokeDashoffset={innerOffset}
-          style={{
-            transition: "stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        />
-      </svg>
-
-      {/* Highlighted Center Readout */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C1A2E] bg-emerald-600 px-2.5 sm:px-3 py-0.5 text-[9px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-[2px_2px_0px_#0C1A2E]">
-          You Save
-        </span>
-        <div className="mt-1.5 sm:mt-2 rounded-xl sm:rounded-2xl border-2 border-[#0C1A2E] bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[2.5px_2.5px_0px_#1D5CA9] sm:shadow-[3px_3px_0px_#1D5CA9]">
-          <span
-            className={`block font-black tracking-tight text-[#1D5CA9] tabular-nums leading-tight whitespace-nowrap ${amountSizeClass}`}
-          >
-            {formattedSavings}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 export default function BrokerageCalculator() {
@@ -300,16 +198,19 @@ export default function BrokerageCalculator() {
   };
 
   const brokerageAmount = (propertyValue * percentage) / 100;
-  const propertyRatio = Math.min(
-    1,
-    Math.max(0, propertyValue / MAX_PROPERTY_VALUE),
-  );
-  const percentageRatio = Math.min(
-    1,
-    Math.max(0, percentage / MAX_PERCENTAGE),
-  );
-  const propertySliderFillPercent = propertyRatio * 100;
-  const sliderFillPercent = percentageRatio * 100;
+  const formattedSavings = formatINR(brokerageAmount);
+  const savingsSizeClass =
+    formattedSavings.length >= 11
+      ? "text-3xl sm:text-5xl xl:text-[3.25rem]"
+      : formattedSavings.length >= 9
+        ? "text-4xl sm:text-5xl xl:text-[3.75rem]"
+        : "text-4xl sm:text-6xl xl:text-[4.25rem]";
+  const propertySliderFillPercent =
+    ((propertyValue - MIN_PROPERTY_VALUE) /
+      (MAX_PROPERTY_VALUE - MIN_PROPERTY_VALUE)) *
+    100;
+  const sliderFillPercent =
+    ((percentage - MIN_PERCENTAGE) / (MAX_PERCENTAGE - MIN_PERCENTAGE)) * 100;
 
   return (
     <section
@@ -341,13 +242,26 @@ export default function BrokerageCalculator() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
             {/* LEFT SIDE: Compact Calculator Card */}
             <div className="lg:col-span-6 flex">
-              <div className="w-full rounded-[22px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-linear-to-br from-white via-[#F7FAFF] to-[#E8F1FC] p-4 sm:p-5 shadow-[5px_5px_0px_#0C1A2E] flex flex-col justify-between">
+              <div className="w-full rounded-[22px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-linear-to-br from-white via-[#F7FAFF] to-[#E8F1FC] p-4 sm:p-5 shadow-[5px_5px_0px_#0C1A2E]">
                 <div>
                   {/* Top Header Row */}
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm sm:text-base font-extrabold text-[#0C1A2E]">
                       Total Property Value
                     </span>
+
+                    <motion.button
+                      type="button"
+                      onClick={handleReset}
+                      whileHover={{ scale: 1.08, rotate: -45 }}
+                      whileTap={{ scale: 0.92 }}
+                      transition={{ duration: 0.2 }}
+                      aria-label="Reset Calculator"
+                      title="Reset Calculator"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0C1A2E] bg-[#EBF3FC] text-[#1D5CA9] hover:bg-[#1D5CA9] hover:text-white shadow-[2px_2px_0px_#0C1A2E] transition-colors cursor-pointer shrink-0"
+                    >
+                      <HiOutlineArrowPath className="h-4 w-4 stroke-[2.2]" />
+                    </motion.button>
                   </div>
 
                   {/* Preset Pills Row */}
@@ -503,51 +417,32 @@ export default function BrokerageCalculator() {
                     )}
                   </div>
                 </div>
-
-                {/* Inner Soft-Tinted Highlighted Result Box */}
-                <div className="mt-3 rounded-[16px] bg-linear-to-r from-[#EBF3FC] via-[#deecff] to-[#CFE3FB] border-2 border-[#0C1A2E] p-3.5 sm:p-4 shadow-[3px_3px_0px_#0C1A2E]">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <span className="block text-[11px] font-bold text-[#0C1A2E]/75">
-                        Calculated Brokerage
-                      </span>
-                      <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D5CA9] leading-tight tabular-nums">
-                        {formatINR(brokerageAmount)}
-                      </div>
-                    </div>
-
-                    <motion.button
-                      type="button"
-                      onClick={handleReset}
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.96 }}
-                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C1A2E] bg-[#1D5CA9] hover:bg-[#154784] px-3.5 py-1.5 text-xs font-bold text-white shadow-[2px_2px_0px_#0C1A2E] transition-colors cursor-pointer shrink-0"
-                    >
-                      <HiOutlineArrowPath className="h-3.5 w-3.5 stroke-[2.2]" />
-                      <span>Reset Calculator</span>
-                    </motion.button>
-                  </div>
-                </div>
               </div>
             </div>
 
-            {/* RIGHT SIDE: Live Doughnut Chart Card */}
+            {/* RIGHT SIDE: Highlighted Savings Showcase Card */}
             <div className="lg:col-span-6 flex">
-              <div className="w-full rounded-[22px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-linear-to-br from-[#FDFDFD] via-[#EBF3FC] to-[#D6E6FA] p-4 sm:p-5 shadow-[5px_5px_0px_#0C1A2E] flex flex-col justify-center gap-3">
-                <div className="text-center">
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#0C1A2E]">
+              <div className="relative w-full overflow-hidden rounded-[22px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-linear-to-br from-[#FDFDFD] via-[#EBF3FC] to-[#D6E6FA] p-6 sm:p-8 shadow-[5px_5px_0px_#0C1A2E] flex flex-col items-center justify-center text-center">
+                {/* Subtle decorative aura */}
+                <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/45 border border-white/70" />
+                <div className="pointer-events-none absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-[#1D5CA9]/10 border border-[#1D5CA9]/15" />
+
+                <div className="relative z-10 flex flex-col items-center">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#0C1A2E]">
                     Your Brokerage Savings
                   </h3>
-                </div>
 
-                <div className="flex items-center justify-center">
-                  <SavingsDoughnutChart
-                    propertyValue={propertyValue}
-                    percentage={percentage}
-                    brokerageAmount={brokerageAmount}
-                    propertyRatio={propertyRatio}
-                    percentageRatio={percentageRatio}
-                  />
+                  <span className="mt-4 inline-flex items-center rounded-full border-2 border-[#0C1A2E] bg-emerald-600 px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-[2.5px_2.5px_0px_#0C1A2E]">
+                    You Save
+                  </span>
+
+                  <div className="mt-4 rounded-2xl border-2 border-[#0C1A2E] bg-white px-5 sm:px-7 py-3 sm:py-4 shadow-[4px_4px_0px_#1D5CA9]">
+                    <span
+                      className={`block font-black tracking-tight text-[#1D5CA9] tabular-nums leading-none whitespace-nowrap ${savingsSizeClass}`}
+                    >
+                      {formattedSavings}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
