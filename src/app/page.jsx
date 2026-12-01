@@ -8,6 +8,7 @@ import Locations from "@/components/Locations";
 import Metrics from "@/components/Metrics";
 import Features from "@/components/Features";
 import Tools from "@/components/Tools";
+import BrokerageCalculator from "@/components/BrokerageCalculator";
 import DealIn from "@/components/DealIn";
 import Review from "@/components/Review";
 import Faqs from "@/components/Faqs";
@@ -31,6 +32,7 @@ export default function Home() {
         <Features />
         <Cta />
         <Tools />
+        <BrokerageCalculator />
         <DealIn />
         <Review />
         <Faqs />
