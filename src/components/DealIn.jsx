@@ -25,7 +25,7 @@ const CATEGORIES = [
     id: "agricultural",
     title: "Agricultural Farmland",
     shortTitle: "Agricultural Land",
-    location: "Gujarat • Surat • Navsari",
+    location: "Gujarat • Surat • Mota Varachha",
     image:
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
     fallbackGradient: "from-emerald-950 via-slate-900 to-green-950",

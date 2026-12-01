@@ -152,7 +152,7 @@ export const reviews = [
   {
     name: "Pravinbhai Shah",
     role: "Industrial Investor",
-    place: "Dahej, Bharuch",
+    place: "Mota Varachha, Surat",
     rating: 5,
     text: "A useful platform for buying and selling land. Easy listing, a simple interface, and no charges for publishing my property.",
     initials: "PS",
@@ -160,7 +160,7 @@ export const reviews = [
   {
     name: "Jigneshbhai Chaudhary",
     role: "Agricultural Buyer",
-    place: "Valod, Tapi",
+    place: "Varachha, Surat",
     rating: 5,
     text: "Found fertile canal-touch farmland with clear Khedut eligibility. Everything promised on the listing matched 100% on ground during the field visit.",
     initials: "JC",
