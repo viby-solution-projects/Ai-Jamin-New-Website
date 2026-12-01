@@ -45,20 +45,22 @@ export default function Cta() {
 
           <div className="relative z-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Content */}
-            <div className="lg:col-span-7 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
+            <div className="lg:col-span-8 flex flex-col justify-center pb-10 sm:pb-12 lg:pb-14">
               <FadeIn direction="up">
-                <h2 className="text-3xl font-extrabold tracking-tight text-[#0C1A2E] sm:text-4xl lg:text-5xl lg:leading-[1.18]">
-                  AI Jamin{" "}
-                  <span className="font-serif italic font-normal text-[#1D5CA9]">
-                    Your Real Estate Journey,
+                <h2 className="text-3xl font-extrabold tracking-tight leading-[1.18] text-[#0C1A2E] sm:text-4xl lg:text-[2rem] xl:text-[2.5rem]">
+                  <span className="lg:whitespace-nowrap">
+                    AI Jamin{" "}
+                    <span className="font-serif italic font-normal text-[#1D5CA9]">
+                      Your Real Estate Journey,
+                    </span>
                   </span>
                   <br className="hidden sm:inline" /> Made Simpler.
                 </h2>
 
                 <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-md">
-                  Discover land opportunities and connect with buyers or sellers
-                  through a platform built specifically for agricultural and
-                  non-agricultural land.
+                  Discover Real Estate opportunities and connect with buyers or
+                  sellers through a platform built specifically for agricultural
+                  and non-agricultural land.
                 </p>
 
                 <div className="mt-8">
@@ -71,7 +73,7 @@ export default function Cta() {
             </div>
 
             {/* Right Phone Mockup */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-center items-end">
+            <div className="lg:col-span-4 flex justify-center lg:justify-center items-end">
               <motion.div
                 initial={{ opacity: 0, y: 45 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -82,7 +84,7 @@ export default function Cta() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className="relative w-[285px] sm:w-[310px] sm:-mt-12 lg:-mt-26 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-4 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none"
+                className="relative w-[285px] sm:w-[310px] lg:w-[285px] xl:w-[310px] sm:-mt-12 lg:-mt-26 rounded-t-[44px] rounded-b-none border-[7px] border-b-0 border-[#0C1A2E] bg-white pt-4 px-3.5 pb-2 shadow-[0_20px_40px_-15px_rgba(12,26,46,0.3)] select-none"
               >
                 {/* Status Bar */}
                 <div className="relative mx-auto mb-3 flex items-center justify-between px-2 pt-1">
