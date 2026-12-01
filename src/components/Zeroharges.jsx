@@ -124,9 +124,9 @@ export default function Zeroharges({ charges } = {}) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-20"
+          className="text-center max-w-5xl mx-auto mb-10 sm:mb-14 lg:mb-20"
         >
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-[#0C1A2E]">
+          <h2 className="max-w-3xl mx-auto text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-[#0C1A2E]">
             Everything You Need.{" "}
             <span
               className="shimmer-text inline-block"
@@ -142,7 +142,7 @@ export default function Zeroharges({ charges } = {}) {
               Without Platform Fees.
             </span>
           </h2>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg lg:text-xl text-slate-500 font-medium max-w-2xl mx-auto">
+          <p className="mt-3 sm:mt-4 text-base sm:text-lg lg:text-xl text-slate-500 font-medium max-w-5xl mx-auto">
             Buying or selling land should not come with unnecessary platform
             charges. AI Jamin keeps its platform accessible without charging
             users for joining, listing land or using its services.
