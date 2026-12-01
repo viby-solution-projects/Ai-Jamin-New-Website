@@ -11,9 +11,8 @@ import { FadeIn } from "./Motion";
 const ESSENTIAL_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "Features", href: "/#features" },
-  { label: "Pricing (0% Charges)", href: "/#charges" },
-  { label: "Land Tools", href: "/#tools" },
-  { label: "We Deal In", href: "/#deal-in" },
+  { label: "Pricing", highlight: "(0% Charges)", href: "/#charges" },
+  { label: "Government Links", href: "/#tools" },
   { label: "FAQs", href: "/#faq" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -99,13 +98,21 @@ export default function Footer() {
                   Essential Links
                 </h3>
                 <ul className="mt-4 space-y-3 text-sm">
-                  {ESSENTIAL_LINKS.map(({ label, href }) => (
+                  {ESSENTIAL_LINKS.map(({ label, highlight, href }) => (
                     <li key={label}>
                       <Link
                         href={href}
-                        className="inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
+                        className="group inline-block text-gray-600 transition-all hover:text-[#1D5CA9] hover:translate-x-1 font-medium"
                       >
                         {label}
+                        {highlight && (
+                          <>
+                            {" "}
+                            <span className="font-bold text-gray-900 transition-colors group-hover:text-[#1D5CA9]">
+                              {highlight}
+                            </span>
+                          </>
+                        )}
                       </Link>
                     </li>
                   ))}

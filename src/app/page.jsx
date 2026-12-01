@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Zeroharges from "@/components/Zeroharges";
 import Locations from "@/components/Locations";
+import Metrics from "@/components/Metrics";
 import Features from "@/components/Features";
 import Tools from "@/components/Tools";
 import DealIn from "@/components/DealIn";
@@ -26,6 +27,7 @@ export default function Home() {
         <Hero />
         <Zeroharges />
         <Locations />
+        <Metrics />
         <Features />
         <Cta />
         <Tools />
