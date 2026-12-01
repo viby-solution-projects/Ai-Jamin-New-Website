@@ -109,7 +109,7 @@ export default function DealIn() {
                   onClick={() => handleSelect(index)}
                   className={`relative h-full overflow-hidden cursor-pointer select-none transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isActive
-                      ? "flex-[4] sm:flex-[3.5] lg:flex-[3] rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-[#1D5CA9]/25 ring-2 ring-[#1D5CA9]/40 z-20"
+                      ? "flex-[4] sm:flex-[3.5] lg:flex-[3] rounded-3xl sm:rounded-[2.5rem] shadow-2xl z-20"
                       : "flex-[0.7] sm:flex-[0.9] lg:flex-1 rounded-2xl sm:rounded-[2rem] opacity-85 hover:opacity-100 hover:flex-[0.9] sm:hover:flex-[1.1] z-10"
                   }`}
                 >
