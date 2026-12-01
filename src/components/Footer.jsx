@@ -56,7 +56,35 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#FDFDFD] text-gray-900 overflow-hidden w-full pb-0 mb-0">
+    <div className="w-full bg-[#FDFDFD]">
+      {/* Important Notice Stock-Market Ticker Bar */}
+      <div className="ticker-wrap w-full overflow-hidden border-y-2 border-[#0C1A2E] bg-[#1D5CA9] py-2.5 sm:py-3 text-white select-none">
+        <div className="animate-ticker flex w-max items-center whitespace-nowrap">
+          {[0, 1].map((idx) => (
+            <div
+              key={idx}
+              aria-hidden={idx === 1 ? "true" : undefined}
+              className="flex shrink-0 items-center gap-3 sm:gap-4 pr-10 sm:pr-14 text-xs sm:text-sm font-medium"
+            >
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-3 py-0.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse" />
+                Important Notice
+              </span>
+              <span className="text-white">
+                Please verify all land details, ownership documents, and payment
+                terms independently before proceeding. AI Jamin only facilitates
+                contact between buyers and sellers and bears no responsibility
+                for the outcome of any property transaction.
+              </span>
+              <span className="text-white/50 font-bold" aria-hidden="true">
+                •
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <footer className="mt-6 sm:mt-8 border-t border-[#0C1A2E]/10 bg-[#FDFDFD] text-gray-900 overflow-hidden w-full pb-0 mb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-0 mb-0">
         <FadeIn direction="up">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
@@ -233,5 +261,6 @@ export default function Footer() {
         <div className="absolute inset-x-0 bottom-0 h-1/2 sm:h-3/5 bg-gradient-to-t from-[#FDFDFD] via-[#FDFDFD]/60 to-transparent pointer-events-none" />
       </div>
     </footer>
+    </div>
   );
 }
