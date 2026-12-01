@@ -125,9 +125,9 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 onMouseEnter={() => setHoveredCard(0)}
                 onMouseLeave={() => setHoveredCard(null)}
                 onClick={() => setActiveCard(0)}
-                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative translate-x-2 md:translate-x-2 md:translate-y-1 transition-all duration-300 ${
+                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative translate-x-1 sm:translate-x-2 md:translate-x-0 transition-all duration-300 ${
                   card1Elevated
-                    ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                    ? "z-30 -translate-y-1.5 sm:-translate-y-2 scale-[1.02]"
                     : "z-10 opacity-95 md:opacity-100 scale-100 translate-y-0"
                 }`}
               >
@@ -187,9 +187,9 @@ export default function Review({ reviews = defaultReviews } = {}) {
                 onMouseEnter={() => setHoveredCard(1)}
                 onMouseLeave={() => setHoveredCard(null)}
                 onClick={() => setActiveCard(1)}
-                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative -mt-10 sm:-mt-12 md:mt-0 -translate-x-3 sm:-translate-x-4 md:-translate-x-2 md:translate-y-1 transition-all duration-300 ${
+                className={`w-full max-w-[340px] sm:max-w-[385px] lg:max-w-[400px] relative -mt-3 sm:-mt-4 md:mt-0 -translate-x-1 sm:-translate-x-2 md:translate-x-0 transition-all duration-300 ${
                   card2Elevated
-                    ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                    ? "z-30 -translate-y-1.5 sm:-translate-y-2 scale-[1.02]"
                     : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100 translate-y-0"
                 }`}
               >
@@ -251,9 +251,9 @@ export default function Review({ reviews = defaultReviews } = {}) {
               onMouseEnter={() => setHoveredCard(2)}
               onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard(2)}
-              className={`w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative -mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20 translate-x-3 sm:translate-x-4 md:translate-x-0 transition-all duration-300 ${
+              className={`w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] relative -mt-3 sm:-mt-4 md:-mt-5 lg:-mt-6 translate-x-1 sm:translate-x-2 md:translate-x-0 transition-all duration-300 ${
                 card3Elevated
-                  ? "z-30 -translate-y-2.5 sm:-translate-y-4 scale-[1.02]"
+                  ? "z-30 -translate-y-1.5 sm:-translate-y-2 scale-[1.02]"
                   : "z-10 md:z-20 opacity-95 md:opacity-100 scale-100 translate-y-0"
               }`}
             >

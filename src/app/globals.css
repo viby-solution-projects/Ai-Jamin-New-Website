@@ -514,8 +514,8 @@
   .my-auto {
     margin-block: auto;
   }
-  .-mt-10 {
-    margin-top: calc(var(--spacing) * -10);
+  .-mt-3 {
+    margin-top: calc(var(--spacing) * -3);
   }
   .-mt-12 {
     margin-top: calc(var(--spacing) * -12);
@@ -907,32 +907,24 @@
   .shrink-0 {
     flex-shrink: 0;
   }
-  .-translate-x-1\/2 {
-    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+  .-translate-x-1 {
+    --tw-translate-x: calc(var(--spacing) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .-translate-x-3 {
-    --tw-translate-x: calc(var(--spacing) * -3);
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .translate-x-1 {
     --tw-translate-x: var(--spacing);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .translate-x-2 {
-    --tw-translate-x: calc(var(--spacing) * 2);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .translate-x-3 {
-    --tw-translate-x: calc(var(--spacing) * 3);
+  .-translate-y-1\.5 {
+    --tw-translate-y: calc(var(--spacing) * -1.5);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .-translate-y-1\/2 {
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .-translate-y-2\.5 {
-    --tw-translate-y: calc(var(--spacing) * -2.5);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .translate-y-0 {
@@ -2809,6 +2801,9 @@
     .sm\:left-8 {
       left: calc(var(--spacing) * 8);
     }
+    .sm\:-mt-4 {
+      margin-top: calc(var(--spacing) * -4);
+    }
     .sm\:-mt-12 {
       margin-top: calc(var(--spacing) * -12);
     }
@@ -3007,16 +3002,16 @@
     .sm\:flex-\[3\.5\] {
       flex: 3.5;
     }
-    .sm\:-translate-x-4 {
-      --tw-translate-x: calc(var(--spacing) * -4);
+    .sm\:-translate-x-2 {
+      --tw-translate-x: calc(var(--spacing) * -2);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
-    .sm\:translate-x-4 {
-      --tw-translate-x: calc(var(--spacing) * 4);
+    .sm\:translate-x-2 {
+      --tw-translate-x: calc(var(--spacing) * 2);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
-    .sm\:-translate-y-4 {
-      --tw-translate-y: calc(var(--spacing) * -4);
+    .sm\:-translate-y-2 {
+      --tw-translate-y: calc(var(--spacing) * -2);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
     .sm\:scale-100 {
@@ -3330,8 +3325,8 @@
     .md\:z-20 {
       z-index: 20;
     }
-    .md\:-mt-16 {
-      margin-top: calc(var(--spacing) * -16);
+    .md\:-mt-5 {
+      margin-top: calc(var(--spacing) * -5);
     }
     .md\:mt-0 {
       margin-top: 0px;
@@ -3360,20 +3355,8 @@
     .md\:w-auto {
       width: auto;
     }
-    .md\:-translate-x-2 {
-      --tw-translate-x: calc(var(--spacing) * -2);
-      translate: var(--tw-translate-x) var(--tw-translate-y);
-    }
     .md\:translate-x-0 {
       --tw-translate-x: 0px;
-      translate: var(--tw-translate-x) var(--tw-translate-y);
-    }
-    .md\:translate-x-2 {
-      --tw-translate-x: calc(var(--spacing) * 2);
-      translate: var(--tw-translate-x) var(--tw-translate-y);
-    }
-    .md\:translate-y-1 {
-      --tw-translate-y: var(--spacing);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
     .md\:-rotate-1 {
@@ -3437,8 +3420,8 @@
     .lg\:col-span-8 {
       grid-column: span 8 / span 8;
     }
-    .lg\:-mt-20 {
-      margin-top: calc(var(--spacing) * -20);
+    .lg\:-mt-6 {
+      margin-top: calc(var(--spacing) * -6);
     }
     .lg\:-mt-26 {
       margin-top: calc(var(--spacing) * -26);
