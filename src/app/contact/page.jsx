@@ -69,8 +69,7 @@ function ContactContent() {
             >
               <div className="w-full bg-white rounded-[22px] sm:rounded-[28px] px-5 py-3.5 sm:px-6 sm:py-4 border-2 border-[#0C1A2E] shadow-[5px_5px_0px_#1D5CA9] sm:shadow-[6px_6px_0px_#1D5CA9] text-center flex items-center justify-center">
                 <p className="text-xs sm:text-sm lg:text-[14px] font-black uppercase tracking-wide text-[#1D5CA9] leading-snug">
-                  CONTACT US TODAY AND LET US MAKE YOUR GUJARAT LAND
-                  VERIFICATION SEAMLESS!
+                  HAVE QUESTIONS? WE'RE JUST A MESSAGE AWAY!
                 </p>
               </div>
             </motion.div>
