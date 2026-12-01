@@ -84,7 +84,7 @@ export default function Footer() {
 
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-600">
                   Buy and sell agricultural &amp; NA land with zero brokerage
-                  across Surat, Navsari.
+                  across Surat &amp; Navsari.
                 </p>
               </div>
             </div>

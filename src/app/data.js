@@ -88,6 +88,10 @@ export const faqs = [
     "No. AI Jamin does not charge users a joining fee, listing fee, brokerage, commission or subscription fee for using the platform.",
   ],
   [
+    "How many free listings can I create?",
+    "You can create unlimited listings on our platform. There is no limit on the number of listings you can publish, and all listings are completely free.",
+  ],
+  [
     "Can I buy or sell land through the AI Jamin website?",
     "The current website provides information about AI Jamin and its services. The land buying and selling platform is being developed as a mobile application.",
   ],
