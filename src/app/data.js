@@ -1,7 +1,7 @@
 export const nav = [
   ["Features", "#features"],
   ["Deal In", "#deal-in"],
-  ["Reviews", "#reviews"],
+  ["Pricing", "#charges"],
   ["FAQs", "#faq"],
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
