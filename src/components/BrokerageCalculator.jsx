@@ -46,21 +46,21 @@ function SavingsDoughnutChart({
   const size = 360;
   const center = size / 2;
 
-  const outerRadius = 150;
+  const outerRadius = 154;
   const outerCircumference = 2 * Math.PI * outerRadius;
   const outerOffset = outerCircumference * (1 - propertyRatio);
 
-  const innerRadius = 110;
+  const innerRadius = 128;
   const innerCircumference = 2 * Math.PI * innerRadius;
   const innerOffset = innerCircumference * (1 - percentageRatio);
 
   const formattedSavings = formatINR(brokerageAmount);
   const amountSizeClass =
     formattedSavings.length >= 11
-      ? "text-xl sm:text-[1.75rem]"
+      ? "text-xl sm:text-2xl"
       : formattedSavings.length >= 9
-        ? "text-2xl sm:text-[2.1rem]"
-        : "text-3xl sm:text-[2.65rem]";
+        ? "text-2xl sm:text-[1.9rem]"
+        : "text-3xl sm:text-[2.35rem]";
 
   return (
     <div className="relative flex items-center justify-center mx-auto w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[370px] lg:h-[370px]">
@@ -77,7 +77,7 @@ function SavingsDoughnutChart({
           r={outerRadius}
           fill="none"
           stroke="#BDD5F4"
-          strokeWidth="26"
+          strokeWidth="14"
         />
         {/* Outer Ring Progress (Property Value) */}
         <circle
@@ -86,7 +86,7 @@ function SavingsDoughnutChart({
           r={outerRadius}
           fill="none"
           stroke="#0F356B"
-          strokeWidth="26"
+          strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={outerCircumference}
           strokeDashoffset={outerOffset}
@@ -102,7 +102,7 @@ function SavingsDoughnutChart({
           r={innerRadius}
           fill="none"
           stroke="#D4F2E4"
-          strokeWidth="24"
+          strokeWidth="12"
         />
         {/* Inner Ring Progress (Brokerage Saved) */}
         <circle
@@ -111,7 +111,7 @@ function SavingsDoughnutChart({
           r={innerRadius}
           fill="none"
           stroke="#059669"
-          strokeWidth="24"
+          strokeWidth="12"
           strokeLinecap="round"
           strokeDasharray={innerCircumference}
           strokeDashoffset={innerOffset}
@@ -121,16 +121,18 @@ function SavingsDoughnutChart({
         />
       </svg>
 
-      {/* Center Readout */}
+      {/* Highlighted Center Readout */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-600">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C1A2E] bg-emerald-600 px-3 py-0.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-[2px_2px_0px_#0C1A2E]">
           You Save
         </span>
-        <span
-          className={`mt-0.5 font-extrabold tracking-tight text-[#0C1A2E] tabular-nums leading-tight whitespace-nowrap ${amountSizeClass}`}
-        >
-          {formattedSavings}
-        </span>
+        <div className="mt-2 rounded-2xl border-2 border-[#0C1A2E] bg-white px-3.5 py-1.5 shadow-[3px_3px_0px_#1D5CA9]">
+          <span
+            className={`block font-black tracking-tight text-[#1D5CA9] tabular-nums leading-tight whitespace-nowrap ${amountSizeClass}`}
+          >
+            {formattedSavings}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -341,19 +343,10 @@ export default function BrokerageCalculator() {
               <div className="w-full rounded-[22px] sm:rounded-[26px] border-2 border-[#0C1A2E] bg-linear-to-br from-white via-[#F7FAFF] to-[#E8F1FC] p-4 sm:p-5 shadow-[5px_5px_0px_#0C1A2E] flex flex-col justify-between">
                 <div>
                   {/* Top Header Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-sm sm:text-base font-extrabold text-[#0C1A2E]">
                       Total Property Value
                     </span>
-
-                    <div className="inline-flex items-center overflow-hidden rounded-full bg-[#EBF3FC] border border-[#0C1A2E] text-[11px] font-bold">
-                      <span className="px-2.5 py-0.5 text-gray-600 border-r border-[#0C1A2E]/20">
-                        Max Limit
-                      </span>
-                      <span className="px-2.5 py-0.5 font-extrabold text-[#1D5CA9] tabular-nums">
-                        ₹50 Cr
-                      </span>
-                    </div>
                   </div>
 
                   {/* Preset Pills Row */}
@@ -452,17 +445,12 @@ export default function BrokerageCalculator() {
                   {/* Brokerage Percentage Slider + Manual Input */}
                   <div className="mt-3 pt-3 border-t-2 border-[#0C1A2E]/10">
                     <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <label
-                          htmlFor="brokerage-percent-input"
-                          className="block text-sm font-extrabold text-[#0C1A2E]"
-                        >
-                          Brokerage Percentage
-                        </label>
-                        <span className="text-[11px] font-medium text-gray-500">
-                          Drag slider or enter manually (0% – 10%)
-                        </span>
-                      </div>
+                      <label
+                        htmlFor="brokerage-percent-input"
+                        className="block text-sm font-extrabold text-[#0C1A2E]"
+                      >
+                        Brokerage Percentage
+                      </label>
 
                       <div className="inline-flex items-center gap-1 rounded-full bg-[#deecff] px-3 py-0.5 border border-[#0C1A2E] shadow-[1.5px_1.5px_0px_#0C1A2E] focus-within:bg-white transition-colors">
                         <input
@@ -516,8 +504,8 @@ export default function BrokerageCalculator() {
                 </div>
 
                 {/* Inner Soft-Tinted Highlighted Result Box */}
-                <div className="mt-3 rounded-[16px] bg-linear-to-r from-[#EBF3FC] via-[#deecff] to-[#CFE3FB] border-2 border-[#0C1A2E] p-3 sm:p-3.5 shadow-[3px_3px_0px_#0C1A2E]">
-                  <div className="flex items-baseline justify-between gap-3 border-b border-[#0C1A2E]/15 pb-2">
+                <div className="mt-3 rounded-[16px] bg-linear-to-r from-[#EBF3FC] via-[#deecff] to-[#CFE3FB] border-2 border-[#0C1A2E] p-3.5 sm:p-4 shadow-[3px_3px_0px_#0C1A2E]">
+                  <div className="flex items-center justify-between gap-3">
                     <div>
                       <span className="block text-[11px] font-bold text-[#0C1A2E]/75">
                         Calculated Brokerage
@@ -537,23 +525,6 @@ export default function BrokerageCalculator() {
                       <HiOutlineArrowPath className="h-3.5 w-3.5 stroke-[2.2]" />
                       <span>Reset Calculator</span>
                     </motion.button>
-                  </div>
-
-                  <div className="mt-2 flex items-center justify-between gap-4 text-[11px]">
-                    <div>
-                      <span className="text-gray-600 font-medium">
-                        Property Value:{" "}
-                      </span>
-                      <strong className="text-[#0C1A2E] tabular-nums">
-                        {formatINR(propertyValue)}
-                      </strong>
-                    </div>
-                    <div>
-                      <span className="text-gray-600 font-medium">Rate: </span>
-                      <strong className="text-[#0C1A2E] tabular-nums">
-                        {percentage}%
-                      </strong>
-                    </div>
                   </div>
                 </div>
               </div>
