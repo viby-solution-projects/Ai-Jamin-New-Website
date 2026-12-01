@@ -319,8 +319,9 @@ export default function BrokerageCalculator() {
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <FadeIn direction="up" className="mx-auto max-w-5xl text-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold tracking-tight text-[#0C1A2E] uppercase">
-            CALCULATE YOUR BROKERAGE{" "}
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold tracking-tight leading-[1.15] text-[#0C1A2E] uppercase">
+            CALCULATE YOUR BROKERAGE
+            <br />
             <span className="text-[#1D5CA9]">INSTANTLY</span>
           </h2>
 
