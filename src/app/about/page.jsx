@@ -16,6 +16,7 @@ import {
   HiOutlineScale,
   HiOutlineSparkles,
   HiArrowRight,
+  HiOutlineUsers,
 } from "react-icons/hi2";
 import {
   FadeIn,
@@ -73,9 +74,9 @@ const PILLARS_DATA = [
     desc: "Our current focus is on Surat and Navsari. By concentrating on these regions, we aim to make the platform more relevant to local land buyers and sellers.",
   },
   {
-    icon: HiOutlineSparkles,
-    title: "Useful Land Resources",
-    desc: "We also bring together useful government land-related links and planning map resources, helping users find relevant information without having to search across multiple websites.",
+    icon: HiOutlineUsers,
+    title: "Direct Connect",
+    desc: "Connect directly with land buyers and sellers by sharing contact details. No middlemen, no commission—just direct dealings.",
   },
 ];
 

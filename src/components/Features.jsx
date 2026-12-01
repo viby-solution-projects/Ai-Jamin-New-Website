@@ -8,7 +8,7 @@ import {
   HiOutlineTag,
   HiOutlineBuildingLibrary,
   HiOutlineReceiptPercent,
-  HiOutlineDevicePhoneMobile,
+  HiOutlineUsers,
 } from "react-icons/hi2";
 import { Sparkle } from "./Decorative";
 import { FadeIn, Floating, StaggerContainer, StaggerItem } from "./Motion";
@@ -45,10 +45,10 @@ const FEATURES_DATA = [
       "Zero brokerage, zero commission & no hidden platform fees on land deals.",
   },
   {
-    icon: HiOutlineDevicePhoneMobile,
-    title: "Mobile Platform",
+    icon: HiOutlineUsers,
+    title: "Direct Connect",
     description:
-      "Seamless verified land search experience on all smartphone and tablet devices.",
+      "Connect directly with land buyers and sellers by sharing contact details. No middlemen, no commission—just direct dealings.",
   },
 ];
 
