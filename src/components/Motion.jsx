@@ -26,7 +26,7 @@ export function FadeIn({
   duration = 0.6,
   distance = 24,
   viewportOnce = true,
-  amount = 0.2,
+  amount = 0.01,
   ...props
 }) {
   const prefersReduced = useReducedMotion();
@@ -102,7 +102,7 @@ export function ScaleIn({
           ease: [0.16, 1, 0.3, 1],
         },
       }}
-      viewport={{ once: viewportOnce, amount: 0.15 }}
+      viewport={{ once: viewportOnce, amount: 0.01 }}
       className={className}
       {...props}
     >
@@ -121,7 +121,7 @@ export function StaggerContainer({
   staggerDelay = 0.08,
   delayChildren = 0.1,
   viewportOnce = true,
-  amount = 0.1,
+  amount = 0.01,
   ...props
 }) {
   const prefersReduced = useReducedMotion();

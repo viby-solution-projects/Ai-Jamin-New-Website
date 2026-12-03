@@ -122,7 +122,7 @@ export default function Zeroharges({ charges } = {}) {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-5xl mx-auto mb-10 sm:mb-14 lg:mb-20"
         >
@@ -224,7 +224,7 @@ export default function Zeroharges({ charges } = {}) {
                 key={item.title}
                 initial={{ opacity: 0, y: 24, scale: 0.98 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.02 }}
                 transition={{
                   duration: 0.55,
                   delay: idx * 0.08,

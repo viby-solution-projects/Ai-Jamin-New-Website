@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -16,6 +16,8 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollLockTimerRef = useRef(null);
   const { openGetApp } = useGetApp();
 
   // Prevent background scroll when mobile menu is active
@@ -41,7 +43,19 @@ export default function Navbar() {
       .filter(([_, href]) => href.startsWith("#"))
       .map(([_, href]) => href.slice(1));
 
+    const lockScrollSpy = (duration = 900) => {
+      isProgrammaticScrollRef.current = true;
+      if (scrollLockTimerRef.current) {
+        clearTimeout(scrollLockTimerRef.current);
+      }
+      scrollLockTimerRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, duration);
+    };
+
     const handleScroll = () => {
+      if (isProgrammaticScrollRef.current) return;
+
       const scrollPosition = window.scrollY + 140;
       const isBottom =
         window.innerHeight + window.scrollY >=
@@ -67,11 +81,22 @@ export default function Navbar() {
       setActiveSection(currentSection);
     };
 
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash && sectionIds.includes(initialHash)) {
+      setActiveSection(initialHash);
+      lockScrollSpy(800);
+    } else {
+      handleScroll();
+    }
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
+      if (scrollLockTimerRef.current) {
+        clearTimeout(scrollLockTimerRef.current);
+      }
     };
   }, [isHome]);
 
@@ -89,9 +114,33 @@ export default function Navbar() {
     return pathname === href;
   };
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (href, e) => {
     if (href.startsWith("#")) {
-      setActiveSection(href.slice(1));
+      const id = href.slice(1);
+      setActiveSection(id);
+      isProgrammaticScrollRef.current = true;
+      if (scrollLockTimerRef.current) {
+        clearTimeout(scrollLockTimerRef.current);
+      }
+      scrollLockTimerRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 900);
+
+      if (isHome) {
+        const targetEl = document.getElementById(id);
+        if (targetEl) {
+          e?.preventDefault();
+          const headerOffset = 72;
+          const targetTop =
+            targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+          requestAnimationFrame(() => {
+            window.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: "smooth",
+            });
+          });
+        }
+      }
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
@@ -143,7 +192,7 @@ export default function Navbar() {
 
           <nav
             aria-label="Main"
-            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-5 lg:gap-7 xl:gap-8"
+            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 lg:gap-2 xl:gap-3"
           >
             {nav.map(([label, href]) => {
               const targetHref = resolveHref(href);
@@ -152,15 +201,16 @@ export default function Navbar() {
                 <Link
                   key={href}
                   href={targetHref}
-                  onClick={() => handleNavClick(href)}
-                  className={`relative py-1 text-xs lg:text-[14px] xl:text-[15px] transition-colors duration-200 whitespace-nowrap ${
+                  onClick={(e) => handleNavClick(href, e)}
+                  className={`relative rounded-full px-2.5 lg:px-3.5 py-1.5 text-xs lg:text-[14px] xl:text-[15px] transition-all duration-200 whitespace-nowrap ${
                     isActive
-                      ? "text-[#1D5CA9] font-bold"
-                      : "text-gray-700 hover:text-[#1D5CA9] font-medium"
+                      ? "bg-[#EBF3FC] text-[#1D5CA9] font-bold"
+                      : "text-gray-700 hover:bg-[#EBF3FC]/70 hover:text-[#1D5CA9] font-medium"
                   }`}
                 >
                   <motion.span
                     whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.94 }}
                     transition={{ duration: 0.15 }}
                     className="inline-block"
                   >
@@ -169,7 +219,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="activeNavIndicator"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#1D5CA9]"
+                      className="absolute -bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-[#1D5CA9]"
                       transition={{
                         type: "spring",
                         stiffness: 380,
@@ -288,9 +338,9 @@ export default function Navbar() {
                     >
                       <Link
                         href={targetHref}
-                        onClick={() => {
-                          handleNavClick(href);
+                        onClick={(e) => {
                           setMobileMenuOpen(false);
+                          handleNavClick(href, e);
                         }}
                         className="group flex items-center justify-between py-3.5 sm:py-4 transition-all duration-200"
                       >

@@ -396,6 +396,9 @@
   .right-2 {
     right: calc(var(--spacing) * 2);
   }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
   .right-3\.5 {
     right: calc(var(--spacing) * 3.5);
   }
@@ -405,8 +408,8 @@
   .right-6 {
     right: calc(var(--spacing) * 6);
   }
-  .-bottom-1 {
-    bottom: calc(var(--spacing) * -1);
+  .-bottom-0\.5 {
+    bottom: calc(var(--spacing) * -0.5);
   }
   .-bottom-1\.5 {
     bottom: calc(var(--spacing) * -1.5);
@@ -458,6 +461,9 @@
   }
   .left-2 {
     left: calc(var(--spacing) * 2);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
   }
   .left-5 {
     left: calc(var(--spacing) * 5);
@@ -1082,9 +1088,6 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
-  }
-  .gap-5 {
-    gap: calc(var(--spacing) * 5);
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
@@ -2746,6 +2749,9 @@
     .hover\:bg-\[\#164785\]:hover {
       background-color: #164785;
     }
+    .hover\:bg-\[\#EBF3FC\]\/70:hover {
+      background-color: color-mix(in oklab, #EBF3FC 70%, transparent);
+    }
     .hover\:bg-black:hover {
       background-color: var(--color-black);
     }
@@ -3658,14 +3664,14 @@
     .lg\:justify-end {
       justify-content: flex-end;
     }
+    .lg\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
     .lg\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
     .lg\:gap-5 {
       gap: calc(var(--spacing) * 5);
-    }
-    .lg\:gap-7 {
-      gap: calc(var(--spacing) * 7);
     }
     .lg\:gap-8 {
       gap: calc(var(--spacing) * 8);
@@ -3693,6 +3699,9 @@
     }
     .lg\:p-12 {
       padding: calc(var(--spacing) * 12);
+    }
+    .lg\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
     }
     .lg\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
@@ -3804,8 +3813,8 @@
     .xl\:w-\[310px\] {
       width: 310px;
     }
-    .xl\:gap-8 {
-      gap: calc(var(--spacing) * 8);
+    .xl\:gap-3 {
+      gap: calc(var(--spacing) * 3);
     }
     .xl\:text-\[2\.5rem\] {
       font-size: 2.5rem;
