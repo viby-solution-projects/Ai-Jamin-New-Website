@@ -218,7 +218,7 @@ export default function Zeroharges({ charges } = {}) {
           </div>
 
           {/* Column 2: The 4 Clean Fee Items with Right-Side Gradient */}
-          <div className="lg:col-span-7 flex flex-col gap-3.5 sm:gap-4.5 w-full">
+          <div className="lg:col-span-7 flex flex-col gap-3 sm:gap-3.5 w-full">
             {feeItems.map((item, idx) => (
               <motion.div
                 key={item.title}
@@ -230,7 +230,7 @@ export default function Zeroharges({ charges } = {}) {
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="glass-fee-card relative overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 flex items-center justify-between group cursor-default transition-all duration-300"
+                className="glass-fee-card relative overflow-hidden rounded-2xl sm:rounded-3xl py-2.5 px-4 sm:py-3 sm:px-5 lg:py-3.5 lg:px-6 flex items-center justify-between group cursor-default transition-all duration-300"
                 style={{
                   background:
                     "linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 252, 255, 0.94) 55%, rgba(235, 243, 254, 0.85) 85%, rgba(214, 232, 253, 0.75) 100%)",
@@ -244,26 +244,26 @@ export default function Zeroharges({ charges } = {}) {
                 {/* Right side subtle gradient accent wash */}
                 <div className="absolute right-0 top-0 bottom-0 w-36 sm:w-52 bg-gradient-to-l from-[#1D5CA9]/15 via-[#3b82f6]/8 to-transparent pointer-events-none rounded-r-2xl sm:rounded-r-3xl transition-opacity duration-300 group-hover:from-[#1D5CA9]/25" />
 
-                <div className="relative z-10 flex items-center gap-4 sm:gap-6">
+                <div className="relative z-10 flex items-center gap-3.5 sm:gap-5">
                   {/* Micro 3D Zero Emblem */}
                   <div
-                    className={`relative w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full micro-orb flex-shrink-0 flex items-center justify-center group-hover:scale-105 ${item.rotateDir} transition-all duration-300`}
+                    className={`relative w-13 h-13 sm:w-14 sm:h-14 lg:w-15 lg:h-15 rounded-full micro-orb flex-shrink-0 flex items-center justify-center group-hover:scale-105 ${item.rotateDir} transition-all duration-300`}
                     style={{
                       background:
                         "radial-gradient(circle at 32% 28%, #ffffff 0%, #edf5ff 38%, #c5defd 72%, #1d5ca9 140%)",
                       boxShadow:
-                        "inset -3px -4px 8px rgba(29, 92, 169, 0.4), inset 3px 4px 8px rgba(255, 255, 255, 1), 0 10px 20px -5px rgba(29, 92, 169, 0.3)",
+                        "inset -2px -3px 6px rgba(29, 92, 169, 0.35), inset 2px 3px 6px rgba(255, 255, 255, 1), 0 8px 16px -4px rgba(29, 92, 169, 0.28)",
                     }}
                   >
                     <div
-                      className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full micro-orb-inner flex items-center justify-center bg-white"
+                      className="w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full micro-orb-inner flex items-center justify-center bg-white"
                       style={{
                         boxShadow:
                           "inset 2px 3px 6px rgba(29, 92, 169, 0.22), inset -2px -2px 4px rgba(255, 255, 255, 0.95)",
                       }}
                     >
                       <span
-                        className="font-num text-xs sm:text-sm lg:text-base font-extrabold text-[#1d5ca9]"
+                        className="font-num text-base sm:text-xl lg:text-2xl font-extrabold leading-none text-[#1d5ca9]"
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
                         {item.num}
@@ -271,7 +271,7 @@ export default function Zeroharges({ charges } = {}) {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#1d5ca9] transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#1d5ca9] transition-colors duration-300">
                       {item.title}
                     </h3>
                   </div>
