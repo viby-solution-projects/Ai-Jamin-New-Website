@@ -272,27 +272,51 @@ ${compiledCss}
   }
 }
 
-@keyframes tickerScroll {
+@-webkit-keyframes tickerScroll {
   0% {
-    transform: translateX(0);
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
+}
+
+@keyframes tickerScroll {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .animate-ticker {
-  animation: tickerScroll 32s linear infinite;
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  -webkit-animation: tickerScroll 28s linear infinite;
+  animation: tickerScroll 28s linear infinite;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
 }
 
-.ticker-wrap:hover .animate-ticker {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
-    animation: none;
+@media (hover: hover) and (pointer: fine) {
+  .ticker-wrap:hover .animate-ticker {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
   }
 }
 
