@@ -296,62 +296,6 @@ ${compiledCss}
   }
 }
 
-/* Brokerage Range Slider */
-.brokerage-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 10px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-}
-
-.brokerage-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid #1D5CA9;
-  box-shadow: 0 2px 6px rgba(12, 26, 46, 0.25);
-  cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.brokerage-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
-  box-shadow: 0 4px 10px rgba(29, 92, 169, 0.35);
-}
-
-.brokerage-slider::-webkit-slider-thumb:active {
-  cursor: grabbing;
-  transform: scale(1.14);
-  background: #EBF3FC;
-}
-
-.brokerage-slider::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid #1D5CA9;
-  box-shadow: 0 2px 6px rgba(12, 26, 46, 0.25);
-  cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.brokerage-slider::-moz-range-thumb:hover {
-  transform: scale(1.1);
-  box-shadow: 0 4px 10px rgba(29, 92, 169, 0.35);
-}
-
-.brokerage-slider::-moz-range-thumb:active {
-  cursor: grabbing;
-  transform: scale(1.14);
-  background: #EBF3FC;
-}
-
 .animate-hero-fade {
   animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
