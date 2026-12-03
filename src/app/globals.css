@@ -498,12 +498,6 @@
   .z-\[70\] {
     z-index: 70;
   }
-  .order-1 {
-    order: 1;
-  }
-  .order-2 {
-    order: 2;
-  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -1094,6 +1088,9 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
@@ -3580,12 +3577,6 @@
     .lg\:left-12 {
       left: calc(var(--spacing) * 12);
     }
-    .lg\:order-1 {
-      order: 1;
-    }
-    .lg\:order-2 {
-      order: 2;
-    }
     .lg\:col-span-4 {
       grid-column: span 4 / span 4;
     }
@@ -3597,6 +3588,21 @@
     }
     .lg\:col-span-8 {
       grid-column: span 8 / span 8;
+    }
+    .lg\:col-start-1 {
+      grid-column-start: 1;
+    }
+    .lg\:col-start-8 {
+      grid-column-start: 8;
+    }
+    .lg\:row-span-2 {
+      grid-row: span 2 / span 2;
+    }
+    .lg\:row-start-1 {
+      grid-row-start: 1;
+    }
+    .lg\:row-start-2 {
+      grid-row-start: 2;
     }
     .lg\:-mt-6 {
       margin-top: calc(var(--spacing) * -6);
@@ -3612,6 +3618,9 @@
     }
     .lg\:flex {
       display: flex;
+    }
+    .lg\:grid {
+      display: grid;
     }
     .lg\:h-12 {
       height: calc(var(--spacing) * 12);
@@ -3688,11 +3697,20 @@
     .lg\:gap-8 {
       gap: calc(var(--spacing) * 8);
     }
-    .lg\:gap-10 {
-      gap: calc(var(--spacing) * 10);
-    }
     .lg\:gap-14 {
       gap: calc(var(--spacing) * 14);
+    }
+    .lg\:gap-x-10 {
+      column-gap: calc(var(--spacing) * 10);
+    }
+    .lg\:gap-y-4 {
+      row-gap: calc(var(--spacing) * 4);
+    }
+    .lg\:self-end {
+      align-self: flex-end;
+    }
+    .lg\:self-start {
+      align-self: flex-start;
     }
     .lg\:rounded-tl-none {
       border-top-left-radius: 0;

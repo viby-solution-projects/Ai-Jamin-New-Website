@@ -195,16 +195,31 @@ function AboutContent() {
               className="absolute -top-4 -right-4 opacity-15 pointer-events-none"
             />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-10">
-              <div className="order-2 lg:order-1 lg:col-span-7">
+            <div className="relative z-10 flex flex-col gap-5 sm:gap-6 lg:grid lg:grid-cols-12 lg:gap-y-4 lg:gap-x-10">
+              <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
                 <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
                   THE REASON BEHIND AI JAMIN
                 </span>
                 <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0C1A2E]">
                   Making Real Estate Opportunities Easier to Access
                 </h2>
+              </div>
 
-                <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
+              <div className="w-full lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 flex justify-center lg:justify-end items-center">
+                <Floating distance={6} duration={3.4}>
+                  <Image
+                    src="/mascot.png"
+                    alt="AI Jamin Mascot"
+                    width={320}
+                    height={320}
+                    priority
+                    className="w-56 sm:w-64 lg:w-72 xl:w-80 h-auto object-contain drop-shadow-md select-none"
+                  />
+                </Floating>
+              </div>
+
+              <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Buying or selling land is an important decision. Finding the
                   right opportunity, reaching interested buyers or sellers, and
                   understanding the information related to a property can take
@@ -226,18 +241,6 @@ function AboutContent() {
                   resources to help people find relevant information more
                   conveniently.
                 </p>
-              </div>
-
-              <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
-                <Floating distance={6} duration={3.4}>
-                  <Image
-                    src="/mascot.png"
-                    alt="AI Jamin Mascot"
-                    width={320}
-                    height={320}
-                    className="w-56 sm:w-64 lg:w-72 xl:w-80 h-auto object-contain drop-shadow-md select-none"
-                  />
-                </Floating>
               </div>
             </div>
           </div>
