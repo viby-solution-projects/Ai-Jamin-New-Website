@@ -195,8 +195,8 @@ function AboutContent() {
               className="absolute -top-4 -right-4 opacity-15 pointer-events-none"
             />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-              <div className="lg:col-span-7">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-10">
+              <div className="order-2 lg:order-1 lg:col-span-7">
                 <span className="text-xs font-extrabold tracking-wider text-[#1D5CA9] uppercase">
                   THE REASON BEHIND AI JAMIN
                 </span>
@@ -228,7 +228,7 @@ function AboutContent() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
                 <Floating distance={6} duration={3.4}>
                   <Image
                     src="/mascot.png"
