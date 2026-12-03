@@ -26,6 +26,13 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  // Ensure non-hash page navigations (e.g. /about, /contact) always start at the top hero section
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   // Track active section on home page scroll
   useEffect(() => {
     if (!isHome) return;
@@ -85,6 +92,8 @@ export default function Navbar() {
   const handleNavClick = (href) => {
     if (href.startsWith("#")) {
       setActiveSection(href.slice(1));
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   };
 
